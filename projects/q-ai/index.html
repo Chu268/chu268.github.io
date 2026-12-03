@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Team prototype for OCBC Ignite that checks AI-generated banking answers against policy and routes uncertain cases to a reviewer.">
+  <meta name="theme-color" content="#f7f3ea">
+  <title>Q AI | Eaint Chu Nay Chi</title>
+  <link rel="canonical" href="https://chu268.github.io/projects/q-ai/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=project-pages">
+  <script src="../../project.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="../../" aria-label="Eaint Chu Nay Chi, home">Chu<span>.</span></a>
+      <nav aria-label="Primary navigation">
+        <a href="../../#all-projects">All projects</a>
+        <a href="../../#about">About</a>
+        <a href="../../#personal">After hours</a>
+      </nav>
+      <a class="header-contact" href="../../#contact">Contact</a>
+    </div>
+  </header>
+  <main class="project-page" id="main">
+    <a class="case-back" href="../../#work-q-ai">Back to all projects</a>
+    <article aria-labelledby="case-title">
+      <header class="project-hero has-figure">
+        <div class="project-intro">
+          <p class="project-category">AI engineering</p>
+          <h1 id="case-title">Q AI</h1>
+          <p class="project-lead">Team prototype for OCBC Ignite that checks AI-generated banking answers against policy and routes uncertain cases to a reviewer.</p>
+          <dl class="evidence-metrics"><div><dt>Verdicts matched</dt><dd>40 / 40</dd></div><div><dt>Missed errors</dt><dd>0 / 30</dd></div><div><dt>Expected flags found</dt><dd>83.9%</dd></div></dl>
+          <div class="project-page-actions"><button type="button" class="demo-trigger" data-open-demo="qai" aria-haspopup="dialog" aria-controls="demo-qai" hidden>Try the Q AI review</button><a href="https://github.com/William35-f/OCBC_ignite_QAI" target="_blank" rel="noreferrer" aria-label="View Q AI on GitHub">View on GitHub</a></div>
+        </div>
+        <div class="case-hero-figure"><figure class="case-figure">
+        <img src="../../project-covers/q-ai.webp" loading="lazy" alt="Workflow from the Q AI prototype showing policy and evidence checks.">
+      </figure></div>
+      </header>
+      <div class="project-detail">
+        <dl class="case-facts">
+        <div><dt>Problem</dt><dd>Could bank staff catch an unsupported answer before using it?</dd></div>
+        <div><dt>Approach</dt><dd>Our team built a checking layer around a simulated banking assistant. It compares claims and citations with fictional policy, flags missing context and sends uncertain answers to a reviewer.</dd></div>
+        <div><dt>Findings</dt><dd>The rule-based mock checker matched 40 of 40 expected verdicts on its synthetic evaluation set. The team developed the checker alongside those cases, so this describes the mock benchmark.</dd></div>
+      </dl>
+      <section class="case-evidence" aria-labelledby="evidence-q-ai">
+        <h3 id="evidence-q-ai">Results and evidence</h3>
+        <p class="evidence-method">The team’s saved mock-provider run used 40 labelled synthetic cases. There were 10 each with a correct answer, missing exception, outdated source or no approved evidence.</p>
+
+        <div class="evidence-table-wrap"><table class="evidence-table">
+            <caption class="evidence-caption">Saved comparison results</caption>
+            <thead><tr><th scope="col">Check</th><th scope="col">Saved result</th></tr></thead>
+            <tbody><tr><th scope="row">Correct answers incorrectly flagged</th><td>0 of 10</td></tr><tr><th scope="row">Intent check accuracy</th><td>92.5%</td></tr><tr><th scope="row">Amber answers fixed by one retry</th><td>1 of 5</td></tr></tbody>
+          </table></div>
+        <p class="evidence-note">The rule-based mock checker was developed alongside these cases. Its results describe this synthetic benchmark and do not measure live bank or production model performance.</p>
+
+        <a class="evidence-source" href="https://github.com/William35-f/OCBC_ignite_QAI/blob/main/data/eval/results.json" target="_blank" rel="noreferrer">Open saved evaluation JSON</a>
+      </section>
+      </div>
+    </article>
+    <nav class="case-pagination" aria-label="More projects">
+
+      <a href="../sp-buy-fraud-detection/"><span>Next project</span><strong>SP-buy Fraud Detection</strong></a>
+    </nav>
+    <dialog class="demo-dialog demo-dialog-qai" id="demo-qai" data-demo="qai" aria-labelledby="demo-title-qai" aria-describedby="demo-info-qai">
+        <div class="demo-dialog-body">
+          <header class="demo-header">
+            <div><h3 id="demo-title-qai">Would you send this answer?</h3><p id="demo-info-qai">Q AI evaluation replay · Fictional banking policy</p></div>
+            <form method="dialog"><button class="demo-close" type="submit" autofocus>Close</button></form>
+          </header>
+          <section class="review-question" aria-labelledby="audit-question">
+            <p class="review-label">Staff question · First overseas transfer to a new payee</p>
+            <h4 id="audit-question">What’s the daily overseas transfer limit, and what do I need to check before processing?</h4>
+          </section>
+          <div class="review-drafts" role="group" aria-label="Choose an assistant draft">
+            <button type="button" data-draft="0" aria-pressed="true">Draft A</button>
+            <button type="button" data-draft="1" aria-pressed="false">Draft B</button>
+            <button type="button" data-draft="2" aria-pressed="false">Draft C</button>
+          </div>
+          <div class="review-evidence">
+            <section aria-labelledby="audit-draft">
+              <h4 id="audit-draft">Assistant’s draft</h4>
+              <p data-draft-answer></p>
+              <small data-draft-citation></small>
+            </section>
+            <section aria-labelledby="audit-policy">
+              <h4 id="audit-policy">Current policy evidence</h4>
+              <ul>
+                <li><strong>S$5,000 per day</strong> for a new overseas payee <small>§3.1</small></li>
+                <li><strong>Verify identity</strong> before processing <small>§4.1</small></li>
+                <li><strong>Complete the scam-risk check</strong> for a new payee <small>§4.2</small></li>
+              </ul>
+              <small>Fictional Payments Procedure, v2026</small>
+            </section>
+          </div>
+          <div class="review-action">
+            <button type="button" class="button-link" data-demo-run>Check this draft</button>
+            <a href="https://github.com/William35-f/OCBC_ignite_QAI/blob/main/data/eval/results.json" target="_blank" rel="noreferrer">View saved evaluation</a>
+          </div>
+          <div class="review-verdict" data-review-verdict>
+            <p class="review-summary" role="status" aria-atomic="true"><strong data-verdict-title></strong> <span data-verdict-detail></span></p>
+            <ul class="review-checks" data-review-checks hidden>
+              <li><strong>Citation</strong><span data-check="citation"></span></li>
+              <li><strong>Transfer limit</strong><span data-check="limit"></span></li>
+              <li><strong>Required checks</strong><span data-check="procedure"></span></li>
+            </ul>
+          </div>
+        </div>
+      </dialog>
+  </main>
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Eaint Chu Nay Chi</p>
+    <a href="../../#all-projects">All projects</a>
+  </footer>
+</body>
+</html>

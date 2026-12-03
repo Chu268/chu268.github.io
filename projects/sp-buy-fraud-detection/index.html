@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A team-built fraud detection pipeline with data quality checks, batch processing and experiment tracking in MLflow.">
+  <meta name="theme-color" content="#f7f3ea">
+  <title>SP-buy Fraud Detection | Eaint Chu Nay Chi</title>
+  <link rel="canonical" href="https://chu268.github.io/projects/sp-buy-fraud-detection/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=project-pages">
+  <script src="../../project.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="../../" aria-label="Eaint Chu Nay Chi, home">Chu<span>.</span></a>
+      <nav aria-label="Primary navigation">
+        <a href="../../#all-projects">All projects</a>
+        <a href="../../#about">About</a>
+        <a href="../../#personal">After hours</a>
+      </nav>
+      <a class="header-contact" href="../../#contact">Contact</a>
+    </div>
+  </header>
+  <main class="project-page" id="main">
+    <a class="case-back" href="../../#work-sp-buy-fraud-detection">Back to all projects</a>
+    <article aria-labelledby="case-title">
+      <header class="project-hero has-figure">
+        <div class="project-intro">
+          <p class="project-category">MLOps</p>
+          <h1 id="case-title">SP-buy Fraud Detection</h1>
+          <p class="project-lead">A team-built fraud detection pipeline with data quality checks, batch processing and experiment tracking in MLflow.</p>
+          <dl class="evidence-metrics"><div><dt>Labelled orders</dt><dd>949,969</dd></div><div><dt>Fraud labels</dt><dd>104,433</dd></div><div><dt>Overall observed rate</dt><dd>10.99%</dd></div></dl>
+          <div class="project-page-actions"><a href="https://github.com/ABBYKETING/MLOps_CA1_group5" target="_blank" rel="noreferrer" aria-label="View SP-buy Fraud Detection on GitHub">View on GitHub</a></div>
+        </div>
+        <div class="case-hero-figure"><figure class="case-figure">
+        <img src="../../project-covers/sp-buy-fraud.webp" loading="lazy" alt="Observed fraud rates and transaction volumes by payment method.">
+      </figure></div>
+      </header>
+      <div class="project-detail">
+        <dl class="case-facts">
+        <div><dt>Problem</dt><dd>How can a team clean new transaction batches and compare fraud models consistently?</dd></div>
+        <div><dt>Approach</dt><dd>Our pipeline validates incoming data and logs model runs in MLflow. I ran Extra Trees and LightGBM experiments and analysed how fraud rates changed across payment methods.</dd></div>
+        <div><dt>Findings</dt><dd>We tracked precision alongside recall because false alerts and missed fraud both matter. Shared logging made it easier to compare different algorithms on the same split.</dd></div>
+      </dl>
+      <section class="case-evidence" aria-labelledby="evidence-sp-buy-fraud-detection">
+        <h3 id="evidence-sp-buy-fraud-detection">Results and evidence</h3>
+        <p class="evidence-method">These figures come from my saved 29 November 2026 RDS analysis of labelled coursework orders. I calculated observed fraud rates with confidence intervals and displayed them beside order counts.</p>
+
+        <div class="evidence-table-wrap"><table class="evidence-table">
+            <caption class="evidence-caption">Saved comparison results</caption>
+            <thead><tr><th scope="col">Payment-method observation</th><th scope="col">Observed fraud rate</th><th scope="col">Labelled orders</th></tr></thead>
+            <tbody><tr><th scope="row">JazzCash wallet, highest rate among methods with at least 100 labelled orders</th><td>48.90%</td><td>2,509</td></tr><tr><th scope="row">Payment on delivery, largest number of fraud-labelled orders</th><td>16.08%</td><td>312,664</td></tr></tbody>
+          </table></div>
+        <p class="evidence-note">The high-rate segment has fewer observations. The higher-volume method accounted for 48.14% of observed fraud, so the rate and the potential investigation workload point to different priorities.</p>
+
+        <a class="evidence-source" href="https://github.com/ABBYKETING/MLOps_CA1_group5/blob/main/docs/payment_order_analytics_chu.md" target="_blank" rel="noreferrer">Open my payment and order analysis</a>
+      </section>
+      </div>
+    </article>
+    <nav class="case-pagination" aria-label="More projects">
+      <a href="../q-ai/"><span>Previous project</span><strong>Q AI</strong></a>
+      <a href="../busconnectsg/"><span>Next project</span><strong>BusConnectSG</strong></a>
+    </nav>
+
+  </main>
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Eaint Chu Nay Chi</p>
+    <a href="../../#all-projects">All projects</a>
+  </footer>
+</body>
+</html>

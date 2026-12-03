@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Modelled campus connections in Neo4j and explored them with Cypher queries.">
+  <meta name="theme-color" content="#f7f3ea">
+  <title>Campus Relationships in Neo4j | Eaint Chu Nay Chi</title>
+  <link rel="canonical" href="https://chu268.github.io/projects/campus-relationships-in-neo4j/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=project-pages">
+  <script src="../../project.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="../../" aria-label="Eaint Chu Nay Chi, home">Chu<span>.</span></a>
+      <nav aria-label="Primary navigation">
+        <a href="../../#all-projects">All projects</a>
+        <a href="../../#about">About</a>
+        <a href="../../#personal">After hours</a>
+      </nav>
+      <a class="header-contact" href="../../#contact">Contact</a>
+    </div>
+  </header>
+  <main class="project-page" id="main">
+    <a class="case-back" href="../../#work-campus-relationships-in-neo4j">Back to all projects</a>
+    <article aria-labelledby="case-title">
+      <header class="project-hero">
+        <div class="project-intro">
+          <p class="project-category">Data engineering</p>
+          <h1 id="case-title">Campus Relationships in Neo4j</h1>
+          <p class="project-lead">Modelled campus connections in Neo4j and explored them with Cypher queries.</p>
+          <dl class="evidence-metrics"><div><dt>Node types</dt><dd>6</dd></div><div><dt>Relationship types</dt><dd>5</dd></div></dl>
+          <div class="project-page-actions"><a href="https://github.com/Chu268/campus-relationships-in-neo4j" target="_blank" rel="noreferrer" aria-label="View Campus Relationships in Neo4j on GitHub">View on GitHub</a></div>
+        </div>
+
+      </header>
+      <div class="project-detail">
+        <dl class="case-facts">
+        <div><dt>Problem</dt><dd>How do students, modules, skills and projects connect across campus?</dd></div>
+        <div><dt>Approach</dt><dd>I modelled six node types in Neo4j and used Cypher constraints and relationship imports to build the graph.</dd></div>
+        <div><dt>Findings</dt><dd>The graph allows a query to follow a module to the skills it teaches and then to projects that need those skills.</dd></div>
+      </dl>
+      <section class="case-evidence" aria-labelledby="evidence-campus-relationships-in-neo4j">
+        <h3 id="evidence-campus-relationships-in-neo4j">Results and evidence</h3>
+        <p class="evidence-method">The import implements uniqueness constraints for students, modules, skills, projects, events, and industry partners. It builds enrolment, taught-skill, event participation, partner support, and project-skill relationships.</p>
+
+        <a class="evidence-source" href="https://github.com/Chu268/campus-relationships-in-neo4j/blob/main/campus-graph.cypher" target="_blank" rel="noreferrer">Inspect the Cypher import</a>
+      </section>
+      </div>
+    </article>
+    <nav class="case-pagination" aria-label="More projects">
+      <a href="../library-lending-data-warehouse/"><span>Previous project</span><strong>Library Lending Data Warehouse</strong></a>
+      <a href="../launch-location-analysis/"><span>Next project</span><strong>Launch Location Analysis</strong></a>
+    </nav>
+
+  </main>
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Eaint Chu Nay Chi</p>
+    <a href="../../#all-projects">All projects</a>
+  </footer>
+</body>
+</html>

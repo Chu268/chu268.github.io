@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=demo-dialogs">
-  <script src="script.js?v=demo-dialogs" defer></script>
+  <link rel="stylesheet" href="styles.css?v=project-pages">
+  <script src="script.js?v=project-pages" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -65,7 +65,7 @@
               <p>Team prototype for OCBC Ignite that checks AI-generated banking answers against policy and routes uncertain cases to a reviewer.</p>
               <p class="highlight-result">40 of 40 verdicts matched in the synthetic evaluation</p>
               <div class="highlight-links">
-                <a href="#case-q-ai">Read case study</a>
+                <a href="projects/q-ai/">Read case study</a>
                 <a href="https://github.com/William35-f/OCBC_ignite_QAI" target="_blank" rel="noreferrer" aria-label="View Q AI on GitHub">View on GitHub</a>
               </div>
             </div>
@@ -81,7 +81,7 @@
               <p>I led our team's comparison of GANs and a VAE and refined a model that generates images from chosen CIFAR-10 classes.</p>
               <p class="highlight-result">33.69 FID on the separate test evaluation</p>
               <div class="highlight-links">
-                <a href="#case-cifar10-conditional-image-generation">Read case study</a>
+                <a href="projects/cifar10-conditional-image-generation/">Read case study</a>
                 <a href="https://github.com/Chu268/cifar10-conditional-image-generation" target="_blank" rel="noreferrer" aria-label="View Class-Conditional Image Generation on GitHub">View on GitHub</a>
               </div>
             </div>
@@ -97,7 +97,7 @@
               <p>Used Python and Tableau to turn published bus schedules into a dashboard for exploring candidate corridors.</p>
               <p class="highlight-result">17.9 million stop-pair records aggregated</p>
               <div class="highlight-links">
-                <a href="#case-busconnectsg">Read case study</a>
+                <a href="projects/busconnectsg/">Read case study</a>
                 <a href="https://github.com/Chu268/busconnectsg" target="_blank" rel="noreferrer" aria-label="View BusConnectSG on GitHub">View on GitHub</a>
               </div>
             </div>
@@ -113,7 +113,7 @@
               <p>Compared CNN architectures and augmentation methods to classify 26 handwritten letters.</p>
               <p class="highlight-result">94.99% CNN test accuracy</p>
               <div class="highlight-links">
-                <a href="#case-handwritten-letter-recognition">Read case study</a>
+                <a href="projects/handwritten-letter-recognition/">Read case study</a>
                 <a href="https://github.com/Chu268/handwritten-letter-recognition" target="_blank" rel="noreferrer" aria-label="View Handwritten Letter Recognition with CNNs on GitHub">View on GitHub</a>
               </div>
             </div>
@@ -134,661 +134,145 @@
         <button type="button" data-filter="software" aria-pressed="false">Software</button>
       </div>
       <ul class="project-catalogue">
-        <li class="project-entry" id="case-q-ai" data-type="ai">
-          <details class="case-study">
-            <summary class="case-summary" aria-labelledby="title-q-ai">
-              <span class="case-name"><span class="project-category">AI engineering</span><span id="title-q-ai" class="case-title">Q AI</span></span>
-              <span class="case-teaser">Team prototype for OCBC Ignite that checks AI-generated banking answers against policy and routes uncertain cases to a reviewer.</span>
-              <span class="case-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="case-content">
-              <dl class="case-facts">
-                <div><dt>Problem</dt><dd>Could bank staff catch an unsupported answer before using it?</dd></div>
-                <div><dt>Approach</dt><dd>Our team built a checking layer around a simulated banking assistant. It compares claims and citations with fictional policy, flags missing context and sends uncertain answers to a reviewer.</dd></div>
-                <div><dt>Findings</dt><dd>The rule-based mock checker matched 40 of 40 expected verdicts on its synthetic evaluation set. The team developed the checker alongside those cases, so this describes the mock benchmark.</dd></div>
-              </dl>
-              <section class="case-evidence" aria-labelledby="evidence-q-ai">
-                <h3 id="evidence-q-ai">Results and evidence</h3>
-                <p class="evidence-method">The team’s saved mock-provider run used 40 labelled synthetic cases. There were 10 each with a correct answer, missing exception, outdated source or no approved evidence.</p>
-                <dl class="evidence-metrics"><div><dt>Verdicts matched</dt><dd>40 / 40</dd></div><div><dt>Missed errors</dt><dd>0 / 30</dd></div><div><dt>Expected flags found</dt><dd>83.9%</dd></div></dl>
-                <div class="evidence-table-wrap"><table class="evidence-table">
-                    <caption class="evidence-caption">Saved comparison results</caption>
-                    <thead><tr><th scope="col">Check</th><th scope="col">Saved result</th></tr></thead>
-                    <tbody><tr><th scope="row">Correct answers incorrectly flagged</th><td>0 of 10</td></tr><tr><th scope="row">Intent check accuracy</th><td>92.5%</td></tr><tr><th scope="row">Amber answers fixed by one retry</th><td>1 of 5</td></tr></tbody>
-                  </table></div>
-                <p class="evidence-note">The rule-based mock checker was developed alongside these cases. Its results describe this synthetic benchmark and do not measure live bank or production model performance.</p>
-                <figure class="case-figure">
-                <img src="project-covers/q-ai.webp" loading="lazy" alt="Workflow from the Q AI prototype showing policy and evidence checks.">
-              </figure>
-                <a class="evidence-source" href="https://github.com/William35-f/OCBC_ignite_QAI/blob/main/data/eval/results.json" target="_blank" rel="noreferrer">Open saved evaluation JSON</a>
-              </section>
-              <button type="button" class="demo-trigger" data-open-demo="qai" aria-haspopup="dialog" aria-controls="demo-qai" hidden>Try the Q AI review</button>
-              <dialog class="demo-dialog demo-dialog-qai" id="demo-qai" data-demo="qai" aria-labelledby="demo-title-qai" aria-describedby="demo-info-qai">
-                <div class="demo-dialog-body">
-                  <header class="demo-header">
-                    <div><h3 id="demo-title-qai">Would you send this answer?</h3><p id="demo-info-qai">Q AI evaluation replay · Fictional banking policy</p></div>
-                    <form method="dialog"><button class="demo-close" type="submit" autofocus>Close</button></form>
-                  </header>
-                  <section class="review-question" aria-labelledby="audit-question">
-                    <p class="review-label">Staff question · First overseas transfer to a new payee</p>
-                    <h4 id="audit-question">What’s the daily overseas transfer limit, and what do I need to check before processing?</h4>
-                  </section>
-                  <div class="review-drafts" role="group" aria-label="Choose an assistant draft">
-                    <button type="button" data-draft="0" aria-pressed="true">Draft A</button>
-                    <button type="button" data-draft="1" aria-pressed="false">Draft B</button>
-                    <button type="button" data-draft="2" aria-pressed="false">Draft C</button>
-                  </div>
-                  <div class="review-evidence">
-                    <section aria-labelledby="audit-draft">
-                      <h4 id="audit-draft">Assistant’s draft</h4>
-                      <p data-draft-answer></p>
-                      <small data-draft-citation></small>
-                    </section>
-                    <section aria-labelledby="audit-policy">
-                      <h4 id="audit-policy">Current policy evidence</h4>
-                      <ul>
-                        <li><strong>S$5,000 per day</strong> for a new overseas payee <small>§3.1</small></li>
-                        <li><strong>Verify identity</strong> before processing <small>§4.1</small></li>
-                        <li><strong>Complete the scam-risk check</strong> for a new payee <small>§4.2</small></li>
-                      </ul>
-                      <small>Fictional Payments Procedure, v2026</small>
-                    </section>
-                  </div>
-                  <div class="review-action">
-                    <button type="button" class="button-link" data-demo-run>Check this draft</button>
-                    <a href="https://github.com/William35-f/OCBC_ignite_QAI/blob/main/data/eval/results.json" target="_blank" rel="noreferrer">View saved evaluation</a>
-                  </div>
-                  <div class="review-verdict" data-review-verdict>
-                    <p class="review-summary" role="status" aria-atomic="true"><strong data-verdict-title></strong> <span data-verdict-detail></span></p>
-                    <ul class="review-checks" data-review-checks hidden>
-                      <li><strong>Citation</strong><span data-check="citation"></span></li>
-                      <li><strong>Transfer limit</strong><span data-check="limit"></span></li>
-                      <li><strong>Required checks</strong><span data-check="procedure"></span></li>
-                    </ul>
-                  </div>
-                </div>
-              </dialog>
-              <div class="case-actions">
-                <a href="https://github.com/William35-f/OCBC_ignite_QAI" target="_blank" rel="noreferrer" aria-label="View Q AI on GitHub">View on GitHub</a>
-              </div>
-            </div>
-          </details>
+        <li class="project-entry" id="work-q-ai" data-type="ai">
+          <a class="index-card" href="projects/q-ai/">
+            <span class="project-category">AI engineering</span>
+            <h3>Q AI</h3>
+            <p>Team prototype for OCBC Ignite that checks AI-generated banking answers against policy and routes uncertain cases to a reviewer.</p>
+          </a>
         </li>
-        <li class="project-entry" id="case-sp-buy-fraud-detection" data-type="ai">
-          <details class="case-study">
-            <summary class="case-summary" aria-labelledby="title-sp-buy-fraud-detection">
-              <span class="case-name"><span class="project-category">MLOps</span><span id="title-sp-buy-fraud-detection" class="case-title">SP-buy Fraud Detection</span></span>
-              <span class="case-teaser">A team-built fraud detection pipeline with data quality checks, batch processing and experiment tracking in MLflow.</span>
-              <span class="case-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="case-content">
-              <dl class="case-facts">
-                <div><dt>Problem</dt><dd>How can a team clean new transaction batches and compare fraud models consistently?</dd></div>
-                <div><dt>Approach</dt><dd>Our pipeline validates incoming data and logs model runs in MLflow. I ran Extra Trees and LightGBM experiments and analysed how fraud rates changed across payment methods.</dd></div>
-                <div><dt>Findings</dt><dd>We tracked precision alongside recall because false alerts and missed fraud both matter. Shared logging made it easier to compare different algorithms on the same split.</dd></div>
-              </dl>
-              <section class="case-evidence" aria-labelledby="evidence-sp-buy-fraud-detection">
-                <h3 id="evidence-sp-buy-fraud-detection">Results and evidence</h3>
-                <p class="evidence-method">These figures come from my saved 29 November 2026 RDS analysis of labelled coursework orders. I calculated observed fraud rates with confidence intervals and displayed them beside order counts.</p>
-                <dl class="evidence-metrics"><div><dt>Labelled orders</dt><dd>949,969</dd></div><div><dt>Fraud labels</dt><dd>104,433</dd></div><div><dt>Overall observed rate</dt><dd>10.99%</dd></div></dl>
-                <div class="evidence-table-wrap"><table class="evidence-table">
-                    <caption class="evidence-caption">Saved comparison results</caption>
-                    <thead><tr><th scope="col">Payment-method observation</th><th scope="col">Observed fraud rate</th><th scope="col">Labelled orders</th></tr></thead>
-                    <tbody><tr><th scope="row">JazzCash wallet, highest rate among methods with at least 100 labelled orders</th><td>48.90%</td><td>2,509</td></tr><tr><th scope="row">Payment on delivery, largest number of fraud-labelled orders</th><td>16.08%</td><td>312,664</td></tr></tbody>
-                  </table></div>
-                <p class="evidence-note">The high-rate segment has fewer observations. The higher-volume method accounted for 48.14% of observed fraud, so the rate and the potential investigation workload point to different priorities.</p>
-                <figure class="case-figure">
-                <img src="project-covers/sp-buy-fraud.webp" loading="lazy" alt="Observed fraud rates and transaction volumes by payment method.">
-              </figure>
-                <a class="evidence-source" href="https://github.com/ABBYKETING/MLOps_CA1_group5/blob/main/docs/payment_order_analytics_chu.md" target="_blank" rel="noreferrer">Open my payment and order analysis</a>
-              </section>
-              <div class="case-actions">
-                <a href="https://github.com/ABBYKETING/MLOps_CA1_group5" target="_blank" rel="noreferrer" aria-label="View SP-buy Fraud Detection on GitHub">View on GitHub</a>
-              </div>
-            </div>
-          </details>
+        <li class="project-entry" id="work-sp-buy-fraud-detection" data-type="ai">
+          <a class="index-card" href="projects/sp-buy-fraud-detection/">
+            <span class="project-category">MLOps</span>
+            <h3>SP-buy Fraud Detection</h3>
+            <p>A team-built fraud detection pipeline with data quality checks, batch processing and experiment tracking in MLflow.</p>
+          </a>
         </li>
-        <li class="project-entry" id="case-busconnectsg" data-type="data">
-          <details class="case-study">
-            <summary class="case-summary" aria-labelledby="title-busconnectsg">
-              <span class="case-name"><span class="project-category">Data analytics</span><span id="title-busconnectsg" class="case-title">BusConnectSG</span></span>
-              <span class="case-teaser">Used Python and Tableau to turn published bus schedules into a dashboard for exploring candidate corridors.</span>
-              <span class="case-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="case-content">
-              <dl class="case-facts">
-                <div><dt>Problem</dt><dd>Where might Singapore’s bus network benefit from a closer look at demand and scheduled service?</dd></div>
-                <div><dt>Approach</dt><dd>I combined bus demand and public schedules, matched stops to planning areas and built Tableau views for directional corridors.</dd></div>
-                <div><dt>Findings</dt><dd>I aggregated about 17.9 million stop-pair records into 156,274 directional corridor rows. The dashboard identifies candidates for further investigation.</dd></div>
-              </dl>
-              <section class="case-evidence" aria-labelledby="evidence-busconnectsg">
-                <h3 id="evidence-busconnectsg">Results and evidence</h3>
-                <p class="evidence-method">I aligned stop-to-stop demand with published bus schedules by month, day type, and hour. Planning-area pairs remain directional, so A to B is counted separately from B to A.</p>
-                <dl class="evidence-metrics"><div><dt>Input stop-pair records</dt><dd>17.9 million</dd></div><div><dt>Aggregated corridor rows</dt><dd>156,274</dd></div></dl>
-                <p class="evidence-note">The Tableau map visualises after-hours demand by area. These are screening signals for planning, and a candidate corridor still needs a service-level check.</p>
-                <figure class="case-figure">
-                <img src="project-covers/busconnectsg.webp" loading="lazy" alt="BusConnectSG Tableau map of after-hours bus demand.">
-              </figure>
-                <a class="evidence-source" href="https://github.com/Chu268/busconnectsg/blob/main/bus-data-wrangling.ipynb" target="_blank" rel="noreferrer">Open the transit data notebook</a>
-              </section>
-              <div class="case-actions">
-                <a href="https://github.com/Chu268/busconnectsg" target="_blank" rel="noreferrer" aria-label="View BusConnectSG on GitHub">View on GitHub</a>
-              </div>
-            </div>
-          </details>
+        <li class="project-entry" id="work-busconnectsg" data-type="data">
+          <a class="index-card" href="projects/busconnectsg/">
+            <span class="project-category">Data analytics</span>
+            <h3>BusConnectSG</h3>
+            <p>Used Python and Tableau to turn published bus schedules into a dashboard for exploring candidate corridors.</p>
+          </a>
         </li>
-        <li class="project-entry" id="case-handwritten-letter-recognition" data-type="ai">
-          <details class="case-study">
-            <summary class="case-summary" aria-labelledby="title-handwritten-letter-recognition">
-              <span class="case-name"><span class="project-category">Computer vision</span><span id="title-handwritten-letter-recognition" class="case-title">Handwritten Letter Recognition with CNNs</span></span>
-              <span class="case-teaser">Trained a CNN to classify 26 handwritten letters and achieved 94.99% test accuracy.</span>
-              <span class="case-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="case-content">
-              <dl class="case-facts">
-                <div><dt>Problem</dt><dd>How accurately can a CNN recognise 26 handwritten letters?</dd></div>
-                <div><dt>Approach</dt><dd>I compared CNN architectures and online and offline augmentation on EMNIST Letters. I retrained the selected offline-augmentation model before testing.</dd></div>
-                <div><dt>Findings</dt><dd>The selected model scored 94.60% on validation and 94.99% on the test set. The confusion matrix shows which letters the model still mixed up.</dd></div>
-              </dl>
-              <section class="case-evidence" aria-labelledby="evidence-handwritten-letter-recognition">
-                <h3 id="evidence-handwritten-letter-recognition">Results and evidence</h3>
-                <p class="evidence-method">I cleaned and reoriented the supplied EMNIST Letters images before splitting them into 56,832 training, 14,208 validation, and 17,760 test examples. The final three-block CNN was retrained with the combined training and validation sets and saved offline augmentations. The test set was held out until final evaluation.</p>
-                <dl class="evidence-metrics"><div><dt>Held-out test accuracy</dt><dd>94.99%</dd></div><div><dt>Test images</dt><dd>17,760</dd></div><div><dt>Test loss</dt><dd>0.1581</dd></div></dl>
-                <div class="evidence-table-wrap"><table class="evidence-table">
-                    <caption class="evidence-caption">Validation results used to select the CNN</caption>
-                    <thead><tr><th scope="col">CNN experiment</th><th scope="col">Best validation accuracy</th><th scope="col">Lowest validation loss</th></tr></thead>
-                    <tbody><tr><th scope="row">Baseline</th><td>91.53%</td><td>0.2791</td></tr><tr><th scope="row">Deeper three-block CNN</th><td>94.17%</td><td>0.1797</td></tr><tr><th scope="row">Targeted offline augmentation</th><td>94.34%</td><td>0.1741</td></tr><tr><th scope="row">Full offline augmentation</th><td>94.60%</td><td>0.1636</td></tr><tr><th scope="row">Online augmentation</th><td>94.57%</td><td>0.1603</td></tr></tbody>
-                  </table></div>
-                <p class="evidence-note">Full offline augmentation won on validation accuracy by 0.03 percentage points over online augmentation. Online augmentation had the lower validation loss. On the final test set, L had 72% recall and I had 83% recall, so similar-looking letters were still a weak spot.</p>
-                <div class="evidence-figures">
-                    <figure><a href="project-evidence/cnn-confusion.webp" target="_blank" rel="noreferrer" aria-label="Enlarge Final test confusion matrix across A–Z. Rows show true labels and columns show predicted labels. The notebook’s matrix indexes A–Z from 0 to 25."><img src="project-evidence/cnn-confusion.webp" alt="Final test confusion matrix across A–Z. Rows show true labels and columns show predicted labels. The notebook’s matrix indexes A–Z from 0 to 25." loading="lazy"></a><figcaption>Final test confusion matrix across A–Z. Rows show true labels and columns show predicted labels. The notebook’s matrix indexes A–Z from 0 to 25.</figcaption></figure>
-                    <figure><a href="project-evidence/cnn-baseline-accuracy.webp" target="_blank" rel="noreferrer" aria-label="Enlarge Baseline CNN learning curve. Training accuracy climbed faster than validation accuracy."><img src="project-evidence/cnn-baseline-accuracy.webp" alt="Baseline CNN learning curve. Training accuracy climbed faster than validation accuracy." loading="lazy"></a><figcaption>Baseline CNN learning curve. Training accuracy climbed faster than validation accuracy.</figcaption></figure>
-                  </div>
-                <a class="evidence-source" href="https://github.com/Chu268/handwritten-letter-recognition/blob/main/handwritten-letter-recognition.ipynb" target="_blank" rel="noreferrer">Open the original CNN notebook</a>
-              </section>
-              <div class="case-actions">
-                <a href="https://github.com/Chu268/handwritten-letter-recognition" target="_blank" rel="noreferrer" aria-label="View Handwritten Letter Recognition with CNNs on GitHub">View on GitHub</a>
-              </div>
-            </div>
-          </details>
+        <li class="project-entry" id="work-handwritten-letter-recognition" data-type="ai">
+          <a class="index-card" href="projects/handwritten-letter-recognition/">
+            <span class="project-category">Computer vision</span>
+            <h3>Handwritten Letter Recognition with CNNs</h3>
+            <p>Trained a CNN to classify 26 handwritten letters and achieved 94.99% test accuracy.</p>
+          </a>
         </li>
-        <li class="project-entry" id="case-multilingual-pizza-review-sentiment" data-type="ai">
-          <details class="case-study">
-            <summary class="case-summary" aria-labelledby="title-multilingual-pizza-review-sentiment">
-              <span class="case-name"><span class="project-category">Natural language processing</span><span id="title-multilingual-pizza-review-sentiment" class="case-title">Multilingual Pizza Review Sentiment</span></span>
-              <span class="case-teaser">Compared recurrent models for English and Malay pizza reviews. The translated masked LSTM achieved 91.27% test accuracy.</span>
-              <span class="case-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="case-content">
-              <dl class="case-facts">
-                <div><dt>Problem</dt><dd>Can a text model classify positive, neutral and negative pizza reviews in English and Malay?</dd></div>
-                <div><dt>Approach</dt><dd>I compared recurrent architectures, including LSTM and GRU, then evaluated a masked LSTM using translated reviews.</dd></div>
-                <div><dt>Findings</dt><dd>The final model reached 91.27% test accuracy and 0.90 macro F1. Neutral reviews had the lowest class F1 at 0.85.</dd></div>
-              </dl>
-              <section class="case-evidence" aria-labelledby="evidence-multilingual-pizza-review-sentiment">
-                <h3 id="evidence-multilingual-pizza-review-sentiment">Results and evidence</h3>
-                <p class="evidence-method">The final translated masked LSTM was evaluated on 126 held-out English and Malay review examples across positive, neutral, and negative sentiment.</p>
-                <dl class="evidence-metrics"><div><dt>Test accuracy</dt><dd>91.27%</dd></div><div><dt>Macro F1</dt><dd>0.90</dd></div><div><dt>Correct predictions</dt><dd>115 / 126</dd></div></dl>
-                <div class="evidence-table-wrap"><table class="evidence-table">
-                    <caption class="evidence-caption">Saved comparison results</caption>
-                    <thead><tr><th scope="col">Sentiment</th><th scope="col">F1</th><th scope="col">Correct / total</th></tr></thead>
-                    <tbody><tr><th scope="row">Positive</th><td>0.95</td><td>52 / 54</td></tr><tr><th scope="row">Negative</th><td>0.91</td><td>40 / 44</td></tr><tr><th scope="row">Neutral</th><td>0.85</td><td>23 / 28</td></tr></tbody>
-                  </table></div>
-                <p class="evidence-note">Neutral reviews had the lowest F1. Five of the 28 neutral examples were labelled positive or negative by the model.</p>
-                <div class="evidence-figures">
-                    <figure><a href="project-evidence/sentiment-confusion.webp" target="_blank" rel="noreferrer" aria-label="Enlarge Final test confusion matrix for the translated masked LSTM."><img src="project-evidence/sentiment-confusion.webp" alt="Final test confusion matrix for the translated masked LSTM." loading="lazy"></a><figcaption>Final test confusion matrix for the translated masked LSTM.</figcaption></figure>
-                  </div>
-                <a class="evidence-source" href="https://github.com/Chu268/multilingual-pizza-review-sentiment/blob/main/multilingual-pizza-review-sentiment.ipynb" target="_blank" rel="noreferrer">Open the sentiment notebook</a>
-              </section>
-              <div class="case-actions">
-                <a href="https://github.com/Chu268/multilingual-pizza-review-sentiment" target="_blank" rel="noreferrer" aria-label="View Multilingual Pizza Review Sentiment on GitHub">View on GitHub</a>
-              </div>
-            </div>
-          </details>
+        <li class="project-entry" id="work-multilingual-pizza-review-sentiment" data-type="ai">
+          <a class="index-card" href="projects/multilingual-pizza-review-sentiment/">
+            <span class="project-category">Natural language processing</span>
+            <h3>Multilingual Pizza Review Sentiment</h3>
+            <p>Compared recurrent models for English and Malay pizza reviews. The translated masked LSTM achieved 91.27% test accuracy.</p>
+          </a>
         </li>
-        <li class="project-entry" id="case-cifar10-conditional-image-generation" data-type="ai">
-          <details class="case-study">
-            <summary class="case-summary" aria-labelledby="title-cifar10-conditional-image-generation">
-              <span class="case-name"><span class="project-category">Generative modelling</span><span id="title-cifar10-conditional-image-generation" class="case-title">Class-Conditional Image Generation on CIFAR-10</span></span>
-              <span class="case-teaser">Led the team experiments comparing DCGAN, conditional DCGAN and VAE models on CIFAR-10.</span>
-              <span class="case-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="case-content">
-              <dl class="case-facts">
-                <div><dt>Problem</dt><dd>Can a model generate recognisable 32×32 images for a requested CIFAR-10 class?</dd></div>
-                <div><dt>Approach</dt><dd>I led the group’s comparison of DCGAN, conditional DCGAN and VAE models. We inspected generated examples and measured FID using Inception features.</dd></div>
-                <div><dt>Findings</dt><dd>The final conditional model recorded a test FID of 33.69 in our evaluation. Conditioning lets users choose a class, while visual review helps catch repeated or ambiguous samples.</dd></div>
-              </dl>
-              <section class="case-evidence" aria-labelledby="evidence-cifar10-conditional-image-generation">
-                <h3 id="evidence-cifar10-conditional-image-generation">Results and evidence</h3>
-                <p class="evidence-method">We compared image generators on CIFAR-10 using Fréchet Inception Distance (FID), where lower is better within the same setup. My contribution was leading the experiments and selecting the final conditional model.</p>
-                <dl class="evidence-metrics"><div><dt>Final conditional model FID in experiment comparison</dt><dd>39.05</dd></div><div><dt>FID on separate CIFAR-10 test evaluation</dt><dd>33.69</dd></div></dl>
-                <div class="evidence-table-wrap"><table class="evidence-table">
-                    <caption class="evidence-caption">Saved comparison results</caption>
-                    <thead><tr><th scope="col">Model</th><th scope="col">FID in experiment comparison</th></tr></thead>
-                    <tbody><tr><th scope="row">Unconditional DCGAN baseline</th><td>47.71</td></tr><tr><th scope="row">Conditional DCGAN baseline</th><td>55.14</td></tr><tr><th scope="row">VAE baseline</th><td>204.48</td></tr><tr><th scope="row">Final conditional model</th><td>39.05</td></tr></tbody>
-                  </table></div>
-                <p class="evidence-note">The conditional model lets us choose the target class. The test FID uses a separate evaluation and should be read separately from the experiment comparison.</p>
-                <figure class="case-figure">
-                <img src="project-covers/cifar10.webp" loading="lazy" alt="Generator and discriminator loss in the final CIFAR-10 experiment.">
-              </figure>
-                <a class="evidence-source" href="https://github.com/Chu268/cifar10-conditional-image-generation/blob/main/cifar10-conditional-image-generation.ipynb" target="_blank" rel="noreferrer">Open the image generation notebook</a>
-              </section>
-              <div class="case-actions">
-                <a href="https://github.com/Chu268/cifar10-conditional-image-generation" target="_blank" rel="noreferrer" aria-label="View Class-Conditional Image Generation on CIFAR-10 on GitHub">View on GitHub</a>
-              </div>
-            </div>
-          </details>
+        <li class="project-entry" id="work-cifar10-conditional-image-generation" data-type="ai">
+          <a class="index-card" href="projects/cifar10-conditional-image-generation/">
+            <span class="project-category">Generative modelling</span>
+            <h3>Class-Conditional Image Generation on CIFAR-10</h3>
+            <p>Led the team experiments comparing DCGAN, conditional DCGAN and VAE models on CIFAR-10.</p>
+          </a>
         </li>
-        <li class="project-entry" id="case-pendulum-control-with-deep-q-learning" data-type="ai">
-          <details class="case-study">
-            <summary class="case-summary" aria-labelledby="title-pendulum-control-with-deep-q-learning">
-              <span class="case-name"><span class="project-category">Reinforcement learning</span><span id="title-pendulum-control-with-deep-q-learning" class="case-title">Pendulum Control with Deep Q-Learning</span></span>
-              <span class="case-teaser">Supported a team study of how gravity and tuning affect a DQN agent’s ability to balance a simulated pendulum.</span>
-              <span class="case-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="case-content">
-              <dl class="case-facts">
-                <div><dt>Problem</dt><dd>How does gravity affect a DQN agent learning to swing up and balance a pendulum?</dd></div>
-                <div><dt>Approach</dt><dd>Our team discretised the simulator’s continuous torque. I helped review the experiments, tuning choices and evaluation across four gravity conditions.</dd></div>
-                <div><dt>Findings</dt><dd>The refined free-fall agent reached 85.13% upright control across the reported evaluation, up from 23.83% before refinement. It also had the best mean return in the final comparison.</dd></div>
-              </dl>
-              <section class="case-evidence" aria-labelledby="evidence-pendulum-control-with-deep-q-learning">
-                <h3 id="evidence-pendulum-control-with-deep-q-learning">Results and evidence</h3>
-                <p class="evidence-method">Our team evaluated trained DQN policies in the Pendulum simulator using three training seeds and 20 fixed evaluation seeds. This is simulator evidence.</p>
-                <dl class="evidence-metrics"><div><dt>Refined free-fall upright control</dt><dd>85.13%</dd></div><div><dt>Refined free-fall mean return</dt><dd>−60.15</dd></div></dl>
-                <div class="evidence-table-wrap"><table class="evidence-table">
-                    <caption class="evidence-caption">Saved comparison results</caption>
-                    <thead><tr><th scope="col">Gravity condition</th><th scope="col">Original upright control</th><th scope="col">Refined upright control</th></tr></thead>
-                    <tbody><tr><th scope="row">Free-fall</th><td>23.83%</td><td>85.13%</td></tr><tr><th scope="row">Anti-gravity</th><td>49.79%</td><td>85.10%</td></tr></tbody>
-                  </table></div>
-                <p class="evidence-note">Free-fall led on mean return. Refined anti-gravity had lower mean absolute angle error (11.23° versus 13.85°), so the preferred policy depends on the metric.</p>
-                <div class="evidence-figures">
-                    <figure><a href="project-evidence/pendulum-refinement.webp" target="_blank" rel="noreferrer" aria-label="Enlarge Saved comparison of upright-control rates before and after refinement."><img src="project-evidence/pendulum-refinement.webp" alt="Saved comparison of upright-control rates before and after refinement." loading="lazy"></a><figcaption>Saved comparison of upright-control rates before and after refinement.</figcaption></figure>
-                  </div>
-                <a class="evidence-source" href="https://github.com/Chu268/pendulum-control-with-deep-q-learning/blob/main/pendulum-control-with-deep-q-learning.ipynb" target="_blank" rel="noreferrer">Open the DQN evaluation notebook</a>
-              </section>
-              <div class="case-actions">
-                <a href="https://github.com/Chu268/pendulum-control-with-deep-q-learning" target="_blank" rel="noreferrer" aria-label="View Pendulum Control with Deep Q-Learning on GitHub">View on GitHub</a>
-              </div>
-            </div>
-          </details>
+        <li class="project-entry" id="work-pendulum-control-with-deep-q-learning" data-type="ai">
+          <a class="index-card" href="projects/pendulum-control-with-deep-q-learning/">
+            <span class="project-category">Reinforcement learning</span>
+            <h3>Pendulum Control with Deep Q-Learning</h3>
+            <p>Supported a team study of how gravity and tuning affect a DQN agent’s ability to balance a simulated pendulum.</p>
+          </a>
         </li>
-        <li class="project-entry" id="case-factory-machine-fault-detection" data-type="ai">
-          <details class="case-study">
-            <summary class="case-summary" aria-labelledby="title-factory-machine-fault-detection">
-              <span class="case-name"><span class="project-category">Machine learning</span><span id="title-factory-machine-fault-detection" class="case-title">Factory Machine Fault Detection</span></span>
-              <span class="case-teaser">Tuned a Random Forest on sensor data and raised the fault-class F1 score from 0.824 to 0.893.</span>
-              <span class="case-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="case-content">
-              <dl class="case-facts">
-                <div><dt>Problem</dt><dd>Can sensor measurements detect rare abnormal machine states?</dd></div>
-                <div><dt>Approach</dt><dd>I compared five classifiers and tuned a Random Forest with grid search and Optuna. I used fault-class F1 and recall to judge performance on the imbalanced dataset.</dd></div>
-                <div><dt>Findings</dt><dd>The final model raised fault-class F1 from 0.824 to 0.893 and reduced missed faults from 38 to 21 on the saved test split.</dd></div>
-              </dl>
-              <section class="case-evidence" aria-labelledby="evidence-factory-machine-fault-detection">
-                <h3 id="evidence-factory-machine-fault-detection">Results and evidence</h3>
-                <p class="evidence-method">The coursework holdout contained 3,802 readings and 129 labelled faults. I assessed the fault class directly because faults are uncommon in this dataset.</p>
-                <dl class="evidence-metrics"><div><dt>Tuned fault-class F1</dt><dd>0.893</dd></div><div><dt>Tuned fault recall</dt><dd>0.837</dd></div><div><dt>Missed faults after tuning</dt><dd>21</dd></div></dl>
-                <div class="evidence-table-wrap"><table class="evidence-table">
-                    <caption class="evidence-caption">Saved comparison results</caption>
-                    <thead><tr><th scope="col">Random Forest run</th><th scope="col">Fault F1</th><th scope="col">Missed faults</th></tr></thead>
-                    <tbody><tr><th scope="row">Baseline</th><td>0.824</td><td>38</td></tr><tr><th scope="row">Final Optuna-tuned model</th><td>0.893</td><td>21</td></tr></tbody>
-                  </table></div>
-                <p class="evidence-note">Tuning recovered 17 more faults on the saved split. False alerts increased from one to five, so there was a measurable precision–recall trade-off.</p>
-                <div class="evidence-figures">
-                    <figure><a href="project-evidence/factory-roc.webp" target="_blank" rel="noreferrer" aria-label="Enlarge ROC curves from the initial comparison of Random Forest, Decision Tree and KNN on the coursework holdout."><img src="project-evidence/factory-roc.webp" alt="ROC curves from the initial comparison of Random Forest, Decision Tree and KNN on the coursework holdout." loading="lazy"></a><figcaption>ROC curves from the initial comparison of Random Forest, Decision Tree and KNN on the coursework holdout.</figcaption></figure>
-                  </div>
-                <a class="evidence-source" href="https://github.com/Chu268/factory-machine-fault-detection/blob/main/factory-machine-fault-detection.ipynb" target="_blank" rel="noreferrer">Open the classification notebook</a>
-              </section>
-              <div class="case-actions">
-                <a href="https://github.com/Chu268/factory-machine-fault-detection" target="_blank" rel="noreferrer" aria-label="View Factory Machine Fault Detection on GitHub">View on GitHub</a>
-              </div>
-            </div>
-          </details>
+        <li class="project-entry" id="work-factory-machine-fault-detection" data-type="ai">
+          <a class="index-card" href="projects/factory-machine-fault-detection/">
+            <span class="project-category">Machine learning</span>
+            <h3>Factory Machine Fault Detection</h3>
+            <p>Tuned a Random Forest on sensor data and raised the fault-class F1 score from 0.824 to 0.893.</p>
+          </a>
         </li>
-        <li class="project-entry" id="case-house-price-regression" data-type="ai">
-          <details class="case-study">
-            <summary class="case-summary" aria-labelledby="title-house-price-regression">
-              <span class="case-name"><span class="project-category">Machine learning</span><span id="title-house-price-regression" class="case-title">House Price Regression</span></span>
-              <span class="case-teaser">Compared regression models on property characteristics and selected a tuned Random Forest.</span>
-              <span class="case-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="case-content">
-              <dl class="case-facts">
-                <div><dt>Problem</dt><dd>How well can property features explain prices in the coursework dataset?</dd></div>
-                <div><dt>Approach</dt><dd>I compared linear and tree-based regression models, then tuned Lasso and Random Forest. I evaluated the holdout predictions with RMSE and R².</dd></div>
-                <div><dt>Findings</dt><dd>The tuned Random Forest reached an R² of 0.551 and RMSE of 130,118 in the dataset’s price units. The remaining error limits its use for individual valuations.</dd></div>
-              </dl>
-              <section class="case-evidence" aria-labelledby="evidence-house-price-regression">
-                <h3 id="evidence-house-price-regression">Results and evidence</h3>
-                <p class="evidence-method">I ranked models using the same saved holdout split. RMSE is in the original dataset’s price units.</p>
-                <div class="evidence-table-wrap"><table class="evidence-table">
-                    <caption class="evidence-caption">Saved comparison results</caption>
-                    <thead><tr><th scope="col">Model</th><th scope="col">Test RMSE</th><th scope="col">Test R²</th></tr></thead>
-                    <tbody><tr><th scope="row">Baseline Lasso</th><td>136,216</td><td>0.508</td></tr><tr><th scope="row">Baseline Random Forest</th><td>140,953</td><td>0.473</td></tr><tr><th scope="row">Tuned Random Forest</th><td>130,118</td><td>0.551</td></tr></tbody>
-                  </table></div>
-                <p class="evidence-note">The untuned Random Forest lagged behind Lasso. After tuning, it had the lowest RMSE in the saved comparison. The remaining error is large for individual-price estimates.</p>
-                <div class="evidence-figures">
-                    <figure><a href="project-evidence/house-area-price.webp" target="_blank" rel="noreferrer" aria-label="Enlarge Exploratory plots for area, city, renovation status, and bedrooms versus sale price."><img src="project-evidence/house-area-price.webp" alt="Exploratory plots for area, city, renovation status, and bedrooms versus sale price." loading="lazy"></a><figcaption>Exploratory plots for area, city, renovation status, and bedrooms versus sale price.</figcaption></figure>
-                  </div>
-                <a class="evidence-source" href="https://github.com/Chu268/house-price-regression/blob/main/house-price-regression.ipynb" target="_blank" rel="noreferrer">Open the regression notebook</a>
-              </section>
-              <div class="case-actions">
-                <a href="https://github.com/Chu268/house-price-regression" target="_blank" rel="noreferrer" aria-label="View House Price Regression on GitHub">View on GitHub</a>
-              </div>
-            </div>
-          </details>
+        <li class="project-entry" id="work-house-price-regression" data-type="ai">
+          <a class="index-card" href="projects/house-price-regression/">
+            <span class="project-category">Machine learning</span>
+            <h3>House Price Regression</h3>
+            <p>Compared regression models on property characteristics and selected a tuned Random Forest.</p>
+          </a>
         </li>
-        <li class="project-entry" id="case-customer-spending-segmentation" data-type="ai">
-          <details class="case-study">
-            <summary class="case-summary" aria-labelledby="title-customer-spending-segmentation">
-              <span class="case-name"><span class="project-category">Unsupervised learning</span><span id="title-customer-spending-segmentation" class="case-title">Customer Spending Segmentation</span></span>
-              <span class="case-teaser">Compared clustering methods and identified four groups based on demographics and spending behaviour.</span>
-              <span class="case-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="case-content">
-              <dl class="case-facts">
-                <div><dt>Problem</dt><dd>Do age, income and spending reveal distinct customer groups?</dd></div>
-                <div><dt>Approach</dt><dd>I scaled the features and compared K-Means, hierarchical clustering and a Gaussian mixture model. PCA helped me visualise the clusters.</dd></div>
-                <div><dt>Findings</dt><dd>Four-cluster K-Means gave the clearest interpretation. One group combined the highest average income with the lowest spending score, a pattern worth investigating further.</dd></div>
-              </dl>
-              <section class="case-evidence" aria-labelledby="evidence-customer-spending-segmentation">
-                <h3 id="evidence-customer-spending-segmentation">Results and evidence</h3>
-                <p class="evidence-method">I compared clusters on scaled coursework customer features and interpreted the resulting groups in the original units.</p>
-                <dl class="evidence-metrics"><div><dt>K-Means clusters</dt><dd>4</dd></div><div><dt>Mean income in the high-income, low-spending cluster</dt><dd>88.5k</dd></div><div><dt>Mean spending score in that cluster</dt><dd>16.8</dd></div></dl>
-                <p class="evidence-note">The highest-income cluster had the lowest mean spending score. This profile suggests a follow-up question and does not establish why the customers spent less.</p>
-                <div class="evidence-figures">
-                    <figure><a href="project-evidence/customer-clusters.webp" target="_blank" rel="noreferrer" aria-label="Enlarge Saved K-Means scatter plot showing the four groups by income and spending score."><img src="project-evidence/customer-clusters.webp" alt="Saved K-Means scatter plot showing the four groups by income and spending score." loading="lazy"></a><figcaption>Saved K-Means scatter plot showing the four groups by income and spending score.</figcaption></figure>
-                  </div>
-                <a class="evidence-source" href="https://github.com/Chu268/customer-spending-segmentation/blob/main/customer-spending-segmentation.ipynb" target="_blank" rel="noreferrer">Open the clustering notebook</a>
-              </section>
-              <div class="case-actions">
-                <a href="https://github.com/Chu268/customer-spending-segmentation" target="_blank" rel="noreferrer" aria-label="View Customer Spending Segmentation on GitHub">View on GitHub</a>
-              </div>
-            </div>
-          </details>
+        <li class="project-entry" id="work-customer-spending-segmentation" data-type="ai">
+          <a class="index-card" href="projects/customer-spending-segmentation/">
+            <span class="project-category">Unsupervised learning</span>
+            <h3>Customer Spending Segmentation</h3>
+            <p>Compared clustering methods and identified four groups based on demographics and spending behaviour.</p>
+          </a>
         </li>
-        <li class="project-entry" id="case-energy-and-water-demand-forecasting" data-type="ai">
-          <details class="case-study">
-            <summary class="case-summary" aria-labelledby="title-energy-and-water-demand-forecasting">
-              <span class="case-name"><span class="project-category">Time series</span><span id="title-energy-and-water-demand-forecasting" class="case-title">Energy and Water Demand Forecasting</span></span>
-              <span class="case-teaser">Compared ETS and SARIMAX for monthly electricity, gas and water demand.</span>
-              <span class="case-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="case-content">
-              <dl class="case-facts">
-                <div><dt>Problem</dt><dd>Which time-series method generalises better for electricity, gas and water?</dd></div>
-                <div><dt>Approach</dt><dd>I compared seasonal exponential smoothing with SARIMAX using chronological train, validation and test periods.</dd></div>
-                <div><dt>Findings</dt><dd>Test MAPE was 3.47% for electricity with SARIMAX, 11.64% for gas with ETS and 22.19% for water with SARIMAX. The best model varied by utility.</dd></div>
-              </dl>
-              <section class="case-evidence" aria-labelledby="evidence-energy-and-water-demand-forecasting">
-                <h3 id="evidence-energy-and-water-demand-forecasting">Results and evidence</h3>
-                <p class="evidence-method">I used time-ordered training, validation and test periods for monthly utility series. MAPE below is from the held-out test period.</p>
-                <div class="evidence-table-wrap"><table class="evidence-table">
-                    <caption class="evidence-caption">Saved comparison results</caption>
-                    <thead><tr><th scope="col">Utility</th><th scope="col">Selected model</th><th scope="col">Test MAPE</th></tr></thead>
-                    <tbody><tr><th scope="row">Electricity</th><td>SARIMAX</td><td>3.47%</td></tr><tr><th scope="row">Gas</th><td>ETS</td><td>11.64%</td></tr><tr><th scope="row">Water</th><td>SARIMAX</td><td>22.19%</td></tr></tbody>
-                  </table></div>
-                <p class="evidence-note">For gas, tuned SARIMAX scored 14.48% on test despite looking better on validation. Water had the highest test error among the three series.</p>
-                <div class="evidence-figures">
-                    <figure><a href="project-evidence/electricity-holdout.webp" target="_blank" rel="noreferrer" aria-label="Enlarge Saved electricity forecast plotted against test-period observations."><img src="project-evidence/electricity-holdout.webp" alt="Saved electricity forecast plotted against test-period observations." loading="lazy"></a><figcaption>Saved electricity forecast plotted against test-period observations.</figcaption></figure>
-                  </div>
-                <a class="evidence-source" href="https://github.com/Chu268/energy-and-water-demand-forecasting/blob/main/energy-and-water-demand-forecasting.ipynb" target="_blank" rel="noreferrer">Open the forecasting notebook</a>
-              </section>
-              <div class="case-actions">
-                <a href="https://github.com/Chu268/energy-and-water-demand-forecasting" target="_blank" rel="noreferrer" aria-label="View Energy and Water Demand Forecasting on GitHub">View on GitHub</a>
-              </div>
-            </div>
-          </details>
+        <li class="project-entry" id="work-energy-and-water-demand-forecasting" data-type="ai">
+          <a class="index-card" href="projects/energy-and-water-demand-forecasting/">
+            <span class="project-category">Time series</span>
+            <h3>Energy and Water Demand Forecasting</h3>
+            <p>Compared ETS and SARIMAX for monthly electricity, gas and water demand.</p>
+          </a>
         </li>
-        <li class="project-entry" id="case-flatsight" data-type="ai">
-          <details class="case-study">
-            <summary class="case-summary" aria-labelledby="title-flatsight">
-              <span class="case-name"><span class="project-category">Machine learning</span><span id="title-flatsight" class="case-title">FlatSight</span></span>
-              <span class="case-teaser">Contributed gradient-boosting model training and metrics reporting to a team project.</span>
-              <span class="case-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="case-content">
-              <dl class="case-facts">
-                <div><dt>Problem</dt><dd>Our team evaluated machine-learning models in a shared coursework project.</dd></div>
-                <div><dt>Approach</dt><dd>I worked on gradient-boosting training and reported its evaluation metrics for comparison with the team’s other experiments.</dd></div>
-                <div><dt>Outcome</dt><dd>My contribution focused on documenting the model results so the team could review and compare them.</dd></div>
-              </dl>
-              <div class="case-actions">
-                <span class="project-note">Private repository</span>
-              </div>
-            </div>
-          </details>
+        <li class="project-entry" id="work-flatsight" data-type="ai">
+          <a class="index-card" href="projects/flatsight/">
+            <span class="project-category">Machine learning</span>
+            <h3>FlatSight</h3>
+            <p>Contributed gradient-boosting model training and metrics reporting to a team project.</p>
+          </a>
         </li>
-        <li class="project-entry" id="case-singapore-it-employment-analytics" data-type="data">
-          <details class="case-study">
-            <summary class="case-summary" aria-labelledby="title-singapore-it-employment-analytics">
-              <span class="case-name"><span class="project-category">Data analytics</span><span id="title-singapore-it-employment-analytics" class="case-title">Singapore IT Employment Analytics</span></span>
-              <span class="case-teaser">Used Python to compare employment and salary outcomes for computing degree and diploma graduates.</span>
-              <span class="case-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="case-content">
-              <dl class="case-facts">
-                <div><dt>Problem</dt><dd>How do degree and diploma pathways compare for people entering Singapore’s IT sector?</dd></div>
-                <div><dt>Approach</dt><dd>My teammate and I cleaned employment data and visualised salary, employment rates and full-time employment outcomes.</dd></div>
-                <div><dt>Findings</dt><dd>In the datasets we analysed, degree holders generally showed stronger longer-term salary growth. Diploma pathways offered an earlier entry point to the workforce.</dd></div>
-              </dl>
-              <section class="case-evidence" aria-labelledby="evidence-singapore-it-employment-analytics">
-                <h3 id="evidence-singapore-it-employment-analytics">Results and evidence</h3>
-                <p class="evidence-method">The 2024 T16 diploma table shows full-time permanent employment by cohort. These figures are for the Information Technology course row in the saved output.</p>
-                <dl class="evidence-metrics"><div><dt>Fresh graduates in full-time permanent employment</dt><dd>49.30%</dd></div><div><dt>Post-NS graduates in full-time permanent employment</dt><dd>72.00%</dd></div></dl>
-                <p class="evidence-note">This compares cohorts within the same course and employment definition. It describes the observed cohorts and does not isolate the effect of National Service.</p>
-                <div class="evidence-figures">
-                    <figure><a href="project-evidence/diploma-permanent-employment.webp" target="_blank" rel="noreferrer" aria-label="Enlarge Distribution of full-time permanent employment rates for the Fresh and Post-NS IT diploma cohorts in the 2024 T16 data."><img src="project-evidence/diploma-permanent-employment.webp" alt="Distribution of full-time permanent employment rates for the Fresh and Post-NS IT diploma cohorts in the 2024 T16 data." loading="lazy"></a><figcaption>Distribution of full-time permanent employment rates for the Fresh and Post-NS IT diploma cohorts in the 2024 T16 data.</figcaption></figure>
-                  </div>
-                <a class="evidence-source" href="https://github.com/Chu268/singapore-it-employment-analytics/blob/main/PDAS_CA2.ipynb" target="_blank" rel="noreferrer">Open the Singapore employment notebook</a>
-              </section>
-              <div class="case-actions">
-                <a href="https://github.com/Chu268/singapore-it-employment-analytics" target="_blank" rel="noreferrer" aria-label="View Singapore IT Employment Analytics on GitHub">View on GitHub</a>
-              </div>
-            </div>
-          </details>
+        <li class="project-entry" id="work-singapore-it-employment-analytics" data-type="data">
+          <a class="index-card" href="projects/singapore-it-employment-analytics/">
+            <span class="project-category">Data analytics</span>
+            <h3>Singapore IT Employment Analytics</h3>
+            <p>Used Python to compare employment and salary outcomes for computing degree and diploma graduates.</p>
+          </a>
         </li>
-        <li class="project-entry" id="case-library-lending-data-warehouse" data-type="data">
-          <details class="case-study">
-            <summary class="case-summary" aria-labelledby="title-library-lending-data-warehouse">
-              <span class="case-name"><span class="project-category">Data engineering</span><span id="title-library-lending-data-warehouse" class="case-title">Library Lending Data Warehouse</span></span>
-              <span class="case-teaser">Designed a lending warehouse with a star schema and used SQL to extract data for reporting.</span>
-              <span class="case-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="case-content">
-              <dl class="case-facts">
-                <div><dt>Problem</dt><dd>How can a library use operational lending records for reporting?</dd></div>
-                <div><dt>Approach</dt><dd>Our team designed a MySQL star schema with a loan fact table and member, book, time and staff dimensions. I wrote a separate book-level extraction query.</dd></div>
-                <div><dt>Findings</dt><dd>The warehouse supports queries for borrowing volumes, overdue returns, genre popularity and staff workload. The public repo includes the schema and reporting SQL.</dd></div>
-              </dl>
-              <section class="case-evidence" aria-labelledby="evidence-library-lending-data-warehouse">
-                <h3 id="evidence-library-lending-data-warehouse">Results and evidence</h3>
-                <p class="evidence-method">The public SQL contains eight reporting analyses. A separate operational SQL query extracts one row per book. The repo contains the schema and queries, and the underlying operational records are held separately.</p>
-                <dl class="evidence-metrics"><div><dt>Loan fact table</dt><dd>1</dd></div><div><dt>Dimensions</dt><dd>4</dd></div><div><dt>Reporting analyses</dt><dd>8</dd></div></dl>
-                <a class="evidence-source" href="https://github.com/Chu268/library-lending-data-warehouse/blob/main/warehouse-analytics.sql" target="_blank" rel="noreferrer">Inspect the reporting SQL</a>
-              </section>
-              <div class="case-actions">
-                <a href="https://github.com/Chu268/library-lending-data-warehouse" target="_blank" rel="noreferrer" aria-label="View Library Lending Data Warehouse on GitHub">View on GitHub</a>
-              </div>
-            </div>
-          </details>
+        <li class="project-entry" id="work-library-lending-data-warehouse" data-type="data">
+          <a class="index-card" href="projects/library-lending-data-warehouse/">
+            <span class="project-category">Data engineering</span>
+            <h3>Library Lending Data Warehouse</h3>
+            <p>Designed a lending warehouse with a star schema and used SQL to extract data for reporting.</p>
+          </a>
         </li>
-        <li class="project-entry" id="case-campus-relationships-in-neo4j" data-type="data">
-          <details class="case-study">
-            <summary class="case-summary" aria-labelledby="title-campus-relationships-in-neo4j">
-              <span class="case-name"><span class="project-category">Data engineering</span><span id="title-campus-relationships-in-neo4j" class="case-title">Campus Relationships in Neo4j</span></span>
-              <span class="case-teaser">Modelled campus connections in Neo4j and explored them with Cypher queries.</span>
-              <span class="case-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="case-content">
-              <dl class="case-facts">
-                <div><dt>Problem</dt><dd>How do students, modules, skills and projects connect across campus?</dd></div>
-                <div><dt>Approach</dt><dd>I modelled six node types in Neo4j and used Cypher constraints and relationship imports to build the graph.</dd></div>
-                <div><dt>Findings</dt><dd>The graph allows a query to follow a module to the skills it teaches and then to projects that need those skills.</dd></div>
-              </dl>
-              <section class="case-evidence" aria-labelledby="evidence-campus-relationships-in-neo4j">
-                <h3 id="evidence-campus-relationships-in-neo4j">Results and evidence</h3>
-                <p class="evidence-method">The import implements uniqueness constraints for students, modules, skills, projects, events, and industry partners. It builds enrolment, taught-skill, event participation, partner support, and project-skill relationships.</p>
-                <dl class="evidence-metrics"><div><dt>Node types</dt><dd>6</dd></div><div><dt>Relationship types</dt><dd>5</dd></div></dl>
-                <a class="evidence-source" href="https://github.com/Chu268/campus-relationships-in-neo4j/blob/main/campus-graph.cypher" target="_blank" rel="noreferrer">Inspect the Cypher import</a>
-              </section>
-              <div class="case-actions">
-                <a href="https://github.com/Chu268/campus-relationships-in-neo4j" target="_blank" rel="noreferrer" aria-label="View Campus Relationships in Neo4j on GitHub">View on GitHub</a>
-              </div>
-            </div>
-          </details>
+        <li class="project-entry" id="work-campus-relationships-in-neo4j" data-type="data">
+          <a class="index-card" href="projects/campus-relationships-in-neo4j/">
+            <span class="project-category">Data engineering</span>
+            <h3>Campus Relationships in Neo4j</h3>
+            <p>Modelled campus connections in Neo4j and explored them with Cypher queries.</p>
+          </a>
         </li>
-        <li class="project-entry" id="case-launch-location-analysis" data-type="data">
-          <details class="case-study">
-            <summary class="case-summary" aria-labelledby="title-launch-location-analysis">
-              <span class="case-name"><span class="project-category">Data analytics</span><span id="title-launch-location-analysis" class="case-title">Launch Location Analysis</span></span>
-              <span class="case-teaser">Used Power BI to compare locations and support a launch-site recommendation.</span>
-              <span class="case-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="case-content">
-              <dl class="case-facts">
-                <div><dt>Problem</dt><dd>Which locations should be considered for a launch in Singapore?</dd></div>
-                <div><dt>Approach</dt><dd>I built a Power BI analysis that compared accessibility, player activity, public suitability and overall appeal.</dd></div>
-                <div><dt>Outcome</dt><dd>Putting the four lenses together made the trade-offs visible and supported a location recommendation.</dd></div>
-              </dl>
-              <div class="case-actions">
-                <span class="project-note">Coursework summary</span>
-              </div>
-            </div>
-          </details>
+        <li class="project-entry" id="work-launch-location-analysis" data-type="data">
+          <a class="index-card" href="projects/launch-location-analysis/">
+            <span class="project-category">Data analytics</span>
+            <h3>Launch Location Analysis</h3>
+            <p>Used Power BI to compare locations and support a launch-site recommendation.</p>
+          </a>
         </li>
-        <li class="project-entry" id="case-sorting-algorithms-benchmarked" data-type="software">
-          <details class="case-study">
-            <summary class="case-summary" aria-labelledby="title-sorting-algorithms-benchmarked">
-              <span class="case-name"><span class="project-category">Software</span><span id="title-sorting-algorithms-benchmarked" class="case-title">Sorting Algorithms Benchmarked</span></span>
-              <span class="case-teaser">Benchmarked Bubble, Merge, Shell and Heap Sort and examined their trade-offs.</span>
-              <span class="case-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="case-content">
-              <dl class="case-facts">
-                <div><dt>Problem</dt><dd>How does the amount of work change as inputs get larger or more ordered?</dd></div>
-                <div><dt>Approach</dt><dd>Our team compared Bubble, Merge, Shell and Heap Sort across different inputs. We checked correctness and counted comparisons.</dd></div>
-                <div><dt>Findings</dt><dd>On the saved 100,000-element run, Merge Sort recorded about 1.54 million comparisons. The notebook’s Bubble Sort counter recorded about 9.94 billion.</dd></div>
-              </dl>
-              <section class="case-evidence" aria-labelledby="evidence-sorting-algorithms-benchmarked">
-                <h3 id="evidence-sorting-algorithms-benchmarked">Results and evidence</h3>
-                <p class="evidence-method">The notebook validates sorted output and counts comparisons. These are saved operation counts for the reported 100,000-element experiments.</p>
-                <div class="evidence-table-wrap"><table class="evidence-table">
-                    <caption class="evidence-caption">Saved comparison results</caption>
-                    <thead><tr><th scope="col">Algorithm</th><th scope="col">Recorded comparisons</th></tr></thead>
-                    <tbody><tr><th scope="row">Bubble Sort</th><td>9,937,900,620</td></tr><tr><th scope="row">Merge Sort</th><td>1,536,357</td></tr><tr><th scope="row">Shell Sort</th><td>4,343,611</td></tr><tr><th scope="row">Heap Sort</th><td>3,019,134</td></tr></tbody>
-                  </table></div>
-                <p class="evidence-note">The notebook compares Bubble and Merge, and Shell and Heap in their respective runs. These are counters from that implementation and are separate from the small interactive preview below.</p>
-                <a class="evidence-source" href="https://github.com/Chu268/sorting-algorithms-benchmarked/blob/main/sorting-benchmarks.ipynb" target="_blank" rel="noreferrer">Open the benchmark notebook</a>
-              </section>
-              <button type="button" class="demo-trigger" data-open-demo="sort" aria-haspopup="dialog" aria-controls="demo-sort" hidden>Compare sorting algorithms</button>
-              <dialog class="demo-dialog" id="demo-sort" data-demo="sort" aria-labelledby="demo-title-sort" aria-describedby="demo-info-sort">
-                <div class="demo-dialog-body">
-                  <header class="demo-header">
-                    <div><h3 id="demo-title-sort">Compare sorting algorithms</h3><p id="demo-info-sort">Run Bubble Sort and Merge Sort on the same list and compare their work.</p></div>
-                    <form method="dialog"><button class="demo-close" type="submit" autofocus>Close</button></form>
-                  </header>
-                  <div class="case-demo-inner">
-                    <label>Input order <select data-demo-input><option value="0">Mixed</option><option value="1">Already sorted</option><option value="2">Reverse sorted</option></select></label>
-                    <button type="button" data-demo-run>Compare</button>
-                    <p class="demo-result" data-demo-output role="status"></p>
-                  </div>
-                </div>
-              </dialog>
-              <div class="case-actions">
-                <a href="https://github.com/Chu268/sorting-algorithms-benchmarked" target="_blank" rel="noreferrer" aria-label="View Sorting Algorithms Benchmarked on GitHub">View on GitHub</a>
-              </div>
-            </div>
-          </details>
+        <li class="project-entry" id="work-sorting-algorithms-benchmarked" data-type="software">
+          <a class="index-card" href="projects/sorting-algorithms-benchmarked/">
+            <span class="project-category">Software</span>
+            <h3>Sorting Algorithms Benchmarked</h3>
+            <p>Benchmarked Bubble, Merge, Shell and Heap Sort and examined their trade-offs.</p>
+          </a>
         </li>
-        <li class="project-entry" id="case-rock-paper-scissors-arena" data-type="software">
-          <details class="case-study">
-            <summary class="case-summary" aria-labelledby="title-rock-paper-scissors-arena">
-              <span class="case-name"><span class="project-category">Software</span><span id="title-rock-paper-scissors-arena" class="case-title">Rock Paper Scissors Arena</span></span>
-              <span class="case-teaser">Built an interactive game backend with Node.js, Express and MySQL.</span>
-              <span class="case-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="case-content">
-              <dl class="case-facts">
-                <div><dt>Problem</dt><dd>Can a familiar game turn wellness challenge points into player progression?</dd></div>
-                <div><dt>Approach</dt><dd>I built a Node.js and Express API with MySQL for challenges, card purchases, arena matches and progression. The full app tracks wins, tiers and match history.</dd></div>
-                <div><dt>Findings</dt><dd>Challenge points can buy arena cards, and match outcomes feed progression and leaderboards. The browser preview lets you try the basic round rules.</dd></div>
-              </dl>
-              <section class="case-evidence" aria-labelledby="evidence-rock-paper-scissors-arena">
-                <h3 id="evidence-rock-paper-scissors-arena">Project evidence</h3>
-                <p class="evidence-method">The original UI uses an Express API and MySQL to persist rounds, scores, and progression. The playable preview below runs basic round rules directly in the browser.</p>
-                <a class="evidence-source" href="https://github.com/Chu268/rock-paper-scissors-arena/blob/main/public/match.html" target="_blank" rel="noreferrer">Inspect the original match page</a>
-              </section>
-              <button type="button" class="demo-trigger" data-open-demo="rps" aria-haspopup="dialog" aria-controls="demo-rps" hidden>Play a round</button>
-              <dialog class="demo-dialog" id="demo-rps" data-demo="rps" aria-labelledby="demo-title-rps" aria-describedby="demo-info-rps">
-                <div class="demo-dialog-body">
-                  <header class="demo-header">
-                    <div><h3 id="demo-title-rps">Rock Paper Scissors</h3><p id="demo-info-rps">Play against the browser. The original app uses accounts, cards and a database.</p></div>
-                    <form method="dialog"><button class="demo-close" type="submit" autofocus>Close</button></form>
-                  </header>
-                  <div class="case-demo-inner">
-                    <div class="demo-buttons">
-                      <button type="button" data-move="Rock">Rock</button>
-                      <button type="button" data-move="Paper">Paper</button>
-                      <button type="button" data-move="Scissors">Scissors</button>
-                      <button type="button" data-demo-reset>Reset</button>
-                    </div>
-                    <p class="demo-result" data-demo-output role="status">Choose a move to play.</p>
-                  </div>
-                </div>
-              </dialog>
-              <div class="case-actions">
-                <a href="https://github.com/Chu268/rock-paper-scissors-arena" target="_blank" rel="noreferrer" aria-label="View Rock Paper Scissors Arena on GitHub">View on GitHub</a>
-              </div>
-            </div>
-          </details>
+        <li class="project-entry" id="work-rock-paper-scissors-arena" data-type="software">
+          <a class="index-card" href="projects/rock-paper-scissors-arena/">
+            <span class="project-category">Software</span>
+            <h3>Rock Paper Scissors Arena</h3>
+            <p>Built an interactive game backend with Node.js, Express and MySQL.</p>
+          </a>
         </li>
-        <li class="project-entry" id="case-myanmar-cultural-guide" data-type="software">
-          <details class="case-study">
-            <summary class="case-summary" aria-labelledby="title-myanmar-cultural-guide">
-              <span class="case-name"><span class="project-category">Software</span><span id="title-myanmar-cultural-guide" class="case-title">Myanmar Cultural Guide</span></span>
-              <span class="case-teaser">Built a responsive Bootstrap site about Myanmar with form validation.</span>
-              <span class="case-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="case-content">
-              <dl class="case-facts">
-                <div><dt>Problem</dt><dd>How can a website introduce Myanmar’s history, cultural traditions and food?</dd></div>
-                <div><dt>Approach</dt><dd>I built three responsive pages using Bootstrap, CSS and JavaScript. The culture guide has expandable sections, and the feedback form validates input in the browser.</dd></div>
-                <div><dt>Findings</dt><dd>Visitors can explore the guide and try the form locally in the browser. Form entries are handled on the device.</dd></div>
-              </dl>
-              <section class="case-evidence" aria-labelledby="evidence-myanmar-cultural-guide">
-                <h3 id="evidence-myanmar-cultural-guide">Project evidence</h3>
-                <p class="evidence-method">The published site reproduces the three-file navigation flow from the project. The capital-city quiz, expandable content, and feedback form are usable in the live website.</p>
-                <a class="evidence-source" href="https://github.com/Chu268/myanmar-cultural-guide/blob/main/html/form.html" target="_blank" rel="noreferrer">Inspect the feedback form source</a>
-              </section>
-              <div class="case-actions">
-                <a href="https://github.com/Chu268/myanmar-cultural-guide" target="_blank" rel="noreferrer" aria-label="View Myanmar Cultural Guide on GitHub">View on GitHub</a>
-                <a class="button-link" href="https://chu268.github.io/myanmar-cultural-guide/html/index.html" target="_blank" rel="noreferrer">Open live website</a>
-              </div>
-            </div>
-          </details>
+        <li class="project-entry" id="work-myanmar-cultural-guide" data-type="software">
+          <a class="index-card" href="projects/myanmar-cultural-guide/">
+            <span class="project-category">Software</span>
+            <h3>Myanmar Cultural Guide</h3>
+            <p>Built a responsive Bootstrap site about Myanmar with form validation.</p>
+          </a>
         </li>
-        <li class="project-entry" id="case-dna-mutation-simulator" data-type="software">
-          <details class="case-study">
-            <summary class="case-summary" aria-labelledby="title-dna-mutation-simulator">
-              <span class="case-name"><span class="project-category">Data structures</span><span id="title-dna-mutation-simulator" class="case-title">DNA Mutation Simulator</span></span>
-              <span class="case-teaser">Built a linked-list simulation with undo for a data structures assignment.</span>
-              <span class="case-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="case-content">
-              <dl class="case-facts">
-                <div><dt>Problem</dt><dd>How can a data structure represent edits to a sequence and undo them?</dd></div>
-                <div><dt>Approach</dt><dd>I represented a sequence as a linked list and used an undo stack to reverse edits in the coursework simulator.</dd></div>
-                <div><dt>Outcome</dt><dd>The project demonstrates traversal, editing and restoring prior states in a string-based simulation.</dd></div>
-              </dl>
-              <div class="case-actions">
-                <span class="project-note">Coursework summary</span>
-              </div>
-            </div>
-          </details>
+        <li class="project-entry" id="work-dna-mutation-simulator" data-type="software">
+          <a class="index-card" href="projects/dna-mutation-simulator/">
+            <span class="project-category">Data structures</span>
+            <h3>DNA Mutation Simulator</h3>
+            <p>Built a linked-list simulation with undo for a data structures assignment.</p>
+          </a>
         </li>
       </ul>
     </section>

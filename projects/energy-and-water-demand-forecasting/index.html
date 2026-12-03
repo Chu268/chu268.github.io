@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compared ETS and SARIMAX for monthly electricity, gas and water demand.">
+  <meta name="theme-color" content="#f7f3ea">
+  <title>Energy and Water Demand Forecasting | Eaint Chu Nay Chi</title>
+  <link rel="canonical" href="https://chu268.github.io/projects/energy-and-water-demand-forecasting/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=project-pages">
+  <script src="../../project.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="../../" aria-label="Eaint Chu Nay Chi, home">Chu<span>.</span></a>
+      <nav aria-label="Primary navigation">
+        <a href="../../#all-projects">All projects</a>
+        <a href="../../#about">About</a>
+        <a href="../../#personal">After hours</a>
+      </nav>
+      <a class="header-contact" href="../../#contact">Contact</a>
+    </div>
+  </header>
+  <main class="project-page" id="main">
+    <a class="case-back" href="../../#work-energy-and-water-demand-forecasting">Back to all projects</a>
+    <article aria-labelledby="case-title">
+      <header class="project-hero has-figure">
+        <div class="project-intro">
+          <p class="project-category">Time series</p>
+          <h1 id="case-title">Energy and Water Demand Forecasting</h1>
+          <p class="project-lead">Compared ETS and SARIMAX for monthly electricity, gas and water demand.</p>
+
+          <div class="project-page-actions"><a href="https://github.com/Chu268/energy-and-water-demand-forecasting" target="_blank" rel="noreferrer" aria-label="View Energy and Water Demand Forecasting on GitHub">View on GitHub</a></div>
+        </div>
+        <div class="case-hero-figure"><figure><a href="../../project-evidence/electricity-holdout.webp" target="_blank" rel="noreferrer" aria-label="Enlarge Saved electricity forecast plotted against test-period observations."><img src="../../project-evidence/electricity-holdout.webp" alt="Saved electricity forecast plotted against test-period observations." loading="lazy"></a><figcaption>Saved electricity forecast plotted against test-period observations.</figcaption></figure></div>
+      </header>
+      <div class="project-detail">
+        <dl class="case-facts">
+        <div><dt>Problem</dt><dd>Which time-series method generalises better for electricity, gas and water?</dd></div>
+        <div><dt>Approach</dt><dd>I compared seasonal exponential smoothing with SARIMAX using chronological train, validation and test periods.</dd></div>
+        <div><dt>Findings</dt><dd>Test MAPE was 3.47% for electricity with SARIMAX, 11.64% for gas with ETS and 22.19% for water with SARIMAX. The best model varied by utility.</dd></div>
+      </dl>
+      <section class="case-evidence" aria-labelledby="evidence-energy-and-water-demand-forecasting">
+        <h3 id="evidence-energy-and-water-demand-forecasting">Results and evidence</h3>
+        <p class="evidence-method">I used time-ordered training, validation and test periods for monthly utility series. MAPE below is from the held-out test period.</p>
+        <div class="evidence-table-wrap"><table class="evidence-table">
+            <caption class="evidence-caption">Saved comparison results</caption>
+            <thead><tr><th scope="col">Utility</th><th scope="col">Selected model</th><th scope="col">Test MAPE</th></tr></thead>
+            <tbody><tr><th scope="row">Electricity</th><td>SARIMAX</td><td>3.47%</td></tr><tr><th scope="row">Gas</th><td>ETS</td><td>11.64%</td></tr><tr><th scope="row">Water</th><td>SARIMAX</td><td>22.19%</td></tr></tbody>
+          </table></div>
+        <p class="evidence-note">For gas, tuned SARIMAX scored 14.48% on test despite looking better on validation. Water had the highest test error among the three series.</p>
+
+        <a class="evidence-source" href="https://github.com/Chu268/energy-and-water-demand-forecasting/blob/main/energy-and-water-demand-forecasting.ipynb" target="_blank" rel="noreferrer">Open the forecasting notebook</a>
+      </section>
+      </div>
+    </article>
+    <nav class="case-pagination" aria-label="More projects">
+      <a href="../customer-spending-segmentation/"><span>Previous project</span><strong>Customer Spending Segmentation</strong></a>
+      <a href="../flatsight/"><span>Next project</span><strong>FlatSight</strong></a>
+    </nav>
+
+  </main>
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Eaint Chu Nay Chi</p>
+    <a href="../../#all-projects">All projects</a>
+  </footer>
+</body>
+</html>

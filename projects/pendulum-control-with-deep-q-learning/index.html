@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Supported a team study of how gravity and tuning affect a DQN agent’s ability to balance a simulated pendulum.">
+  <meta name="theme-color" content="#f7f3ea">
+  <title>Pendulum Control with Deep Q-Learning | Eaint Chu Nay Chi</title>
+  <link rel="canonical" href="https://chu268.github.io/projects/pendulum-control-with-deep-q-learning/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=project-pages">
+  <script src="../../project.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="../../" aria-label="Eaint Chu Nay Chi, home">Chu<span>.</span></a>
+      <nav aria-label="Primary navigation">
+        <a href="../../#all-projects">All projects</a>
+        <a href="../../#about">About</a>
+        <a href="../../#personal">After hours</a>
+      </nav>
+      <a class="header-contact" href="../../#contact">Contact</a>
+    </div>
+  </header>
+  <main class="project-page" id="main">
+    <a class="case-back" href="../../#work-pendulum-control-with-deep-q-learning">Back to all projects</a>
+    <article aria-labelledby="case-title">
+      <header class="project-hero has-figure">
+        <div class="project-intro">
+          <p class="project-category">Reinforcement learning</p>
+          <h1 id="case-title">Pendulum Control with Deep Q-Learning</h1>
+          <p class="project-lead">Supported a team study of how gravity and tuning affect a DQN agent’s ability to balance a simulated pendulum.</p>
+          <dl class="evidence-metrics"><div><dt>Refined free-fall upright control</dt><dd>85.13%</dd></div><div><dt>Refined free-fall mean return</dt><dd>−60.15</dd></div></dl>
+          <div class="project-page-actions"><a href="https://github.com/Chu268/pendulum-control-with-deep-q-learning" target="_blank" rel="noreferrer" aria-label="View Pendulum Control with Deep Q-Learning on GitHub">View on GitHub</a></div>
+        </div>
+        <div class="case-hero-figure"><figure><a href="../../project-evidence/pendulum-refinement.webp" target="_blank" rel="noreferrer" aria-label="Enlarge Saved comparison of upright-control rates before and after refinement."><img src="../../project-evidence/pendulum-refinement.webp" alt="Saved comparison of upright-control rates before and after refinement." loading="lazy"></a><figcaption>Saved comparison of upright-control rates before and after refinement.</figcaption></figure></div>
+      </header>
+      <div class="project-detail">
+        <dl class="case-facts">
+        <div><dt>Problem</dt><dd>How does gravity affect a DQN agent learning to swing up and balance a pendulum?</dd></div>
+        <div><dt>Approach</dt><dd>Our team discretised the simulator’s continuous torque. I helped review the experiments, tuning choices and evaluation across four gravity conditions.</dd></div>
+        <div><dt>Findings</dt><dd>The refined free-fall agent reached 85.13% upright control across the reported evaluation, up from 23.83% before refinement. It also had the best mean return in the final comparison.</dd></div>
+      </dl>
+      <section class="case-evidence" aria-labelledby="evidence-pendulum-control-with-deep-q-learning">
+        <h3 id="evidence-pendulum-control-with-deep-q-learning">Results and evidence</h3>
+        <p class="evidence-method">Our team evaluated trained DQN policies in the Pendulum simulator using three training seeds and 20 fixed evaluation seeds. This is simulator evidence.</p>
+
+        <div class="evidence-table-wrap"><table class="evidence-table">
+            <caption class="evidence-caption">Saved comparison results</caption>
+            <thead><tr><th scope="col">Gravity condition</th><th scope="col">Original upright control</th><th scope="col">Refined upright control</th></tr></thead>
+            <tbody><tr><th scope="row">Free-fall</th><td>23.83%</td><td>85.13%</td></tr><tr><th scope="row">Anti-gravity</th><td>49.79%</td><td>85.10%</td></tr></tbody>
+          </table></div>
+        <p class="evidence-note">Free-fall led on mean return. Refined anti-gravity had lower mean absolute angle error (11.23° versus 13.85°), so the preferred policy depends on the metric.</p>
+
+        <a class="evidence-source" href="https://github.com/Chu268/pendulum-control-with-deep-q-learning/blob/main/pendulum-control-with-deep-q-learning.ipynb" target="_blank" rel="noreferrer">Open the DQN evaluation notebook</a>
+      </section>
+      </div>
+    </article>
+    <nav class="case-pagination" aria-label="More projects">
+      <a href="../cifar10-conditional-image-generation/"><span>Previous project</span><strong>Class-Conditional Image Generation on CIFAR-10</strong></a>
+      <a href="../factory-machine-fault-detection/"><span>Next project</span><strong>Factory Machine Fault Detection</strong></a>
+    </nav>
+
+  </main>
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Eaint Chu Nay Chi</p>
+    <a href="../../#all-projects">All projects</a>
+  </footer>
+</body>
+</html>
