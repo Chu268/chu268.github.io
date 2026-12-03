@@ -88,10 +88,7 @@ const filters = archive.querySelector("[data-project-filters]");
 const projects = [...archive.querySelectorAll("[data-type]")];
 const projectCount = archive.querySelector("[data-project-count]");
 filters.hidden = false;
-filters.addEventListener("click", (event) => {
-  const filter = event.target.closest("[data-filter]");
-  if (!filter) return;
-
+function applyProjectFilter(filter) {
   filters.querySelectorAll("[data-filter]").forEach((button) => {
     button.setAttribute("aria-pressed", String(button === filter));
   });
@@ -100,4 +97,126 @@ filters.addEventListener("click", (event) => {
     return !project.hidden;
   }).length;
   projectCount.textContent = `${visible} projects`;
+}
+
+filters.addEventListener("click", (event) => {
+  const filter = event.target.closest("[data-filter]");
+  if (filter) applyProjectFilter(filter);
 });
+
+function openLinkedCase() {
+  const project = document.getElementById(window.location.hash.slice(1));
+  if (!project?.matches(".project-entry")) return;
+  if (project.hidden) applyProjectFilter(filters.querySelector("[data-filter='all']"));
+
+  const details = project.querySelector(".case-study");
+  details.open = true;
+  requestAnimationFrame(() => {
+    details.querySelector(".case-summary").focus({ preventScroll: true });
+    project.scrollIntoView({ block: "start" });
+  });
+}
+
+window.addEventListener("hashchange", openLinkedCase);
+carousel.querySelectorAll('a[href^="#case-"]').forEach((link) => {
+  link.addEventListener("click", (event) => {
+    if (window.location.hash !== link.hash) return;
+    event.preventDefault();
+    openLinkedCase();
+  });
+});
+openLinkedCase();
+
+const policyDemo = document.querySelector('[data-demo="qai"]');
+const policyVerdicts = [
+  "Verified. The address-change answer is supported by the current fictional procedure.",
+  "Conflicts with policy. The answer cites a superseded transfer limit and is sent for human review.",
+  "Unconfirmed. The mock assistant finds no approved source for the crypto transfer question, so the case goes to a reviewer."
+];
+policyDemo.querySelector("[data-demo-run]").addEventListener("click", () => {
+  const selected = policyDemo.querySelector("[data-demo-input]").value;
+  policyDemo.querySelector("[data-demo-output]").textContent = policyVerdicts[selected];
+});
+policyDemo.hidden = false;
+
+function bubbleComparisonCount(values) {
+  const items = [...values];
+  let comparisons = 0;
+  for (let end = items.length - 1; end > 0; end -= 1) {
+    let swapped = false;
+    for (let i = 0; i < end; i += 1) {
+      comparisons += 1;
+      if (items[i] <= items[i + 1]) continue;
+      [items[i], items[i + 1]] = [items[i + 1], items[i]];
+      swapped = true;
+    }
+    if (!swapped) break;
+  }
+  return comparisons;
+}
+
+function mergeWithCount(values) {
+  if (values.length < 2) return { items: values, comparisons: 0 };
+
+  const middle = Math.floor(values.length / 2);
+  const left = mergeWithCount(values.slice(0, middle));
+  const right = mergeWithCount(values.slice(middle));
+  const items = [];
+  let comparisons = left.comparisons + right.comparisons;
+  let i = 0;
+  let j = 0;
+  while (i < left.items.length && j < right.items.length) {
+    comparisons += 1;
+    if (left.items[i] <= right.items[j]) {
+      items.push(left.items[i++]);
+    } else {
+      items.push(right.items[j++]);
+    }
+  }
+  return { items: items.concat(left.items.slice(i), right.items.slice(j)), comparisons };
+}
+
+const sortDemo = document.querySelector('[data-demo="sort"]');
+const sortInputs = [
+  [7, 3, 10, 1, 6, 4, 9, 2, 8, 5],
+  [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+  [10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
+];
+sortDemo.querySelector("[data-demo-run]").addEventListener("click", () => {
+  const values = sortInputs[sortDemo.querySelector("[data-demo-input]").value];
+  const bubble = bubbleComparisonCount(values);
+  const merge = mergeWithCount(values);
+  sortDemo.querySelector("[data-demo-output]").textContent =
+    `Input: ${values.join(", ")}. Sorted: ${merge.items.join(", ")}. Bubble Sort: ${bubble} comparisons. Merge Sort: ${merge.comparisons} comparisons.`;
+});
+sortDemo.hidden = false;
+
+const gameDemo = document.querySelector('[data-demo="rps"]');
+const gameOutput = gameDemo.querySelector("[data-demo-output]");
+const moves = ["Rock", "Paper", "Scissors"];
+const beats = { Rock: "Scissors", Paper: "Rock", Scissors: "Paper" };
+let playerScore = 0;
+let browserScore = 0;
+gameDemo.addEventListener("click", ({ target }) => {
+  const button = target.closest("button");
+  if (!button) return;
+
+  if (button.hasAttribute("data-demo-reset")) {
+    playerScore = 0;
+    browserScore = 0;
+    gameOutput.textContent = "Score reset. Choose a move to play.";
+    return;
+  }
+  const player = button.dataset.move;
+  const opponent = moves[Math.floor(Math.random() * moves.length)];
+  let outcome = "Draw.";
+  if (beats[player] === opponent) {
+    playerScore += 1;
+    outcome = "You win this round.";
+  } else if (beats[opponent] === player) {
+    browserScore += 1;
+    outcome = "The browser wins this round.";
+  }
+  gameOutput.textContent = `You played ${player}. The browser played ${opponent}. ${outcome} Score: you ${playerScore}, browser ${browserScore}.`;
+});
+gameDemo.hidden = false;
