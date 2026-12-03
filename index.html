@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,650&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=project-gallery">
-  <script src="script.js?v=project-gallery" defer></script>
+  <link rel="stylesheet" href="styles.css?v=profile-notes">
+  <script src="script.js?v=profile-notes" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#rooms">Skip to the three rooms</a>
@@ -112,42 +112,61 @@
     <div class="room-panels" aria-live="polite">
       <section class="room-panel" id="about-panel" data-room-panel="about" hidden aria-labelledby="about-title">
         <button class="panel-close" data-close-room aria-label="Close About me">Close <span aria-hidden="true">×</span></button>
-        <div class="panel-intro">
-          <p class="eyebrow">Room 01 · About me</p>
-          <h2 id="about-title">Careful with the details.<br><em>Curious about the whole picture.</em></h2>
-          <p>I’m Eaint Chu Nay Chi, an Applied AI &amp; Analytics student in Singapore. I enjoy the full path from messy data and an unclear question to a model, explanation or product that makes sense to someone else.</p>
+        <div class="panel-intro profile-intro">
+          <h2 id="about-title">About me</h2>
+          <p>I’m Eaint Chu Nay Chi, a Year 2 Applied AI &amp; Analytics student at Singapore Polytechnic. I enjoy taking a messy dataset or an open question and turning it into a model, dashboard or tool people can use. I’m looking for internships in AI engineering and data analytics.</p>
         </div>
-        <div class="about-layout">
-          <div class="letter-card">
-            <p class="handwritten">Dear future team,</p>
-            <p>I bring a strong academic foundation, but I care just as much about being useful: checking assumptions, documenting decisions, learning quickly and making technical work easier to understand.</p>
-            <p>The internship I’m looking for sits somewhere around applied AI, data analytics or backend engineering — ideally with real users, honest feedback and room to keep growing.</p>
-            <p class="signature">Eaint</p>
+
+        <div class="profile-grid">
+          <section class="profile-paper" aria-labelledby="education-title">
+            <h3 id="education-title">Education</h3>
+            <ul class="profile-timeline">
+              <li>
+                <small>Currently studying · Year 2</small>
+                <h4>Singapore Polytechnic</h4>
+                <p>Diploma in Applied AI &amp; Analytics</p>
+              </li>
+            </ul>
+            <div class="profile-recognition">
+              <h4>Director’s Honour Roll</h4>
+              <p>Top 10% of the cohort · CGPA 3.97 / 4.00</p>
+            </div>
+          </section>
+
+          <section class="profile-paper" aria-labelledby="experience-title">
+            <h3 id="experience-title">Team experience</h3>
+            <ul class="profile-timeline">
+              <li>
+                <small>OCBC Ignite Innovation Challenge</small>
+                <h4><a href="https://github.com/William35-f/OCBC_ignite_QAI">Q AI by Quadrant</a></h4>
+                <p>We built a prototype to check AI-generated banking answers against policy and send uncertain answers for human review.</p>
+              </li>
+              <li>
+                <small>Analytics coursework</small>
+                <h4><a href="https://github.com/Chu268/singapore-it-employment-analytics">Singapore IT Employment Analytics</a></h4>
+                <p>I helped clean and visualise Singapore employment data to compare degree and diploma outcomes.</p>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <section class="profile-skills" aria-labelledby="skills-title">
+          <h3 id="skills-title">Skills</h3>
+          <div class="skill-grid">
+            <div>
+              <h4>AI &amp; machine learning</h4>
+              <ul><li>Python</li><li>scikit-learn</li><li>TensorFlow</li><li>Keras</li><li>MLflow</li></ul>
+            </div>
+            <div>
+              <h4>Data &amp; analytics</h4>
+              <ul><li>SQL</li><li>pandas</li><li>GeoPandas</li><li>Tableau</li><li>Power BI</li></ul>
+            </div>
+            <div>
+              <h4>Software &amp; databases</h4>
+              <ul><li>Git</li><li>Node.js</li><li>Express</li><li>MySQL</li><li>Neo4j</li></ul>
+            </div>
           </div>
-          <div class="about-stack">
-            <article>
-              <span class="mini-icon" aria-hidden="true">↗</span>
-              <h3>How I learn</h3>
-              <p>I test ideas in code, compare approaches and trace results back to the data instead of stopping at the first working answer.</p>
-            </article>
-            <article>
-              <span class="mini-icon" aria-hidden="true">◎</span>
-              <h3>How I build</h3>
-              <p>I like the join between analysis and engineering: clean data, sensible models, readable logic and an interface people can navigate.</p>
-            </article>
-            <article>
-              <span class="mini-icon" aria-hidden="true">✦</span>
-              <h3>How I contribute</h3>
-              <p>With reliability, thoughtful questions and the willingness to learn the unfamiliar part instead of working around it.</p>
-            </article>
-          </div>
-        </div>
-        <div class="credential-strip" aria-label="Academic highlights">
-          <span>Singapore Polytechnic</span>
-          <span>Diploma in Applied AI &amp; Analytics</span>
-          <span>3.97 / 4.00 CGPA</span>
-          <span>Director’s Honour Roll · Top 10%</span>
-        </div>
+        </section>
       </section>
 
       <section class="room-panel projects-panel" id="projects-panel" data-room-panel="projects" hidden aria-labelledby="projects-title">

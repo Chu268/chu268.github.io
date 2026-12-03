@@ -66,9 +66,7 @@ if (initialRoom === "all-projects") {
   requestAnimationFrame(() => document.querySelector("#all-projects").scrollIntoView());
 } else if (["about", "projects", "personal"].includes(initialRoom)) {
   openRoom(initialRoom, false);
-  if (initialRoom === "projects") {
-    requestAnimationFrame(() => document.querySelector("#projects-panel").scrollIntoView());
-  }
+  requestAnimationFrame(() => document.getElementById(`${initialRoom}-panel`).scrollIntoView());
 }
 
 document.querySelector("#year").textContent = new Date().getFullYear();
