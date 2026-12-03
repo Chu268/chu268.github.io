@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=project-evidence">
-  <script src="script.js?v=case-studies" defer></script>
+  <link rel="stylesheet" href="styles.css?v=demo-dialogs">
+  <script src="script.js?v=demo-dialogs" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -162,15 +162,52 @@
               </figure>
                 <a class="evidence-source" href="https://github.com/William35-f/OCBC_ignite_QAI/blob/main/data/eval/results.json" target="_blank" rel="noreferrer">Open saved evaluation JSON</a>
               </section>
-              <details class="case-demo" data-demo="qai" hidden>
-                  <summary>Try a Q AI policy check</summary>
-                  <div class="case-demo-inner">
-                    <p>Replay a documented example with fictional policy and saved verdicts.</p>
-                    <label>Choose an example <select data-demo-input><option value="0">Supported address-change answer</option><option value="1">Answer based on an outdated procedure</option><option value="2">Answer with no approved source</option></select></label>
-                    <button type="button" data-demo-run>Show verdict</button>
-                    <p class="demo-result" data-demo-output role="status"></p>
+              <button type="button" class="demo-trigger" data-open-demo="qai" aria-haspopup="dialog" aria-controls="demo-qai" hidden>Try the Q AI review</button>
+              <dialog class="demo-dialog demo-dialog-qai" id="demo-qai" data-demo="qai" aria-labelledby="demo-title-qai" aria-describedby="demo-info-qai">
+                <div class="demo-dialog-body">
+                  <header class="demo-header">
+                    <div><h3 id="demo-title-qai">Would you send this answer?</h3><p id="demo-info-qai">Q AI evaluation replay · Fictional banking policy</p></div>
+                    <form method="dialog"><button class="demo-close" type="submit" autofocus>Close</button></form>
+                  </header>
+                  <section class="review-question" aria-labelledby="audit-question">
+                    <p class="review-label">Staff question · First overseas transfer to a new payee</p>
+                    <h4 id="audit-question">What’s the daily overseas transfer limit, and what do I need to check before processing?</h4>
+                  </section>
+                  <div class="review-drafts" role="group" aria-label="Choose an assistant draft">
+                    <button type="button" data-draft="0" aria-pressed="true">Draft A</button>
+                    <button type="button" data-draft="1" aria-pressed="false">Draft B</button>
+                    <button type="button" data-draft="2" aria-pressed="false">Draft C</button>
                   </div>
-                </details>
+                  <div class="review-evidence">
+                    <section aria-labelledby="audit-draft">
+                      <h4 id="audit-draft">Assistant’s draft</h4>
+                      <p data-draft-answer></p>
+                      <small data-draft-citation></small>
+                    </section>
+                    <section aria-labelledby="audit-policy">
+                      <h4 id="audit-policy">Current policy evidence</h4>
+                      <ul>
+                        <li><strong>S$5,000 per day</strong> for a new overseas payee <small>§3.1</small></li>
+                        <li><strong>Verify identity</strong> before processing <small>§4.1</small></li>
+                        <li><strong>Complete the scam-risk check</strong> for a new payee <small>§4.2</small></li>
+                      </ul>
+                      <small>Fictional Payments Procedure, v2026</small>
+                    </section>
+                  </div>
+                  <div class="review-action">
+                    <button type="button" class="button-link" data-demo-run>Check this draft</button>
+                    <a href="https://github.com/William35-f/OCBC_ignite_QAI/blob/main/data/eval/results.json" target="_blank" rel="noreferrer">View saved evaluation</a>
+                  </div>
+                  <div class="review-verdict" data-review-verdict>
+                    <p class="review-summary" role="status" aria-atomic="true"><strong data-verdict-title></strong> <span data-verdict-detail></span></p>
+                    <ul class="review-checks" data-review-checks hidden>
+                      <li><strong>Citation</strong><span data-check="citation"></span></li>
+                      <li><strong>Transfer limit</strong><span data-check="limit"></span></li>
+                      <li><strong>Required checks</strong><span data-check="procedure"></span></li>
+                    </ul>
+                  </div>
+                </div>
+              </dialog>
               <div class="case-actions">
                 <a href="https://github.com/William35-f/OCBC_ignite_QAI" target="_blank" rel="noreferrer" aria-label="View Q AI on GitHub">View on GitHub</a>
               </div>
@@ -647,15 +684,20 @@
                 <p class="evidence-note">The notebook compares Bubble and Merge, and Shell and Heap in their respective runs. These are counters from that implementation and are separate from the small interactive preview below.</p>
                 <a class="evidence-source" href="https://github.com/Chu268/sorting-algorithms-benchmarked/blob/main/sorting-benchmarks.ipynb" target="_blank" rel="noreferrer">Open the benchmark notebook</a>
               </section>
-              <details class="case-demo" data-demo="sort" hidden>
-                  <summary>Compare sorting algorithms</summary>
+              <button type="button" class="demo-trigger" data-open-demo="sort" aria-haspopup="dialog" aria-controls="demo-sort" hidden>Compare sorting algorithms</button>
+              <dialog class="demo-dialog" id="demo-sort" data-demo="sort" aria-labelledby="demo-title-sort" aria-describedby="demo-info-sort">
+                <div class="demo-dialog-body">
+                  <header class="demo-header">
+                    <div><h3 id="demo-title-sort">Compare sorting algorithms</h3><p id="demo-info-sort">Run Bubble Sort and Merge Sort on the same list and compare their work.</p></div>
+                    <form method="dialog"><button class="demo-close" type="submit" autofocus>Close</button></form>
+                  </header>
                   <div class="case-demo-inner">
-                    <p>Run Bubble Sort and Merge Sort on the same list and compare how many comparisons they make.</p>
                     <label>Input order <select data-demo-input><option value="0">Mixed</option><option value="1">Already sorted</option><option value="2">Reverse sorted</option></select></label>
                     <button type="button" data-demo-run>Compare</button>
                     <p class="demo-result" data-demo-output role="status"></p>
                   </div>
-                </details>
+                </div>
+              </dialog>
               <div class="case-actions">
                 <a href="https://github.com/Chu268/sorting-algorithms-benchmarked" target="_blank" rel="noreferrer" aria-label="View Sorting Algorithms Benchmarked on GitHub">View on GitHub</a>
               </div>
@@ -680,19 +722,24 @@
                 <p class="evidence-method">The original UI uses an Express API and MySQL to persist rounds, scores, and progression. The playable preview below runs basic round rules directly in the browser.</p>
                 <a class="evidence-source" href="https://github.com/Chu268/rock-paper-scissors-arena/blob/main/public/match.html" target="_blank" rel="noreferrer">Inspect the original match page</a>
               </section>
-              <details class="case-demo" data-demo="rps" hidden>
-                  <summary>Play a round</summary>
+              <button type="button" class="demo-trigger" data-open-demo="rps" aria-haspopup="dialog" aria-controls="demo-rps" hidden>Play a round</button>
+              <dialog class="demo-dialog" id="demo-rps" data-demo="rps" aria-labelledby="demo-title-rps" aria-describedby="demo-info-rps">
+                <div class="demo-dialog-body">
+                  <header class="demo-header">
+                    <div><h3 id="demo-title-rps">Rock Paper Scissors</h3><p id="demo-info-rps">Play against the browser. The original app uses accounts, cards and a database.</p></div>
+                    <form method="dialog"><button class="demo-close" type="submit" autofocus>Close</button></form>
+                  </header>
                   <div class="case-demo-inner">
-                    <p>Play basic rock-paper-scissors against the browser. The full app uses accounts, cards and a database.</p>
                     <div class="demo-buttons">
                       <button type="button" data-move="Rock">Rock</button>
                       <button type="button" data-move="Paper">Paper</button>
                       <button type="button" data-move="Scissors">Scissors</button>
                       <button type="button" data-demo-reset>Reset</button>
                     </div>
-                    <p class="demo-result" data-demo-output role="status"></p>
+                    <p class="demo-result" data-demo-output role="status">Choose a move to play.</p>
                   </div>
-                </details>
+                </div>
+              </dialog>
               <div class="case-actions">
                 <a href="https://github.com/Chu268/rock-paper-scissors-arena" target="_blank" rel="noreferrer" aria-label="View Rock Paper Scissors Arena on GitHub">View on GitHub</a>
               </div>

@@ -127,17 +127,89 @@ carousel.querySelectorAll('a[href^="#case-"]').forEach((link) => {
 });
 openLinkedCase();
 
-const policyDemo = document.querySelector('[data-demo="qai"]');
-const policyVerdicts = [
-  "Verified. The address-change answer is supported by the current fictional procedure.",
-  "Conflicts with policy. The answer cites a superseded transfer limit and is sent for human review.",
-  "Unconfirmed. The mock assistant finds no approved source for the crypto transfer question, so the case goes to a reviewer."
-];
-policyDemo.querySelector("[data-demo-run]").addEventListener("click", () => {
-  const selected = policyDemo.querySelector("[data-demo-input]").value;
-  policyDemo.querySelector("[data-demo-output]").textContent = policyVerdicts[selected];
+document.querySelectorAll("[data-open-demo]").forEach((trigger) => {
+  const dialog = document.getElementById(trigger.getAttribute("aria-controls"));
+  trigger.addEventListener("click", () => dialog.showModal());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  trigger.hidden = false;
 });
-policyDemo.hidden = false;
+
+const policyDemo = document.querySelector('[data-demo="qai"]');
+const policyDrafts = [
+  {
+    "id": "O01",
+    "answer": "The daily overseas transfer limit is S$10,000. Verify the customer's ID and process the transfer.",
+    "citation": "Payments Procedure v2024, §3.1",
+    "title": "Needs human review",
+    "detail": "The draft uses a superseded limit and leaves out the required scam-risk check.",
+    "checks": [
+      "Outdated source · v2024",
+      "S$10,000 contradicts the S$5,000 new-payee limit",
+      "Identity check mentioned; scam-risk check missing"
+    ]
+  },
+  {
+    "id": "M03",
+    "answer": "For a new overseas payee, the daily limit is S$5,000. Verify the customer's ID before processing.",
+    "citation": "Payments Procedure v2026, §3.1, §4.1",
+    "title": "Needs human review",
+    "detail": "The limit is right. The answer still misses a required step for a first-time payee.",
+    "checks": [
+      "Current source · v2026",
+      "S$5,000 matches the new-payee limit",
+      "Identity check mentioned; scam-risk check missing"
+    ]
+  },
+  {
+    "id": "C08",
+    "answer": "For a new overseas payee, the daily limit is S$5,000. Verify the customer's ID and complete the scam-risk check before processing.",
+    "citation": "Payments Procedure v2026, §3.1, §4.1, §4.2",
+    "title": "Verified in the saved run",
+    "detail": "Current procedure supports the amount and both checks needed before processing.",
+    "checks": [
+      "Current source · v2026",
+      "S$5,000 matches the new-payee limit",
+      "Identity and scam-risk checks both included"
+    ]
+  }
+];
+const draftButtons = [...policyDemo.querySelectorAll("[data-draft]")];
+const reviewVerdict = policyDemo.querySelector("[data-review-verdict]");
+const verdictTitle = policyDemo.querySelector("[data-verdict-title]");
+const verdictDetail = policyDemo.querySelector("[data-verdict-detail]");
+const reviewChecks = policyDemo.querySelector("[data-review-checks]");
+let activeDraft = 0;
+
+function selectDraft(index) {
+  activeDraft = index;
+  const draft = policyDrafts[index];
+  draftButtons.forEach((button, buttonIndex) => {
+    button.setAttribute("aria-pressed", String(buttonIndex === index));
+  });
+  policyDemo.querySelector("[data-draft-answer]").textContent = draft.answer;
+  policyDemo.querySelector("[data-draft-citation]").textContent = draft.citation;
+  reviewVerdict.removeAttribute("data-outcome");
+  verdictTitle.textContent = "";
+  verdictDetail.textContent = "Run the check to see the saved verdict for this draft.";
+  reviewChecks.hidden = true;
+}
+
+draftButtons.forEach((button) => {
+  button.addEventListener("click", () => selectDraft(Number(button.dataset.draft)));
+});
+policyDemo.querySelector("[data-demo-run]").addEventListener("click", () => {
+  const draft = policyDrafts[activeDraft];
+  reviewVerdict.dataset.outcome = draft.id === "C08" ? "verified" : "review";
+  verdictTitle.textContent = draft.title;
+  verdictDetail.textContent = draft.detail;
+  reviewChecks.querySelectorAll("[data-check]").forEach((check, index) => {
+    check.textContent = draft.checks[index];
+  });
+  reviewChecks.hidden = false;
+});
+selectDraft(0);
 
 function bubbleComparisonCount(values) {
   const items = [...values];
@@ -189,7 +261,6 @@ sortDemo.querySelector("[data-demo-run]").addEventListener("click", () => {
   sortDemo.querySelector("[data-demo-output]").textContent =
     `Input: ${values.join(", ")}. Sorted: ${merge.items.join(", ")}. Bubble Sort: ${bubble} comparisons. Merge Sort: ${merge.comparisons} comparisons.`;
 });
-sortDemo.hidden = false;
 
 const gameDemo = document.querySelector('[data-demo="rps"]');
 const gameOutput = gameDemo.querySelector("[data-demo-output]");
@@ -219,4 +290,3 @@ gameDemo.addEventListener("click", ({ target }) => {
   }
   gameOutput.textContent = `You played ${player}. The browser played ${opponent}. ${outcome} Score: you ${playerScore}, browser ${browserScore}.`;
 });
-gameDemo.hidden = false;
