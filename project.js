@@ -89,6 +89,43 @@ if (policyDemo) {
 
 const sortDemo = document.querySelector('[data-demo="sort"]');
 if (sortDemo) {
+  function bubbleComparisonCount(values) {
+    const items = [...values];
+    let comparisons = 0;
+    for (let end = items.length - 1; end > 0; end -= 1) {
+      let swapped = false;
+      for (let i = 0; i < end; i += 1) {
+        comparisons += 1;
+        if (items[i] <= items[i + 1]) continue;
+        [items[i], items[i + 1]] = [items[i + 1], items[i]];
+        swapped = true;
+      }
+      if (!swapped) break;
+    }
+    return comparisons;
+  }
+
+  function mergeWithCount(values) {
+    if (values.length < 2) return { items: values, comparisons: 0 };
+
+    const middle = Math.floor(values.length / 2);
+    const left = mergeWithCount(values.slice(0, middle));
+    const right = mergeWithCount(values.slice(middle));
+    const items = [];
+    let comparisons = left.comparisons + right.comparisons;
+    let i = 0;
+    let j = 0;
+    while (i < left.items.length && j < right.items.length) {
+      comparisons += 1;
+      if (left.items[i] <= right.items[j]) {
+        items.push(left.items[i++]);
+      } else {
+        items.push(right.items[j++]);
+      }
+    }
+    return { items: items.concat(left.items.slice(i), right.items.slice(j)), comparisons };
+  }
+
   const sortInputs = [
     [7, 3, 10, 1, 6, 4, 9, 2, 8, 5],
     [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
