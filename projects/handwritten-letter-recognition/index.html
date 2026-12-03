@@ -3,75 +3,87 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Trained a CNN to classify 26 handwritten letters and achieved 94.99% test accuracy.">
-  <meta name="theme-color" content="#f7f3ea">
   <title>Handwritten Letter Recognition with CNNs | Eaint Chu Nay Chi</title>
+  <meta name="description" content="Trained a CNN to classify 26 handwritten letters and achieved 94.99% test accuracy.">
+  <meta name="author" content="Eaint Chu Nay Chi">
+  <meta property="og:title" content="Handwritten Letter Recognition with CNNs | Eaint Chu Nay Chi">
+  <meta property="og:description" content="Trained a CNN to classify 26 handwritten letters and achieved 94.99% test accuracy.">
+  <meta property="og:type" content="website">
   <link rel="canonical" href="https://chu268.github.io/projects/handwritten-letter-recognition/">
+  <meta name="theme-color" content="#e3e6d3">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='6' width='26' height='20' rx='2' fill='%23f5f2e3' stroke='%232d4a39' stroke-width='2'/%3E%3Cpath d='M3 11h26' stroke='%23614f93' stroke-width='2'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-size='10' fill='%232d4a39' text-anchor='middle'%3EChu%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=project-pages">
-  <script src="../../project.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Courier+Prime:wght@400;700&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=3">
+  <script src="../../site.js?v=3" defer></script>
+  <script src="../../project.js?v=3" defer></script>
 </head>
-<body>
+<body class="case">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="header-inner">
-      <a class="wordmark" href="../../" aria-label="Eaint Chu Nay Chi, home">Chu<span>.</span></a>
-      <nav aria-label="Primary navigation">
-        <a href="../../#all-projects">All projects</a>
-        <a href="../../#about">About</a>
-        <a href="../../#personal">After hours</a>
+    <div class="wrap header-inner">
+      <a class="signature" href="../../index.html">Chu<span aria-hidden="true">.</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../../index.html#display">Selected work</a>
+        <a href="../../index.html#catalogue">Catalogue</a>
+        <a href="../../index.html#record">Record</a>
+        <a href="../../index.html#shelf">Off the clock</a>
+        <a class="nav-cta" href="../../index.html#contact">Contact</a>
       </nav>
-      <a class="header-contact" href="../../#contact">Contact</a>
     </div>
   </header>
-  <main class="project-page" id="main">
-    <a class="case-back" href="../../#work-handwritten-letter-recognition">Back to all projects</a>
+
+  <main id="main" class="wrap">
+    <p class="crumbs"><a href="../../index.html#catalogue">Back to the catalogue</a></p>
     <article aria-labelledby="case-title">
-      <header class="project-hero has-figure">
-        <div class="project-intro">
-          <p class="project-category">Computer vision</p>
+      <header class="catalogue-card">
+        <div class="cc-call"><span>006.42</span><span>CHU</span></div>
+        <div class="cc-main">
+          <p class="cc-subject">Optical pattern recognition <span>·</span> Computer vision</p>
           <h1 id="case-title">Handwritten Letter Recognition with CNNs</h1>
-          <p class="project-lead">Trained a CNN to classify 26 handwritten letters and achieved 94.99% test accuracy.</p>
-          <dl class="evidence-metrics"><div><dt>Held-out test accuracy</dt><dd>94.99%</dd></div><div><dt>Test images</dt><dd>17,760</dd></div><div><dt>Test loss</dt><dd>0.1581</dd></div></dl>
-          <div class="project-page-actions"><a href="https://github.com/Chu268/handwritten-letter-recognition" target="_blank" rel="noreferrer" aria-label="View Handwritten Letter Recognition with CNNs on GitHub">View on GitHub</a></div>
+          <p class="cs-lead">Trained a CNN to classify 26 handwritten letters and achieved 94.99% test accuracy.</p>
+          <dl class="cc-fields">
+            <div><dt>Role</dt><dd>Individual</dd></div>
+            <div><dt>Context</dt><dd>Deep learning coursework</dd></div>
+            <div><dt>Tools</dt><dd>Python, TensorFlow, Keras, CNN</dd></div>
+          </dl>
+          <div class="cs-actions"><a class="btn btn-ghost" href="https://github.com/Chu268/handwritten-letter-recognition" target="_blank" rel="noreferrer">View the code on GitHub</a></div>
         </div>
-        <div class="case-hero-figure"><figure><a href="../../project-evidence/cnn-confusion.webp" target="_blank" rel="noreferrer" aria-label="Enlarge Final test confusion matrix across A–Z. Rows show true labels and columns show predicted labels. The notebook’s matrix indexes A–Z from 0 to 25."><img src="../../project-evidence/cnn-confusion.webp" alt="Final test confusion matrix across A–Z. Rows show true labels and columns show predicted labels. The notebook’s matrix indexes A–Z from 0 to 25." loading="lazy"></a><figcaption>Final test confusion matrix across A–Z. Rows show true labels and columns show predicted labels. The notebook’s matrix indexes A–Z from 0 to 25.</figcaption></figure></div>
       </header>
-      <div class="project-detail">
-        <dl class="case-facts">
-        <div><dt>Problem</dt><dd>How accurately can a CNN recognise 26 handwritten letters?</dd></div>
-        <div><dt>Approach</dt><dd>I compared CNN architectures and online and offline augmentation on EMNIST Letters. I retrained the selected offline-augmentation model before testing.</dd></div>
-        <div><dt>Findings</dt><dd>The selected model scored 94.60% on validation and 94.99% on the test set. The confusion matrix shows which letters the model still mixed up.</dd></div>
-      </dl>
-      <section class="case-evidence" aria-labelledby="evidence-handwritten-letter-recognition">
-        <h3 id="evidence-handwritten-letter-recognition">Results and evidence</h3>
-        <p class="evidence-method">I cleaned and reoriented the supplied EMNIST Letters images before splitting them into 56,832 training, 14,208 validation, and 17,760 test examples. The final three-block CNN was retrained with the combined training and validation sets and saved offline augmentations. The test set was held out until final evaluation.</p>
-
-        <div class="evidence-table-wrap"><table class="evidence-table">
-            <caption class="evidence-caption">Validation results used to select the CNN</caption>
-            <thead><tr><th scope="col">CNN experiment</th><th scope="col">Best validation accuracy</th><th scope="col">Lowest validation loss</th></tr></thead>
-            <tbody><tr><th scope="row">Baseline</th><td>91.53%</td><td>0.2791</td></tr><tr><th scope="row">Deeper three-block CNN</th><td>94.17%</td><td>0.1797</td></tr><tr><th scope="row">Targeted offline augmentation</th><td>94.34%</td><td>0.1741</td></tr><tr><th scope="row">Full offline augmentation</th><td>94.60%</td><td>0.1636</td></tr><tr><th scope="row">Online augmentation</th><td>94.57%</td><td>0.1603</td></tr></tbody>
-          </table></div>
-        <p class="evidence-note">Full offline augmentation won on validation accuracy by 0.03 percentage points over online augmentation. Online augmentation had the lower validation loss. On the final test set, L had 72% recall and I had 83% recall, so similar-looking letters were still a weak spot.</p>
-        <div class="evidence-figures">
-
-            <figure><a href="../../project-evidence/cnn-baseline-accuracy.webp" target="_blank" rel="noreferrer" aria-label="Enlarge Baseline CNN learning curve. Training accuracy climbed faster than validation accuracy."><img src="../../project-evidence/cnn-baseline-accuracy.webp" alt="Baseline CNN learning curve. Training accuracy climbed faster than validation accuracy." loading="lazy"></a><figcaption>Baseline CNN learning curve. Training accuracy climbed faster than validation accuracy.</figcaption></figure>
-          </div>
-        <a class="evidence-source" href="https://github.com/Chu268/handwritten-letter-recognition/blob/main/handwritten-letter-recognition.ipynb" target="_blank" rel="noreferrer">Open the original CNN notebook</a>
-      </section>
+      <dl class="readings"><div><dd>94.99%</dd><dt>Held-out test accuracy</dt></div><div><dd>17,760</dd><dt>Test images</dt></div><div><dd>0.1581</dd><dt>Test loss</dt></div></dl>
+      <figure class="plate cs-cover"><a href="../../project-evidence/cnn-confusion.webp" target="_blank" rel="noreferrer" aria-label="Open full-size image"><img src="../../project-evidence/cnn-confusion.webp" alt="Final test confusion matrix across A–Z. Rows show true labels and columns show predicted labels. The notebook’s matrix indexes A–Z from 0 to 25."></a><figcaption>Final test confusion matrix across A–Z. Rows show true labels and columns show predicted labels. The notebook’s matrix indexes A–Z from 0 to 25.</figcaption></figure>
+      <div class="cs-body">
+        <section class="cs-block"><h2>The question</h2><div class="cs-text"><p>How accurately can a CNN recognise 26 handwritten letters?</p></div></section>
+        <section class="cs-block"><h2>What I did</h2><div class="cs-text"><p>I compared CNN architectures and online and offline augmentation on EMNIST Letters. I retrained the selected offline-augmentation model before testing.</p></div></section>
+        <section class="cs-block"><h2>What I found</h2><div class="cs-text"><p>The selected model scored 94.60% on validation and 94.99% on the test set. The confusion matrix shows which letters the model still mixed up.</p></div></section>
+        <section class="cs-block"><h2>Evidence</h2><div class="cs-text cs-evidence">
+          <p>I cleaned and reoriented the supplied EMNIST Letters images before splitting them into 56,832 training, 14,208 validation, and 17,760 test examples. The final three-block CNN was retrained with the combined training and validation sets and saved offline augmentations. The test set was held out until final evaluation.</p>
+          <div class="table-wrap"><table><caption>Validation results used to select the CNN</caption><thead><tr><th scope="col">CNN experiment</th><th scope="col">Best validation accuracy</th><th scope="col">Lowest validation loss</th></tr></thead>
+<tbody><tr><th scope="row">Baseline</th><td>91.53%</td><td>0.2791</td></tr><tr><th scope="row">Deeper three-block CNN</th><td>94.17%</td><td>0.1797</td></tr><tr><th scope="row">Targeted offline augmentation</th><td>94.34%</td><td>0.1741</td></tr><tr><th scope="row">Full offline augmentation</th><td>94.60%</td><td>0.1636</td></tr><tr><th scope="row">Online augmentation</th><td>94.57%</td><td>0.1603</td></tr></tbody></table></div>
+          <aside class="caveat"><p class="pencil">worth knowing</p><p>Full offline augmentation won on validation accuracy by 0.03 percentage points over online augmentation. Online augmentation had the lower validation loss. On the final test set, L had 72% recall and I had 83% recall, so similar-looking letters were still a weak spot.</p></aside>
+          <figure class="plate"><a href="../../project-evidence/cnn-baseline-accuracy.webp" target="_blank" rel="noreferrer" aria-label="Open full-size image"><img src="../../project-evidence/cnn-baseline-accuracy.webp" alt="Baseline CNN learning curve. Training accuracy climbed faster than validation accuracy." loading="lazy"></a><figcaption>Baseline CNN learning curve. Training accuracy climbed faster than validation accuracy.</figcaption></figure>
+          <p><a class="btn btn-ghost" href="https://github.com/Chu268/handwritten-letter-recognition/blob/main/handwritten-letter-recognition.ipynb" target="_blank" rel="noreferrer">Open the original CNN notebook</a></p>
+        </div></section>
       </div>
     </article>
-    <nav class="case-pagination" aria-label="More projects">
-      <a href="../busconnectsg/"><span>Previous project</span><strong>BusConnectSG</strong></a>
-      <a href="../multilingual-pizza-review-sentiment/"><span>Next project</span><strong>Multilingual Pizza Review Sentiment</strong></a>
+    <nav class="pager" aria-label="More projects">
+      <a href="../cifar10-conditional-image-generation/index.html"><span>Previous card</span><strong>Class-Conditional Image Generation on CIFAR-10</strong></a>
+      <a href="../busconnectsg/index.html" class="pager-next"><span>Next card</span><strong>BusConnectSG</strong></a>
     </nav>
-
+    
   </main>
   <footer class="site-footer">
-    <p>© <span id="year"></span> Eaint Chu Nay Chi</p>
-    <a href="../../#all-projects">All projects</a>
+    <div class="wrap footer-inner">
+      <p>© <span id="year">2026</span> Eaint Chu Nay Chi, Singapore</p>
+      <p>Catalogue last updated December 2026</p>
+      <nav aria-label="Elsewhere">
+        <a href="https://github.com/Chu268" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/eaintchunaychi" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="mailto:eaintchunaychi@gmail.com">Email</a>
+      </nav>
+    </div>
   </footer>
+
 </body>
 </html>

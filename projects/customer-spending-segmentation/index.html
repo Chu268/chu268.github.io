@@ -3,67 +3,84 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Compared clustering methods and identified four groups based on demographics and spending behaviour.">
-  <meta name="theme-color" content="#f7f3ea">
   <title>Customer Spending Segmentation | Eaint Chu Nay Chi</title>
+  <meta name="description" content="Compared clustering methods and identified four groups based on demographics and spending behaviour.">
+  <meta name="author" content="Eaint Chu Nay Chi">
+  <meta property="og:title" content="Customer Spending Segmentation | Eaint Chu Nay Chi">
+  <meta property="og:description" content="Compared clustering methods and identified four groups based on demographics and spending behaviour.">
+  <meta property="og:type" content="website">
   <link rel="canonical" href="https://chu268.github.io/projects/customer-spending-segmentation/">
+  <meta name="theme-color" content="#e3e6d3">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='6' width='26' height='20' rx='2' fill='%23f5f2e3' stroke='%232d4a39' stroke-width='2'/%3E%3Cpath d='M3 11h26' stroke='%23614f93' stroke-width='2'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-size='10' fill='%232d4a39' text-anchor='middle'%3EChu%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=project-pages">
-  <script src="../../project.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Courier+Prime:wght@400;700&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=3">
+  <script src="../../site.js?v=3" defer></script>
+  <script src="../../project.js?v=3" defer></script>
 </head>
-<body>
+<body class="case">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="header-inner">
-      <a class="wordmark" href="../../" aria-label="Eaint Chu Nay Chi, home">Chu<span>.</span></a>
-      <nav aria-label="Primary navigation">
-        <a href="../../#all-projects">All projects</a>
-        <a href="../../#about">About</a>
-        <a href="../../#personal">After hours</a>
+    <div class="wrap header-inner">
+      <a class="signature" href="../../index.html">Chu<span aria-hidden="true">.</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../../index.html#display">Selected work</a>
+        <a href="../../index.html#catalogue">Catalogue</a>
+        <a href="../../index.html#record">Record</a>
+        <a href="../../index.html#shelf">Off the clock</a>
+        <a class="nav-cta" href="../../index.html#contact">Contact</a>
       </nav>
-      <a class="header-contact" href="../../#contact">Contact</a>
     </div>
   </header>
-  <main class="project-page" id="main">
-    <a class="case-back" href="../../#work-customer-spending-segmentation">Back to all projects</a>
+
+  <main id="main" class="wrap">
+    <p class="crumbs"><a href="../../index.html#catalogue">Back to the catalogue</a></p>
     <article aria-labelledby="case-title">
-      <header class="project-hero has-figure">
-        <div class="project-intro">
-          <p class="project-category">Unsupervised learning</p>
+      <header class="catalogue-card">
+        <div class="cc-call"><span>658.8</span><span>CHU</span></div>
+        <div class="cc-main">
+          <p class="cc-subject">Marketing <span>·</span> Unsupervised learning</p>
           <h1 id="case-title">Customer Spending Segmentation</h1>
-          <p class="project-lead">Compared clustering methods and identified four groups based on demographics and spending behaviour.</p>
-          <dl class="evidence-metrics"><div><dt>K-Means clusters</dt><dd>4</dd></div><div><dt>Mean income in the high-income, low-spending cluster</dt><dd>88.5k</dd></div><div><dt>Mean spending score in that cluster</dt><dd>16.8</dd></div></dl>
-          <div class="project-page-actions"><a href="https://github.com/Chu268/customer-spending-segmentation" target="_blank" rel="noreferrer" aria-label="View Customer Spending Segmentation on GitHub">View on GitHub</a></div>
+          <p class="cs-lead">Compared clustering methods and identified four groups based on demographics and spending behaviour.</p>
+          <dl class="cc-fields">
+            <div><dt>Role</dt><dd>Individual</dd></div>
+            <div><dt>Context</dt><dd>Machine learning coursework</dd></div>
+            <div><dt>Tools</dt><dd>Python, scikit-learn, K-Means, PCA</dd></div>
+          </dl>
+          <div class="cs-actions"><a class="btn btn-ghost" href="https://github.com/Chu268/customer-spending-segmentation" target="_blank" rel="noreferrer">View the code on GitHub</a></div>
         </div>
-        <div class="case-hero-figure"><figure><a href="../../project-evidence/customer-clusters.webp" target="_blank" rel="noreferrer" aria-label="Enlarge Saved K-Means scatter plot showing the four groups by income and spending score."><img src="../../project-evidence/customer-clusters.webp" alt="Saved K-Means scatter plot showing the four groups by income and spending score." loading="lazy"></a><figcaption>Saved K-Means scatter plot showing the four groups by income and spending score.</figcaption></figure></div>
       </header>
-      <div class="project-detail">
-        <dl class="case-facts">
-        <div><dt>Problem</dt><dd>Do age, income and spending reveal distinct customer groups?</dd></div>
-        <div><dt>Approach</dt><dd>I scaled the features and compared K-Means, hierarchical clustering and a Gaussian mixture model. PCA helped me visualise the clusters.</dd></div>
-        <div><dt>Findings</dt><dd>Four-cluster K-Means gave the clearest interpretation. One group combined the highest average income with the lowest spending score, a pattern worth investigating further.</dd></div>
-      </dl>
-      <section class="case-evidence" aria-labelledby="evidence-customer-spending-segmentation">
-        <h3 id="evidence-customer-spending-segmentation">Results and evidence</h3>
-        <p class="evidence-method">I compared clusters on scaled coursework customer features and interpreted the resulting groups in the original units.</p>
-
-        <p class="evidence-note">The highest-income cluster had the lowest mean spending score. This profile suggests a follow-up question and does not establish why the customers spent less.</p>
-
-        <a class="evidence-source" href="https://github.com/Chu268/customer-spending-segmentation/blob/main/customer-spending-segmentation.ipynb" target="_blank" rel="noreferrer">Open the clustering notebook</a>
-      </section>
+      <dl class="readings"><div><dd>4</dd><dt>K-Means clusters</dt></div><div><dd>88.5k</dd><dt>Mean income in the high-income, low-spending cluster</dt></div><div><dd>16.8</dd><dt>Mean spending score in that cluster</dt></div></dl>
+      <figure class="plate cs-cover"><a href="../../project-evidence/customer-clusters.webp" target="_blank" rel="noreferrer" aria-label="Open full-size image"><img src="../../project-evidence/customer-clusters.webp" alt="Saved K-Means scatter plot showing the four groups by income and spending score."></a><figcaption>Saved K-Means scatter plot showing the four groups by income and spending score.</figcaption></figure>
+      <div class="cs-body">
+        <section class="cs-block"><h2>The question</h2><div class="cs-text"><p>Do age, income and spending reveal distinct customer groups?</p></div></section>
+        <section class="cs-block"><h2>What I did</h2><div class="cs-text"><p>I scaled the features and compared K-Means, hierarchical clustering and a Gaussian mixture model. PCA helped me visualise the clusters.</p></div></section>
+        <section class="cs-block"><h2>What I found</h2><div class="cs-text"><p>Four-cluster K-Means gave the clearest interpretation. One group combined the highest average income with the lowest spending score, a pattern worth investigating further.</p></div></section>
+        <section class="cs-block"><h2>Evidence</h2><div class="cs-text cs-evidence">
+          <p>I compared clusters on scaled coursework customer features and interpreted the resulting groups in the original units.</p>
+          <aside class="caveat"><p class="pencil">worth knowing</p><p>The highest-income cluster had the lowest mean spending score. This profile suggests a follow-up question and does not establish why the customers spent less.</p></aside>
+          <p><a class="btn btn-ghost" href="https://github.com/Chu268/customer-spending-segmentation/blob/main/customer-spending-segmentation.ipynb" target="_blank" rel="noreferrer">Open the clustering notebook</a></p>
+        </div></section>
       </div>
     </article>
-    <nav class="case-pagination" aria-label="More projects">
-      <a href="../house-price-regression/"><span>Previous project</span><strong>House Price Regression</strong></a>
-      <a href="../energy-and-water-demand-forecasting/"><span>Next project</span><strong>Energy and Water Demand Forecasting</strong></a>
+    <nav class="pager" aria-label="More projects">
+      <a href="../energy-and-water-demand-forecasting/index.html"><span>Previous card</span><strong>Energy and Water Demand Forecasting</strong></a>
+      <a href="../house-price-regression/index.html" class="pager-next"><span>Next card</span><strong>House Price Regression</strong></a>
     </nav>
-
+    
   </main>
   <footer class="site-footer">
-    <p>© <span id="year"></span> Eaint Chu Nay Chi</p>
-    <a href="../../#all-projects">All projects</a>
+    <div class="wrap footer-inner">
+      <p>© <span id="year">2026</span> Eaint Chu Nay Chi, Singapore</p>
+      <p>Catalogue last updated December 2026</p>
+      <nav aria-label="Elsewhere">
+        <a href="https://github.com/Chu268" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/eaintchunaychi" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="mailto:eaintchunaychi@gmail.com">Email</a>
+      </nav>
+    </div>
   </footer>
+
 </body>
 </html>

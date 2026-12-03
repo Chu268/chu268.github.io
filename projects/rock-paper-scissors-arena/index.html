@@ -3,80 +3,100 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Built an interactive game backend with Node.js, Express and MySQL.">
-  <meta name="theme-color" content="#f7f3ea">
   <title>Rock Paper Scissors Arena | Eaint Chu Nay Chi</title>
+  <meta name="description" content="Built an interactive game backend with Node.js, Express and MySQL.">
+  <meta name="author" content="Eaint Chu Nay Chi">
+  <meta property="og:title" content="Rock Paper Scissors Arena | Eaint Chu Nay Chi">
+  <meta property="og:description" content="Built an interactive game backend with Node.js, Express and MySQL.">
+  <meta property="og:type" content="website">
   <link rel="canonical" href="https://chu268.github.io/projects/rock-paper-scissors-arena/">
+  <meta name="theme-color" content="#e3e6d3">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='6' width='26' height='20' rx='2' fill='%23f5f2e3' stroke='%232d4a39' stroke-width='2'/%3E%3Cpath d='M3 11h26' stroke='%23614f93' stroke-width='2'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-size='10' fill='%232d4a39' text-anchor='middle'%3EChu%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=project-pages">
-  <script src="../../project.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Courier+Prime:wght@400;700&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=3">
+  <script src="../../site.js?v=3" defer></script>
+  <script src="../../project.js?v=3" defer></script>
 </head>
-<body>
+<body class="case">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="header-inner">
-      <a class="wordmark" href="../../" aria-label="Eaint Chu Nay Chi, home">Chu<span>.</span></a>
-      <nav aria-label="Primary navigation">
-        <a href="../../#all-projects">All projects</a>
-        <a href="../../#about">About</a>
-        <a href="../../#personal">After hours</a>
+    <div class="wrap header-inner">
+      <a class="signature" href="../../index.html">Chu<span aria-hidden="true">.</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../../index.html#display">Selected work</a>
+        <a href="../../index.html#catalogue">Catalogue</a>
+        <a href="../../index.html#record">Record</a>
+        <a href="../../index.html#shelf">Off the clock</a>
+        <a class="nav-cta" href="../../index.html#contact">Contact</a>
       </nav>
-      <a class="header-contact" href="../../#contact">Contact</a>
     </div>
   </header>
-  <main class="project-page" id="main">
-    <a class="case-back" href="../../#work-rock-paper-scissors-arena">Back to all projects</a>
+
+  <main id="main" class="wrap">
+    <p class="crumbs"><a href="../../index.html#catalogue">Back to the catalogue</a></p>
     <article aria-labelledby="case-title">
-      <header class="project-hero">
-        <div class="project-intro">
-          <p class="project-category">Software</p>
+      <header class="catalogue-card">
+        <div class="cc-call"><span>794.8</span><span>CHU</span></div>
+        <div class="cc-main">
+          <p class="cc-subject">Games <span>·</span> Software</p>
           <h1 id="case-title">Rock Paper Scissors Arena</h1>
-          <p class="project-lead">Built an interactive game backend with Node.js, Express and MySQL.</p>
-
-          <div class="project-page-actions"><button type="button" class="demo-trigger" data-open-demo="rps" aria-haspopup="dialog" aria-controls="demo-rps" hidden>Play a round</button><a href="https://github.com/Chu268/rock-paper-scissors-arena" target="_blank" rel="noreferrer" aria-label="View Rock Paper Scissors Arena on GitHub">View on GitHub</a></div>
+          <p class="cs-lead">Built an interactive game backend with Node.js, Express and MySQL.</p>
+          <dl class="cc-fields">
+            <div><dt>Role</dt><dd>Individual</dd></div>
+            <div><dt>Context</dt><dd>Back-end coursework</dd></div>
+            <div><dt>Tools</dt><dd>Node.js, Express, MySQL, JWT</dd></div>
+          </dl>
+          <div class="cs-actions"><button type="button" class="btn" data-open-demo="rps" aria-haspopup="dialog" aria-controls="demo-rps" hidden>Play a round</button><a class="btn btn-ghost" href="https://github.com/Chu268/rock-paper-scissors-arena" target="_blank" rel="noreferrer">View the code on GitHub</a></div>
         </div>
-
       </header>
-      <div class="project-detail">
-        <dl class="case-facts">
-        <div><dt>Problem</dt><dd>Can a familiar game turn wellness challenge points into player progression?</dd></div>
-        <div><dt>Approach</dt><dd>I built a Node.js and Express API with MySQL for challenges, card purchases, arena matches and progression. The full app tracks wins, tiers and match history.</dd></div>
-        <div><dt>Findings</dt><dd>Challenge points can buy arena cards, and match outcomes feed progression and leaderboards. The browser preview lets you try the basic round rules.</dd></div>
-      </dl>
-      <section class="case-evidence" aria-labelledby="evidence-rock-paper-scissors-arena">
-        <h3 id="evidence-rock-paper-scissors-arena">Project evidence</h3>
-        <p class="evidence-method">The original UI uses an Express API and MySQL to persist rounds, scores, and progression. The playable preview below runs basic round rules directly in the browser.</p>
-        <a class="evidence-source" href="https://github.com/Chu268/rock-paper-scissors-arena/blob/main/public/match.html" target="_blank" rel="noreferrer">Inspect the original match page</a>
-      </section>
+      <dl class="readings"><div><dd class="readings-text">Playable in-browser preview</dd><dt>Outcome</dt></div></dl>
+      
+      <div class="cs-body">
+        <section class="cs-block"><h2>The question</h2><div class="cs-text"><p>Can a familiar game turn wellness challenge points into player progression?</p></div></section>
+        <section class="cs-block"><h2>What I did</h2><div class="cs-text"><p>I built a Node.js and Express API with MySQL for challenges, card purchases, arena matches and progression. The full app tracks wins, tiers and match history.</p></div></section>
+        <section class="cs-block"><h2>What I found</h2><div class="cs-text"><p>Challenge points can buy arena cards, and match outcomes feed progression and leaderboards. The browser preview lets you try the basic round rules.</p></div></section>
+        <section class="cs-block"><h2>Evidence</h2><div class="cs-text cs-evidence">
+          <p>The original UI uses an Express API and MySQL to persist rounds, scores, and progression. The playable preview below runs basic round rules directly in the browser.</p>
+          <p><a class="btn btn-ghost" href="https://github.com/Chu268/rock-paper-scissors-arena/blob/main/public/match.html" target="_blank" rel="noreferrer">Inspect the original match page</a></p>
+        </div></section>
+        <section class="cs-block" id="demo"><h2>Try it</h2><div class="cs-text"><div class="demo-cta"><p>A small preview that runs in your browser. Nothing is sent anywhere.</p><button type="button" class="btn" data-open-demo="rps" aria-haspopup="dialog" aria-controls="demo-rps" hidden>Play a round</button></div></div></section>
       </div>
     </article>
-    <nav class="case-pagination" aria-label="More projects">
-      <a href="../sorting-algorithms-benchmarked/"><span>Previous project</span><strong>Sorting Algorithms Benchmarked</strong></a>
-      <a href="../myanmar-cultural-guide/"><span>Next project</span><strong>Myanmar Cultural Guide</strong></a>
+    <nav class="pager" aria-label="More projects">
+      <a href="../launch-location-analysis/index.html"><span>Previous card</span><strong>Launch Location Analysis</strong></a>
+      <a href="../sorting-algorithms-benchmarked/index.html" class="pager-next"><span>Next card</span><strong>Sorting Algorithms Benchmarked</strong></a>
     </nav>
-    <dialog class="demo-dialog" id="demo-rps" data-demo="rps" aria-labelledby="demo-title-rps" aria-describedby="demo-info-rps">
-        <div class="demo-dialog-body">
-          <header class="demo-header">
-            <div><h3 id="demo-title-rps">Rock Paper Scissors</h3><p id="demo-info-rps">Play against the browser. The original app uses accounts, cards and a database.</p></div>
-            <form method="dialog"><button class="demo-close" type="submit" autofocus>Close</button></form>
-          </header>
-          <div class="case-demo-inner">
-            <div class="demo-buttons">
-              <button type="button" data-move="Rock">Rock</button>
-              <button type="button" data-move="Paper">Paper</button>
-              <button type="button" data-move="Scissors">Scissors</button>
-              <button type="button" data-demo-reset>Reset</button>
-            </div>
-            <p class="demo-result" data-demo-output role="status">Choose a move to play.</p>
-          </div>
-        </div>
-      </dialog>
+    <dialog aria-describedby="demo-info-rps" aria-labelledby="demo-title-rps" class="demo-dialog" data-demo="rps" id="demo-rps">
+<div class="demo-dialog-body">
+<header class="demo-header">
+<div><h3 id="demo-title-rps">Rock Paper Scissors</h3><p id="demo-info-rps">Play against the browser. The original app uses accounts, cards and a database.</p></div>
+<form method="dialog"><button autofocus="" class="demo-close" type="submit">Close</button></form>
+</header>
+<div class="case-demo-inner">
+<div class="demo-buttons">
+<button data-move="Rock" type="button">Rock</button>
+<button data-move="Paper" type="button">Paper</button>
+<button data-move="Scissors" type="button">Scissors</button>
+<button data-demo-reset="" type="button">Reset</button>
+</div>
+<p class="demo-result" data-demo-output="" role="status">Choose a move to play.</p>
+</div>
+</div>
+</dialog>
   </main>
   <footer class="site-footer">
-    <p>© <span id="year"></span> Eaint Chu Nay Chi</p>
-    <a href="../../#all-projects">All projects</a>
+    <div class="wrap footer-inner">
+      <p>© <span id="year">2026</span> Eaint Chu Nay Chi, Singapore</p>
+      <p>Catalogue last updated December 2026</p>
+      <nav aria-label="Elsewhere">
+        <a href="https://github.com/Chu268" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/eaintchunaychi" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="mailto:eaintchunaychi@gmail.com">Email</a>
+      </nav>
+    </div>
   </footer>
+
 </body>
 </html>

@@ -3,71 +3,86 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Compared ETS and SARIMAX for monthly electricity, gas and water demand.">
-  <meta name="theme-color" content="#f7f3ea">
   <title>Energy and Water Demand Forecasting | Eaint Chu Nay Chi</title>
+  <meta name="description" content="Compared ETS and SARIMAX for monthly electricity, gas and water demand.">
+  <meta name="author" content="Eaint Chu Nay Chi">
+  <meta property="og:title" content="Energy and Water Demand Forecasting | Eaint Chu Nay Chi">
+  <meta property="og:description" content="Compared ETS and SARIMAX for monthly electricity, gas and water demand.">
+  <meta property="og:type" content="website">
   <link rel="canonical" href="https://chu268.github.io/projects/energy-and-water-demand-forecasting/">
+  <meta name="theme-color" content="#e3e6d3">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='6' width='26' height='20' rx='2' fill='%23f5f2e3' stroke='%232d4a39' stroke-width='2'/%3E%3Cpath d='M3 11h26' stroke='%23614f93' stroke-width='2'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-size='10' fill='%232d4a39' text-anchor='middle'%3EChu%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=project-pages">
-  <script src="../../project.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Courier+Prime:wght@400;700&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=3">
+  <script src="../../site.js?v=3" defer></script>
+  <script src="../../project.js?v=3" defer></script>
 </head>
-<body>
+<body class="case">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="header-inner">
-      <a class="wordmark" href="../../" aria-label="Eaint Chu Nay Chi, home">Chu<span>.</span></a>
-      <nav aria-label="Primary navigation">
-        <a href="../../#all-projects">All projects</a>
-        <a href="../../#about">About</a>
-        <a href="../../#personal">After hours</a>
+    <div class="wrap header-inner">
+      <a class="signature" href="../../index.html">Chu<span aria-hidden="true">.</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../../index.html#display">Selected work</a>
+        <a href="../../index.html#catalogue">Catalogue</a>
+        <a href="../../index.html#record">Record</a>
+        <a href="../../index.html#shelf">Off the clock</a>
+        <a class="nav-cta" href="../../index.html#contact">Contact</a>
       </nav>
-      <a class="header-contact" href="../../#contact">Contact</a>
     </div>
   </header>
-  <main class="project-page" id="main">
-    <a class="case-back" href="../../#work-energy-and-water-demand-forecasting">Back to all projects</a>
+
+  <main id="main" class="wrap">
+    <p class="crumbs"><a href="../../index.html#catalogue">Back to the catalogue</a></p>
     <article aria-labelledby="case-title">
-      <header class="project-hero has-figure">
-        <div class="project-intro">
-          <p class="project-category">Time series</p>
+      <header class="catalogue-card">
+        <div class="cc-call"><span>519.55</span><span>CHU</span></div>
+        <div class="cc-main">
+          <p class="cc-subject">Time series <span>·</span> Time series</p>
           <h1 id="case-title">Energy and Water Demand Forecasting</h1>
-          <p class="project-lead">Compared ETS and SARIMAX for monthly electricity, gas and water demand.</p>
-
-          <div class="project-page-actions"><a href="https://github.com/Chu268/energy-and-water-demand-forecasting" target="_blank" rel="noreferrer" aria-label="View Energy and Water Demand Forecasting on GitHub">View on GitHub</a></div>
+          <p class="cs-lead">Compared ETS and SARIMAX for monthly electricity, gas and water demand.</p>
+          <dl class="cc-fields">
+            <div><dt>Role</dt><dd>Individual</dd></div>
+            <div><dt>Context</dt><dd>Time series coursework</dd></div>
+            <div><dt>Tools</dt><dd>Python, SARIMAX, ETS</dd></div>
+          </dl>
+          <div class="cs-actions"><a class="btn btn-ghost" href="https://github.com/Chu268/energy-and-water-demand-forecasting" target="_blank" rel="noreferrer">View the code on GitHub</a></div>
         </div>
-        <div class="case-hero-figure"><figure><a href="../../project-evidence/electricity-holdout.webp" target="_blank" rel="noreferrer" aria-label="Enlarge Saved electricity forecast plotted against test-period observations."><img src="../../project-evidence/electricity-holdout.webp" alt="Saved electricity forecast plotted against test-period observations." loading="lazy"></a><figcaption>Saved electricity forecast plotted against test-period observations.</figcaption></figure></div>
       </header>
-      <div class="project-detail">
-        <dl class="case-facts">
-        <div><dt>Problem</dt><dd>Which time-series method generalises better for electricity, gas and water?</dd></div>
-        <div><dt>Approach</dt><dd>I compared seasonal exponential smoothing with SARIMAX using chronological train, validation and test periods.</dd></div>
-        <div><dt>Findings</dt><dd>Test MAPE was 3.47% for electricity with SARIMAX, 11.64% for gas with ETS and 22.19% for water with SARIMAX. The best model varied by utility.</dd></div>
-      </dl>
-      <section class="case-evidence" aria-labelledby="evidence-energy-and-water-demand-forecasting">
-        <h3 id="evidence-energy-and-water-demand-forecasting">Results and evidence</h3>
-        <p class="evidence-method">I used time-ordered training, validation and test periods for monthly utility series. MAPE below is from the held-out test period.</p>
-        <div class="evidence-table-wrap"><table class="evidence-table">
-            <caption class="evidence-caption">Saved comparison results</caption>
-            <thead><tr><th scope="col">Utility</th><th scope="col">Selected model</th><th scope="col">Test MAPE</th></tr></thead>
-            <tbody><tr><th scope="row">Electricity</th><td>SARIMAX</td><td>3.47%</td></tr><tr><th scope="row">Gas</th><td>ETS</td><td>11.64%</td></tr><tr><th scope="row">Water</th><td>SARIMAX</td><td>22.19%</td></tr></tbody>
-          </table></div>
-        <p class="evidence-note">For gas, tuned SARIMAX scored 14.48% on test despite looking better on validation. Water had the highest test error among the three series.</p>
-
-        <a class="evidence-source" href="https://github.com/Chu268/energy-and-water-demand-forecasting/blob/main/energy-and-water-demand-forecasting.ipynb" target="_blank" rel="noreferrer">Open the forecasting notebook</a>
-      </section>
+      <dl class="readings"><div><dd class="readings-text">3.47% test MAPE on electricity</dd><dt>Outcome</dt></div></dl>
+      <figure class="plate cs-cover"><a href="../../project-evidence/electricity-holdout.webp" target="_blank" rel="noreferrer" aria-label="Open full-size image"><img src="../../project-evidence/electricity-holdout.webp" alt="Saved electricity forecast plotted against test-period observations."></a><figcaption>Saved electricity forecast plotted against test-period observations.</figcaption></figure>
+      <div class="cs-body">
+        <section class="cs-block"><h2>The question</h2><div class="cs-text"><p>Which time-series method generalises better for electricity, gas and water?</p></div></section>
+        <section class="cs-block"><h2>What I did</h2><div class="cs-text"><p>I compared seasonal exponential smoothing with SARIMAX using chronological train, validation and test periods.</p></div></section>
+        <section class="cs-block"><h2>What I found</h2><div class="cs-text"><p>Test MAPE was 3.47% for electricity with SARIMAX, 11.64% for gas with ETS and 22.19% for water with SARIMAX. The best model varied by utility.</p></div></section>
+        <section class="cs-block"><h2>Evidence</h2><div class="cs-text cs-evidence">
+          <p>I used time-ordered training, validation and test periods for monthly utility series. MAPE below is from the held-out test period.</p>
+          <div class="table-wrap"><table><caption>Saved comparison results</caption><thead><tr><th scope="col">Utility</th><th scope="col">Selected model</th><th scope="col">Test MAPE</th></tr></thead>
+<tbody><tr><th scope="row">Electricity</th><td>SARIMAX</td><td>3.47%</td></tr><tr><th scope="row">Gas</th><td>ETS</td><td>11.64%</td></tr><tr><th scope="row">Water</th><td>SARIMAX</td><td>22.19%</td></tr></tbody></table></div>
+          <aside class="caveat"><p class="pencil">worth knowing</p><p>For gas, tuned SARIMAX scored 14.48% on test despite looking better on validation. Water had the highest test error among the three series.</p></aside>
+          <p><a class="btn btn-ghost" href="https://github.com/Chu268/energy-and-water-demand-forecasting/blob/main/energy-and-water-demand-forecasting.ipynb" target="_blank" rel="noreferrer">Open the forecasting notebook</a></p>
+        </div></section>
       </div>
     </article>
-    <nav class="case-pagination" aria-label="More projects">
-      <a href="../customer-spending-segmentation/"><span>Previous project</span><strong>Customer Spending Segmentation</strong></a>
-      <a href="../flatsight/"><span>Next project</span><strong>FlatSight</strong></a>
+    <nav class="pager" aria-label="More projects">
+      <a href="../factory-machine-fault-detection/index.html"><span>Previous card</span><strong>Factory Machine Fault Detection</strong></a>
+      <a href="../customer-spending-segmentation/index.html" class="pager-next"><span>Next card</span><strong>Customer Spending Segmentation</strong></a>
     </nav>
-
+    
   </main>
   <footer class="site-footer">
-    <p>© <span id="year"></span> Eaint Chu Nay Chi</p>
-    <a href="../../#all-projects">All projects</a>
+    <div class="wrap footer-inner">
+      <p>© <span id="year">2026</span> Eaint Chu Nay Chi, Singapore</p>
+      <p>Catalogue last updated December 2026</p>
+      <nav aria-label="Elsewhere">
+        <a href="https://github.com/Chu268" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/eaintchunaychi" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="mailto:eaintchunaychi@gmail.com">Email</a>
+      </nav>
+    </div>
   </footer>
+
 </body>
 </html>
