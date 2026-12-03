@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Courier+Prime:wght@400;700&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=3">
-  <script src="../../site.js?v=3" defer></script>
-  <script src="../../project.js?v=3" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=4">
+  <script src="../../site.js?v=4" defer></script>
+  <script src="../../project.js?v=4" defer></script>
 </head>
 <body class="case">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -52,18 +52,22 @@
         </div>
       </header>
       <dl class="readings"><div><dd>40 / 40</dd><dt>Verdicts matched</dt></div><div><dd>0 / 30</dd><dt>Missed errors</dt></div><div><dd>83.9%</dd><dt>Expected flags found</dt></div></dl>
-      <figure class="plate cs-cover"><a href="../../project-covers/q-ai.webp" target="_blank" rel="noreferrer" aria-label="Open full-size image"><img src="../../project-covers/q-ai.webp" alt="Workflow from the Q AI prototype showing policy and evidence checks."></a></figure>
+      <figure class="plate cs-cover"><a href="../../project-covers/q-ai.webp" data-lightbox="cover" data-caption="Workflow from the Q AI prototype showing policy and evidence checks." aria-label="Enlarge image"><img src="../../project-covers/q-ai.webp" alt="Workflow from the Q AI prototype showing policy and evidence checks."></a></figure>
+      
+        <section class="overview" aria-label="Project overview">
+          <div class="built"><h2>What I built</h2><ul><li>A checking layer that sits around a bank&#x27;s internal AI assistant. It checks the staff member&#x27;s question before the assistant answers, then checks every sentence of the answer afterwards.</li><li>A Red / Amber / Green verdict with a 0–100 confidence score, a plain explanation of both, and one automatic retry for Amber answers.</li><li>A reviewer queue: answers Q AI cannot clear go to a person in Payments Operations, who approves, corrects or rejects them with a reason.</li><li>Three working views for three roles: a branch employee, a reviewer and an AI-platform admin with a dashboard and retests.</li></ul></div>
+          <aside class="datacard"><h2>At a glance</h2><dl><div><dt>Context</dt><dd>OCBC Ignite Innovation Challenge, Problem Statement 1: “Trusted AI Agents”</dd></div><div><dt>Data</dt><dd>A fictional bank’s procedure documents, including outdated versions on purpose</dd></div><div><dt>Evaluation</dt><dd>40 labelled synthetic cases (10 correct, 10 missing an exception, 10 outdated source, 10 with no approved evidence)</dd></div><div><dt>Stack</dt><dd>Python back end with pytest, TypeScript web front end, retrieval over a vector store with sentence-transformers embeddings</dd></div></dl></aside>
+        </section>
       <div class="cs-body">
-        <section class="cs-block"><h2>The question</h2><div class="cs-text"><p>Could bank staff catch an unsupported answer before using it?</p></div></section>
-        <section class="cs-block"><h2>What I did</h2><div class="cs-text"><p>Our team built a checking layer around a simulated banking assistant. It compares claims and citations with fictional policy, flags missing context and sends uncertain answers to a reviewer.</p></div></section>
-        <section class="cs-block"><h2>What I found</h2><div class="cs-text"><p>The rule-based mock checker matched 40 of 40 expected verdicts on its synthetic evaluation set. The team developed the checker alongside those cases, so this describes the mock benchmark.</p></div></section>
-        <section class="cs-block"><h2>Evidence</h2><div class="cs-text cs-evidence">
-          <p>The team’s saved mock-provider run used 40 labelled synthetic cases. There were 10 each with a correct answer, missing exception, outdated source or no approved evidence.</p>
+        <section class="cs-block"><h2>The question</h2><div class="cs-text"><p class="question">Could bank staff catch an unsupported answer before using it?</p></div></section>
+        <section class="cs-block"><h2>How I did it</h2><div class="cs-text"><ol class="steps"><li><h3>Frame the risk</h3><p>Bank staff increasingly ask AI assistants about internal procedures. A confident answer that quotes an outdated rule or skips a required check is worse than no answer, so the goal was to let an employee judge in seconds whether an answer is safe to act on, and see why.</p></li><li><h3>Simulate a realistic assistant</h3><p>We built a deliberately imperfect “Copilot”: a retrieval assistant that searches every file, including superseded procedure versions, so it reproduces the kind of mistake a real assistant grounded on a shared drive makes.</p></li><li><h3>Check before and after</h3><p>Before answering, Q AI checks whether the question is missing a detail (for example, new or existing payee) and asks a follow-up. After answering, it labels each sentence against the current procedure, looks for missing exceptions and outdated sources, and checks the answer matches the question’s intent.</p></li><li><h3>Keep the verdict rule-based</h3><p>Figures, outdated sources and the Red/Amber/Green rules are plain code, so the same answer always gets the same verdict. Q AI never rewrites an answer itself; it explains, retries once, or hands the decision to a person.</p></li><li><h3>Evaluate honestly</h3><p>We ran the checker on 40 labelled synthetic cases and saved the results, and wrote tests for the back end so the demo scenarios behave the same every time.</p></li></ol></div></section>
+        <section class="cs-block"><h2>What I found</h2><div class="cs-text cs-evidence"><p>The rule-based mock checker matched 40 of 40 expected verdicts on its synthetic evaluation set. The team developed the checker alongside those cases, so this describes the mock benchmark.</p><p>The team’s saved mock-provider run used 40 labelled synthetic cases. There were 10 each with a correct answer, missing exception, outdated source or no approved evidence.</p>
           <div class="table-wrap"><table><caption>Saved comparison results</caption><thead><tr><th scope="col">Check</th><th scope="col">Saved result</th></tr></thead>
 <tbody><tr><th scope="row">Correct answers incorrectly flagged</th><td>0 of 10</td></tr><tr><th scope="row">Intent check accuracy</th><td>92.5%</td></tr><tr><th scope="row">Amber answers fixed by one retry</th><td>1 of 5</td></tr></tbody></table></div>
           <aside class="caveat"><p class="pencil">worth knowing</p><p>The rule-based mock checker was developed alongside these cases. Its results describe this synthetic benchmark and do not measure live bank or production model performance.</p></aside>
-          <p><a class="btn btn-ghost" href="https://github.com/William35-f/OCBC_ignite_QAI/blob/main/data/eval/results.json" target="_blank" rel="noreferrer">Open saved evaluation JSON</a></p>
-        </div></section>
+          <p><a class="btn btn-ghost" href="https://github.com/William35-f/OCBC_ignite_QAI/blob/main/data/eval/results.json" target="_blank" rel="noreferrer">Open saved evaluation JSON</a></p></div></section>
+        <section class="cs-block"><h2>What I took away</h2><div class="cs-text"><ul class="takeaways"><li>A trustworthy AI feature is mostly about what happens around the model: sources, versions, explanations and a clear hand-off to a person.</li><li>Deterministic rules for the final verdict make a demo, and a review process, much easier to trust than a model grading itself.</li><li>Results on a synthetic set built alongside the checker describe that benchmark only, so we reported them that way.</li></ul></div></section>
+        <section class="cs-block"><h2>My part</h2><div class="cs-text"><p>A team project by Quadrant. I worked on the prototype with my teammates and helped shape how the checks, verdicts and reviewer hand-off fit the “trusted AI” problem statement.</p></div></section>
         <section class="cs-block" id="demo"><h2>Try it</h2><div class="cs-text"><div class="demo-cta"><p>A small preview that runs in your browser. Nothing is sent anywhere.</p><button type="button" class="btn" data-open-demo="qai" aria-haspopup="dialog" aria-controls="demo-qai" hidden>Try the Q AI review</button></div></div></section>
       </div>
     </article>
@@ -116,6 +120,7 @@
 </div>
 </div>
 </dialog>
+    <dialog class="lightbox" data-lightbox-dialog aria-label="Image viewer"><div class="lb-inner"><img alt="" data-lb-img><p data-lb-cap></p><div class="lb-controls"><button type="button" data-lb-prev>Previous</button><span data-lb-count></span><button type="button" data-lb-next>Next</button><button type="button" data-lb-close>Close</button></div></div></dialog>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">

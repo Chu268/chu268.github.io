@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Courier+Prime:wght@400;700&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=3">
-  <script src="../../site.js?v=3" defer></script>
-  <script src="../../project.js?v=3" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=4">
+  <script src="../../site.js?v=4" defer></script>
+  <script src="../../project.js?v=4" defer></script>
 </head>
 <body class="case">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -53,14 +53,17 @@
       </header>
       <dl class="readings"><div><dd class="readings-text">Playable in-browser preview</dd><dt>Outcome</dt></div></dl>
       
+      
+        <section class="overview" aria-label="Project overview">
+          <div class="built"><h2>What I built</h2><ul><li>A full-stack web app that mixes daily wellness challenges with a competitive Rock–Paper–Scissors arena.</li><li>A Node.js and Express REST API on MySQL, with JWT login, password hashing and ownership checks in middleware.</li><li>A static front end for challenges, a card shop, matches, leaderboards, match history and profiles.</li></ul></div>
+          <aside class="datacard"><h2>At a glance</h2><dl><div><dt>Stack</dt><dd>Node.js, Express, MySQL (mysql2), JWT, bcrypt, HTML/CSS/JS</dd></div><div><dt>Architecture</dt><dd>Routes → controllers → models, with shared middleware</dd></div></dl></aside>
+        </section>
       <div class="cs-body">
-        <section class="cs-block"><h2>The question</h2><div class="cs-text"><p>Can a familiar game turn wellness challenge points into player progression?</p></div></section>
-        <section class="cs-block"><h2>What I did</h2><div class="cs-text"><p>I built a Node.js and Express API with MySQL for challenges, card purchases, arena matches and progression. The full app tracks wins, tiers and match history.</p></div></section>
-        <section class="cs-block"><h2>What I found</h2><div class="cs-text"><p>Challenge points can buy arena cards, and match outcomes feed progression and leaderboards. The browser preview lets you try the basic round rules.</p></div></section>
-        <section class="cs-block"><h2>Evidence</h2><div class="cs-text cs-evidence">
-          <p>The original UI uses an Express API and MySQL to persist rounds, scores, and progression. The playable preview below runs basic round rules directly in the browser.</p>
-          <p><a class="btn btn-ghost" href="https://github.com/Chu268/rock-paper-scissors-arena/blob/main/public/match.html" target="_blank" rel="noreferrer">Inspect the original match page</a></p>
-        </div></section>
+        <section class="cs-block"><h2>The question</h2><div class="cs-text"><p class="question">Can a familiar game turn wellness challenge points into player progression?</p></div></section>
+        <section class="cs-block"><h2>How I did it</h2><div class="cs-text"><ol class="steps"><li><h3>Design the game loop</h3><p>Players complete wellness challenges to earn points, spend points on RPS cards of different strengths, then use the cards in arena matches.</p></li><li><h3>Build the API</h3><p>Wrote endpoints for users, challenges, cards, matches and leaderboards in a layered structure.</p></li><li><h3>Secure it</h3><p>Added JWT authentication, bcrypt password hashing and middleware that checks a user owns what they act on.</p></li><li><h3>Manage matches</h3><p>Matches move from pending to active to completed, with card strength used to break ties.</p></li><li><h3>Track progress</h3><p>Wins and losses feed levels, tiers, leaderboards and match history.</p></li></ol></div></section>
+        <section class="cs-block"><h2>What I found</h2><div class="cs-text cs-evidence"><p>Challenge points can buy arena cards, and match outcomes feed progression and leaderboards. The browser preview lets you try the basic round rules.</p><p>The original UI uses an Express API and MySQL to persist rounds, scores, and progression. The playable preview below runs basic round rules directly in the browser.</p>
+          <p><a class="btn btn-ghost" href="https://github.com/Chu268/rock-paper-scissors-arena/blob/main/public/match.html" target="_blank" rel="noreferrer">Inspect the original match page</a></p></div></section>
+        <section class="cs-block"><h2>What I took away</h2><div class="cs-text"><ul class="takeaways"><li>This was my first full-stack project, and building it end to end showed me how the database, API and front end depend on each other.</li><li>Middleware keeps security rules in one place instead of repeating them in every route.</li></ul></div></section>
         <section class="cs-block" id="demo"><h2>Try it</h2><div class="cs-text"><div class="demo-cta"><p>A small preview that runs in your browser. Nothing is sent anywhere.</p><button type="button" class="btn" data-open-demo="rps" aria-haspopup="dialog" aria-controls="demo-rps" hidden>Play a round</button></div></div></section>
       </div>
     </article>
@@ -85,6 +88,7 @@
 </div>
 </div>
 </dialog>
+    <dialog class="lightbox" data-lightbox-dialog aria-label="Image viewer"><div class="lb-inner"><img alt="" data-lb-img><p data-lb-cap></p><div class="lb-controls"><button type="button" data-lb-prev>Previous</button><span data-lb-count></span><button type="button" data-lb-next>Next</button><button type="button" data-lb-close>Close</button></div></div></dialog>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">

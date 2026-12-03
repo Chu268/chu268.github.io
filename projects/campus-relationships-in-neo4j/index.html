@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Courier+Prime:wght@400;700&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=3">
-  <script src="../../site.js?v=3" defer></script>
-  <script src="../../project.js?v=3" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=4">
+  <script src="../../site.js?v=4" defer></script>
+  <script src="../../project.js?v=4" defer></script>
 </head>
 <body class="case">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -53,14 +53,18 @@
       </header>
       <dl class="readings"><div><dd>6</dd><dt>Node types</dt></div><div><dd>5</dd><dt>Relationship types</dt></div></dl>
       
+      
+        <section class="overview" aria-label="Project overview">
+          <div class="built"><h2>What I built</h2><ul><li>A property graph of a smart campus: students, modules, skills, projects, events and industry partners.</li><li>An import script with uniqueness constraints and relationship imports, plus Cypher queries that travel across the graph.</li><li>Graph visualisations that show how students, modules and skills connect.</li></ul></div>
+          <aside class="datacard"><h2>At a glance</h2><dl><div><dt>Nodes</dt><dd>Student, Module, Skill, Project, Event, IndustryPartner (6 types)</dd></div><div><dt>Relationships</dt><dd>ENROLLED_IN (with grade and semester), TEACHES, REQUIRES, PARTICIPATED_IN, SUPPORTS</dd></div></dl></aside>
+        </section>
       <div class="cs-body">
-        <section class="cs-block"><h2>The question</h2><div class="cs-text"><p>How do students, modules, skills and projects connect across campus?</p></div></section>
-        <section class="cs-block"><h2>What I did</h2><div class="cs-text"><p>I modelled six node types in Neo4j and used Cypher constraints and relationship imports to build the graph.</p></div></section>
-        <section class="cs-block"><h2>What I found</h2><div class="cs-text"><p>The graph allows a query to follow a module to the skills it teaches and then to projects that need those skills.</p></div></section>
-        <section class="cs-block"><h2>Evidence</h2><div class="cs-text cs-evidence">
-          <p>The import implements uniqueness constraints for students, modules, skills, projects, events, and industry partners. It builds enrolment, taught-skill, event participation, partner support, and project-skill relationships.</p>
-          <p><a class="btn btn-ghost" href="https://github.com/Chu268/campus-relationships-in-neo4j/blob/main/campus-graph.cypher" target="_blank" rel="noreferrer">Inspect the Cypher import</a></p>
-        </div></section>
+        <section class="cs-block"><h2>The question</h2><div class="cs-text"><p class="question">How do students, modules, skills and projects connect across campus?</p></div></section>
+        <section class="cs-block"><h2>How I did it</h2><div class="cs-text"><ol class="steps"><li><h3>Model the schema</h3><p>Drew a directed schema with unique IDs, relationship properties and cardinalities for each relationship.</p></li><li><h3>Put data in the right place</h3><p>Stored each grade on ENROLLED_IN, because a grade belongs to one student in one module, not to the student.</p></li><li><h3>Derive, don’t duplicate</h3><p>A student has demonstrated a skill when they get an A or B in a module that teaches it. That is worked out from existing relationships rather than stored as a separate link, so it can’t drift out of date.</p></li><li><h3>Import and query</h3><p>Created constraints, imported nodes and relationships from CSV, and wrote queries from module to skill to project.</p></li></ol></div></section>
+        <section class="cs-block"><h2>What I found</h2><div class="cs-text cs-evidence"><p>The graph allows a query to follow a module to the skills it teaches and then to projects that need those skills.</p><p>The import implements uniqueness constraints for students, modules, skills, projects, events, and industry partners. It builds enrolment, taught-skill, event participation, partner support, and project-skill relationships.</p>
+          <p><a class="btn btn-ghost" href="https://github.com/Chu268/campus-relationships-in-neo4j/blob/main/campus-graph.cypher" target="_blank" rel="noreferrer">Inspect the Cypher import</a></p></div></section>
+        <section class="cs-block cs-wide"><h2>From the notebook</h2><div class="cs-text"><div class="fig-grid"><figure class="plate"><a href="../../media/campus-relationships-in-neo4j/fig-01.webp" data-lightbox="figs" data-caption="Property-graph schema with constraints and cardinalities." aria-label="Enlarge: Property-graph schema with constraints and cardinalities."><img src="../../media/campus-relationships-in-neo4j/fig-01.webp" alt="Property-graph schema with constraints and cardinalities." loading="lazy"></a><figcaption>Property-graph schema with constraints and cardinalities.</figcaption></figure><figure class="plate"><a href="../../media/campus-relationships-in-neo4j/fig-02.webp" data-lightbox="figs" data-caption="Students, modules and the skills those modules teach." aria-label="Enlarge: Students, modules and the skills those modules teach."><img src="../../media/campus-relationships-in-neo4j/fig-02.webp" alt="Students, modules and the skills those modules teach." loading="lazy"></a><figcaption>Students, modules and the skills those modules teach.</figcaption></figure><figure class="plate"><a href="../../media/campus-relationships-in-neo4j/fig-03.webp" data-lightbox="figs" data-caption="A wider view of the graph, centred on modules and skills." aria-label="Enlarge: A wider view of the graph, centred on modules and skills."><img src="../../media/campus-relationships-in-neo4j/fig-03.webp" alt="A wider view of the graph, centred on modules and skills." loading="lazy"></a><figcaption>A wider view of the graph, centred on modules and skills.</figcaption></figure></div></div></section>
+        <section class="cs-block"><h2>What I took away</h2><div class="cs-text"><ul class="takeaways"><li>Graphs make multi-step questions, like which projects a student is ready for, short and readable.</li><li>Deciding where each property lives is the most important modelling decision.</li></ul></div></section>
       </div>
     </article>
     <nav class="pager" aria-label="More projects">
@@ -68,6 +72,7 @@
       <a href="../launch-location-analysis/index.html" class="pager-next"><span>Next card</span><strong>Launch Location Analysis</strong></a>
     </nav>
     
+    <dialog class="lightbox" data-lightbox-dialog aria-label="Image viewer"><div class="lb-inner"><img alt="" data-lb-img><p data-lb-cap></p><div class="lb-controls"><button type="button" data-lb-prev>Previous</button><span data-lb-count></span><button type="button" data-lb-next>Next</button><button type="button" data-lb-close>Close</button></div></div></dialog>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">

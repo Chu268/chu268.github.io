@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Courier+Prime:wght@400;700&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=3">
-  <script src="../../site.js?v=3" defer></script>
-  <script src="../../project.js?v=3" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=4">
+  <script src="../../site.js?v=4" defer></script>
+  <script src="../../project.js?v=4" defer></script>
 </head>
 <body class="case">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -53,14 +53,17 @@
       </header>
       <dl class="readings"><div><dd class="readings-text">Live responsive site</dd><dt>Outcome</dt></div></dl>
       
+      
+        <section class="overview" aria-label="Project overview">
+          <div class="built"><h2>What I built</h2><ul><li>A three-page responsive website that introduces Myanmar: its places, food, festivals and everyday traditions.</li><li>A culture guide with expandable sections and a feedback form with validation in the browser.</li></ul></div>
+          <aside class="datacard"><h2>At a glance</h2><dl><div><dt>Pages</dt><dd>Home, culture guide, feedback form</dd></div><div><dt>Stack</dt><dd>HTML, CSS, JavaScript, Bootstrap</dd></div></dl></aside>
+        </section>
       <div class="cs-body">
-        <section class="cs-block"><h2>The question</h2><div class="cs-text"><p>How can a website introduce Myanmar’s history, cultural traditions and food?</p></div></section>
-        <section class="cs-block"><h2>What I did</h2><div class="cs-text"><p>I built three responsive pages using Bootstrap, CSS and JavaScript. The culture guide has expandable sections, and the feedback form validates input in the browser.</p></div></section>
-        <section class="cs-block"><h2>What I found</h2><div class="cs-text"><p>Visitors can explore the guide and try the form locally in the browser. Form entries are handled on the device.</p></div></section>
-        <section class="cs-block"><h2>Evidence</h2><div class="cs-text cs-evidence">
-          <p>The published site reproduces the three-file navigation flow from the project. The capital-city quiz, expandable content, and feedback form are usable in the live website.</p>
-          <p><a class="btn btn-ghost" href="https://github.com/Chu268/myanmar-cultural-guide/blob/main/html/form.html" target="_blank" rel="noreferrer">Inspect the feedback form source</a></p>
-        </div></section>
+        <section class="cs-block"><h2>The question</h2><div class="cs-text"><p class="question">How can a website introduce Myanmar’s history, cultural traditions and food?</p></div></section>
+        <section class="cs-block"><h2>How I did it</h2><div class="cs-text"><ol class="steps"><li><h3>Plan the content</h3><p>Chose sections on history, culture and food that would give a visitor a quick but real picture of Myanmar.</p></li><li><h3>Build responsive pages</h3><p>Used Bootstrap’s grid and components so the pages work on phones and desktops.</p></li><li><h3>Add interaction</h3><p>Wrote JavaScript for the expandable sections and the form checks.</p></li></ol></div></section>
+        <section class="cs-block"><h2>What I found</h2><div class="cs-text cs-evidence"><p>Visitors can explore the guide and try the form locally in the browser. Form entries are handled on the device.</p><p>The published site reproduces the three-file navigation flow from the project. The capital-city quiz, expandable content, and feedback form are usable in the live website.</p>
+          <p><a class="btn btn-ghost" href="https://github.com/Chu268/myanmar-cultural-guide/blob/main/html/form.html" target="_blank" rel="noreferrer">Inspect the feedback form source</a></p></div></section>
+        <section class="cs-block"><h2>What I took away</h2><div class="cs-text"><ul class="takeaways"><li>My first website, and a chance to share where I’m from.</li></ul></div></section>
       </div>
     </article>
     <nav class="pager" aria-label="More projects">
@@ -68,6 +71,7 @@
       <a href="../dna-mutation-simulator/index.html" class="pager-next"><span>Next card</span><strong>DNA Mutation Simulator</strong></a>
     </nav>
     
+    <dialog class="lightbox" data-lightbox-dialog aria-label="Image viewer"><div class="lb-inner"><img alt="" data-lb-img><p data-lb-cap></p><div class="lb-controls"><button type="button" data-lb-prev>Previous</button><span data-lb-count></span><button type="button" data-lb-next>Next</button><button type="button" data-lb-close>Close</button></div></div></dialog>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">

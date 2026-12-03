@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Courier+Prime:wght@400;700&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=3">
-  <script src="../../site.js?v=3" defer></script>
-  <script src="../../project.js?v=3" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=4">
+  <script src="../../site.js?v=4" defer></script>
+  <script src="../../project.js?v=4" defer></script>
 </head>
 <body class="case">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -52,18 +52,21 @@
         </div>
       </header>
       <dl class="readings"><div><dd>91.27%</dd><dt>Test accuracy</dt></div><div><dd>0.90</dd><dt>Macro F1</dt></div><div><dd>115 / 126</dd><dt>Correct predictions</dt></div></dl>
-      <figure class="plate cs-cover"><a href="../../project-evidence/sentiment-confusion.webp" target="_blank" rel="noreferrer" aria-label="Open full-size image"><img src="../../project-evidence/sentiment-confusion.webp" alt="Final test confusion matrix for the translated masked LSTM."></a><figcaption>Final test confusion matrix for the translated masked LSTM.</figcaption></figure>
+      <figure class="plate cs-cover"><a href="../../project-evidence/sentiment-confusion.webp" data-lightbox="cover" data-caption="Final test confusion matrix for the translated masked LSTM." aria-label="Enlarge image"><img src="../../project-evidence/sentiment-confusion.webp" alt="Final test confusion matrix for the translated masked LSTM."></a><figcaption>Final test confusion matrix for the translated masked LSTM.</figcaption></figure>
+      
+        <section class="overview" aria-label="Project overview">
+          <div class="built"><h2>What I built</h2><ul><li>A sentiment classifier that labels English and Malay pizza reviews as positive, neutral or negative.</li><li>A cleaning step for a messy, small dataset: invalid scores like “???” and 1010, 45 duplicated rows, and an extra column.</li><li>A comparison of recurrent models (SimpleRNN, LSTM, GRU) and of original versus translated text, ending in a translated, masked LSTM.</li></ul></div>
+          <aside class="datacard"><h2>At a glance</h2><dl><div><dt>Dataset</dt><dd>902 reviews, 4 columns; 879 valid after cleaning</dd></div><div><dt>Languages</dt><dd>492 English, 402 Malay</dd></div><div><dt>Labels</dt><dd>Scores 0–10 grouped into 359 positive, 293 negative, 183 neutral</dd></div></dl></aside>
+        </section>
       <div class="cs-body">
-        <section class="cs-block"><h2>The question</h2><div class="cs-text"><p>Can a text model classify positive, neutral and negative pizza reviews in English and Malay?</p></div></section>
-        <section class="cs-block"><h2>What I did</h2><div class="cs-text"><p>I compared recurrent architectures, including LSTM and GRU, then evaluated a masked LSTM using translated reviews.</p></div></section>
-        <section class="cs-block"><h2>What I found</h2><div class="cs-text"><p>The final model reached 91.27% test accuracy and 0.90 macro F1. Neutral reviews had the lowest class F1 at 0.85.</p></div></section>
-        <section class="cs-block"><h2>Evidence</h2><div class="cs-text cs-evidence">
-          <p>The final translated masked LSTM was evaluated on 126 held-out English and Malay review examples across positive, neutral, and negative sentiment.</p>
+        <section class="cs-block"><h2>The question</h2><div class="cs-text"><p class="question">Can a text model classify positive, neutral and negative pizza reviews in English and Malay?</p></div></section>
+        <section class="cs-block"><h2>How I did it</h2><div class="cs-text"><ol class="steps"><li><h3>Explore the text</h3><p>Most reviews are short (8 words on average, 49 at most), which suits sequence models with little padding.</p></li><li><h3>Clean the scores</h3><p>Converted scores to numbers, removed invalid ones, then read reviews near each boundary to decide where positive, neutral and negative should split.</p></li><li><h3>Build baselines</h3><p>Trained a SimpleRNN, LSTM and GRU on the original multilingual text.</p></li><li><h3>Translate and mask</h3><p>Translated Malay reviews to English so the model learns one vocabulary, and used masking so padding doesn’t affect the LSTM.</p></li><li><h3>Test on new reviews</h3><p>Evaluated on the unseen test set, analysed the errors, then wrote ten tricky custom reviews to probe the model.</p></li></ol></div></section>
+        <section class="cs-block"><h2>What I found</h2><div class="cs-text cs-evidence"><p>The final model reached 91.27% test accuracy and 0.90 macro F1. Neutral reviews had the lowest class F1 at 0.85.</p><p>The final translated masked LSTM was evaluated on 126 held-out English and Malay review examples across positive, neutral, and negative sentiment.</p>
           <div class="table-wrap"><table><caption>Saved comparison results</caption><thead><tr><th scope="col">Sentiment</th><th scope="col">F1</th><th scope="col">Correct / total</th></tr></thead>
 <tbody><tr><th scope="row">Positive</th><td>0.95</td><td>52 / 54</td></tr><tr><th scope="row">Negative</th><td>0.91</td><td>40 / 44</td></tr><tr><th scope="row">Neutral</th><td>0.85</td><td>23 / 28</td></tr></tbody></table></div>
           <aside class="caveat"><p class="pencil">worth knowing</p><p>Neutral reviews had the lowest F1. Five of the 28 neutral examples were labelled positive or negative by the model.</p></aside>
-          <p><a class="btn btn-ghost" href="https://github.com/Chu268/multilingual-pizza-review-sentiment/blob/main/multilingual-pizza-review-sentiment.ipynb" target="_blank" rel="noreferrer">Open the sentiment notebook</a></p>
-        </div></section>
+          <p><a class="btn btn-ghost" href="https://github.com/Chu268/multilingual-pizza-review-sentiment/blob/main/multilingual-pizza-review-sentiment.ipynb" target="_blank" rel="noreferrer">Open the sentiment notebook</a></p></div></section>
+        <section class="cs-block"><h2>What I took away</h2><div class="cs-text"><ul class="takeaways"><li>The final model reached 91.27% test accuracy and 0.90 macro F1 (115 of 126 correct). Positive F1 was 0.95, negative 0.91, neutral 0.85.</li><li>Most errors came from short or mixed reviews, not from translation.</li><li>On my handwritten English-only reviews, the simpler RNN actually did better, a useful reminder that one test score doesn’t cover every kind of input.</li></ul></div></section>
       </div>
     </article>
     <nav class="pager" aria-label="More projects">
@@ -71,6 +74,7 @@
       <a href="../pendulum-control-with-deep-q-learning/index.html" class="pager-next"><span>Next card</span><strong>Pendulum Control with Deep Q-Learning</strong></a>
     </nav>
     
+    <dialog class="lightbox" data-lightbox-dialog aria-label="Image viewer"><div class="lb-inner"><img alt="" data-lb-img><p data-lb-cap></p><div class="lb-controls"><button type="button" data-lb-prev>Previous</button><span data-lb-count></span><button type="button" data-lb-next>Next</button><button type="button" data-lb-close>Close</button></div></div></dialog>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">

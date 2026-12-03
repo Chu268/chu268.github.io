@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Courier+Prime:wght@400;700&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=3">
-  <script src="../../site.js?v=3" defer></script>
-  <script src="../../project.js?v=3" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=4">
+  <script src="../../site.js?v=4" defer></script>
+  <script src="../../project.js?v=4" defer></script>
 </head>
 <body class="case">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -52,19 +52,23 @@
         </div>
       </header>
       <dl class="readings"><div><dd>94.99%</dd><dt>Held-out test accuracy</dt></div><div><dd>17,760</dd><dt>Test images</dt></div><div><dd>0.1581</dd><dt>Test loss</dt></div></dl>
-      <figure class="plate cs-cover"><a href="../../project-evidence/cnn-confusion.webp" target="_blank" rel="noreferrer" aria-label="Open full-size image"><img src="../../project-evidence/cnn-confusion.webp" alt="Final test confusion matrix across A–Z. Rows show true labels and columns show predicted labels. The notebook’s matrix indexes A–Z from 0 to 25."></a><figcaption>Final test confusion matrix across A–Z. Rows show true labels and columns show predicted labels. The notebook’s matrix indexes A–Z from 0 to 25.</figcaption></figure>
+      <figure class="plate cs-cover"><a href="../../project-evidence/cnn-confusion.webp" data-lightbox="cover" data-caption="Final test confusion matrix across A–Z. Rows show true labels and columns show predicted labels. The notebook’s matrix indexes A–Z from 0 to 25." aria-label="Enlarge image"><img src="../../project-evidence/cnn-confusion.webp" alt="Final test confusion matrix across A–Z. Rows show true labels and columns show predicted labels. The notebook’s matrix indexes A–Z from 0 to 25."></a><figcaption>Final test confusion matrix across A–Z. Rows show true labels and columns show predicted labels. The notebook’s matrix indexes A–Z from 0 to 25.</figcaption></figure>
+      
+        <section class="overview" aria-label="Project overview">
+          <div class="built"><h2>What I built</h2><ul><li>A convolutional neural network that reads 26 handwritten letters from 28×28 greyscale images.</li><li>A cleaning pipeline that fixed real problems in the data: 10,240 rows with invalid labels, an out-of-range pixel value of 345, and images stored rotated and flipped.</li><li>A comparison of three CNN designs and two augmentation strategies, with the final model retrained and tested once on held-out data.</li></ul></div>
+          <aside class="datacard"><h2>At a glance</h2><dl><div><dt>Dataset</dt><dd>EMNIST Letters (CSV, label then 784 pixels)</dd></div><div><dt>Issues found</dt><dd>Labels −1 and −2, a pixel value of 345, rotated/flipped images, 2 duplicate rows</dd></div><div><dt>Split</dt><dd>Stratified 80/20 train–test, then train–validation from the training part; 17,760 test images</dd></div></dl></aside>
+        </section>
       <div class="cs-body">
-        <section class="cs-block"><h2>The question</h2><div class="cs-text"><p>How accurately can a CNN recognise 26 handwritten letters?</p></div></section>
-        <section class="cs-block"><h2>What I did</h2><div class="cs-text"><p>I compared CNN architectures and online and offline augmentation on EMNIST Letters. I retrained the selected offline-augmentation model before testing.</p></div></section>
-        <section class="cs-block"><h2>What I found</h2><div class="cs-text"><p>The selected model scored 94.60% on validation and 94.99% on the test set. The confusion matrix shows which letters the model still mixed up.</p></div></section>
-        <section class="cs-block"><h2>Evidence</h2><div class="cs-text cs-evidence">
-          <p>I cleaned and reoriented the supplied EMNIST Letters images before splitting them into 56,832 training, 14,208 validation, and 17,760 test examples. The final three-block CNN was retrained with the combined training and validation sets and saved offline augmentations. The test set was held out until final evaluation.</p>
+        <section class="cs-block"><h2>The question</h2><div class="cs-text"><p class="question">How accurately can a CNN recognise 26 handwritten letters?</p></div></section>
+        <section class="cs-block"><h2>How I did it</h2><div class="cs-text"><ol class="steps"><li><h3>Explore and clean</h3><p>Removed invalid labels, clipped pixels to 0–255 instead of dropping rows, and rotated and flipped every image into the right orientation. The 26 classes were already well balanced.</p></li><li><h3>Prepare for a CNN</h3><p>Normalised pixels to 0–1, shifted labels to 0–25, one-hot encoded them and reshaped images to 28×28×1.</p></li><li><h3>Baseline CNN</h3><p>One convolution block and dense layers, 10 epochs. It reached 91.53% validation accuracy but training accuracy (95.59%) pulled ahead, a sign of mild overfitting.</p></li><li><h3>Improve the architecture</h3><p>Added a second convolution block, Batch Normalisation and Dropout: validation accuracy rose to 94.14% with training and validation curves staying close. A deeper three-block version with early stopping was also tested.</p></li><li><h3>Test augmentation</h3><p>Compared online augmentation, applied while training, with offline augmentation, generated before training. Full offline augmentation reached 94.60% validation accuracy and was selected.</p></li><li><h3>Retrain and test once</h3><p>Retrained the chosen model on training plus validation data and evaluated it a single time on the test set.</p></li></ol></div></section>
+        <section class="cs-block"><h2>What I found</h2><div class="cs-text cs-evidence"><p>The selected model scored 94.60% on validation and 94.99% on the test set. The confusion matrix shows which letters the model still mixed up.</p><p>I cleaned and reoriented the supplied EMNIST Letters images before splitting them into 56,832 training, 14,208 validation, and 17,760 test examples. The final three-block CNN was retrained with the combined training and validation sets and saved offline augmentations. The test set was held out until final evaluation.</p>
           <div class="table-wrap"><table><caption>Validation results used to select the CNN</caption><thead><tr><th scope="col">CNN experiment</th><th scope="col">Best validation accuracy</th><th scope="col">Lowest validation loss</th></tr></thead>
 <tbody><tr><th scope="row">Baseline</th><td>91.53%</td><td>0.2791</td></tr><tr><th scope="row">Deeper three-block CNN</th><td>94.17%</td><td>0.1797</td></tr><tr><th scope="row">Targeted offline augmentation</th><td>94.34%</td><td>0.1741</td></tr><tr><th scope="row">Full offline augmentation</th><td>94.60%</td><td>0.1636</td></tr><tr><th scope="row">Online augmentation</th><td>94.57%</td><td>0.1603</td></tr></tbody></table></div>
           <aside class="caveat"><p class="pencil">worth knowing</p><p>Full offline augmentation won on validation accuracy by 0.03 percentage points over online augmentation. Online augmentation had the lower validation loss. On the final test set, L had 72% recall and I had 83% recall, so similar-looking letters were still a weak spot.</p></aside>
           <figure class="plate"><a href="../../project-evidence/cnn-baseline-accuracy.webp" target="_blank" rel="noreferrer" aria-label="Open full-size image"><img src="../../project-evidence/cnn-baseline-accuracy.webp" alt="Baseline CNN learning curve. Training accuracy climbed faster than validation accuracy." loading="lazy"></a><figcaption>Baseline CNN learning curve. Training accuracy climbed faster than validation accuracy.</figcaption></figure>
-          <p><a class="btn btn-ghost" href="https://github.com/Chu268/handwritten-letter-recognition/blob/main/handwritten-letter-recognition.ipynb" target="_blank" rel="noreferrer">Open the original CNN notebook</a></p>
-        </div></section>
+          <p><a class="btn btn-ghost" href="https://github.com/Chu268/handwritten-letter-recognition/blob/main/handwritten-letter-recognition.ipynb" target="_blank" rel="noreferrer">Open the original CNN notebook</a></p></div></section>
+        <section class="cs-block cs-wide"><h2>From the notebook</h2><div class="cs-text"><div class="fig-grid"><figure class="plate"><a href="../../media/handwritten-letter-recognition/fig-01.webp" data-lightbox="figs" data-caption="Sample letters after the orientation fix, with their labels." aria-label="Enlarge: Sample letters after the orientation fix, with their labels."><img src="../../media/handwritten-letter-recognition/fig-01.webp" alt="Sample letters after the orientation fix, with their labels." loading="lazy"></a><figcaption>Sample letters after the orientation fix, with their labels.</figcaption></figure></div></div></section>
+        <section class="cs-block"><h2>What I took away</h2><div class="cs-text"><ul class="takeaways"><li>Data quality mattered as much as architecture: fixing labels and orientation was the first big win.</li><li>Augmentation helped generalisation more than most architecture-only changes.</li><li>The confusion matrix showed where the model still struggles: I and L, and G and Q, look alike in handwriting. Their F1 improved after augmentation (G 0.79 → 0.88, Q 0.83 → 0.89).</li></ul></div></section>
       </div>
     </article>
     <nav class="pager" aria-label="More projects">
@@ -72,6 +76,7 @@
       <a href="../busconnectsg/index.html" class="pager-next"><span>Next card</span><strong>BusConnectSG</strong></a>
     </nav>
     
+    <dialog class="lightbox" data-lightbox-dialog aria-label="Image viewer"><div class="lb-inner"><img alt="" data-lb-img><p data-lb-cap></p><div class="lb-controls"><button type="button" data-lb-prev>Previous</button><span data-lb-count></span><button type="button" data-lb-next>Next</button><button type="button" data-lb-close>Close</button></div></div></dialog>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">

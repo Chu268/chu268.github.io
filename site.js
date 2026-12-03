@@ -58,6 +58,48 @@
     if (!reduce) setTimeout(kick, 250);
   }
 
+  /* ---- slide strips ---- */
+  document.querySelectorAll("[data-slides]").forEach((box) => {
+    const track = box.querySelector("[data-slide-track]");
+    const step = (dir) => track.scrollBy({ left: dir * track.clientWidth * 0.85, behavior: reduce ? "auto" : "smooth" });
+    box.querySelector("[data-slide-prev]").addEventListener("click", () => step(-1));
+    box.querySelector("[data-slide-next]").addEventListener("click", () => step(1));
+    track.addEventListener("keydown", (ev) => {
+      if (ev.key === "ArrowRight") { ev.preventDefault(); step(1); }
+      if (ev.key === "ArrowLeft") { ev.preventDefault(); step(-1); }
+    });
+  });
+
+  /* ---- lightbox for figures and slides ---- */
+  const lb = document.querySelector("[data-lightbox-dialog]");
+  if (lb && lb.showModal) {
+    const img = lb.querySelector("[data-lb-img]"), cap = lb.querySelector("[data-lb-cap]"), count = lb.querySelector("[data-lb-count]");
+    const prev = lb.querySelector("[data-lb-prev]"), next = lb.querySelector("[data-lb-next]");
+    let group = [], idx = 0;
+    const show = () => {
+      const a = group[idx];
+      img.src = a.getAttribute("href"); img.alt = a.dataset.caption || "";
+      cap.textContent = a.dataset.caption || "";
+      count.textContent = group.length > 1 ? `${idx + 1} / ${group.length}` : "";
+      prev.hidden = next.hidden = group.length < 2;
+    };
+    document.querySelectorAll("[data-lightbox]").forEach((a) => {
+      a.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        group = [...document.querySelectorAll(`[data-lightbox="${a.dataset.lightbox}"]`)];
+        idx = group.indexOf(a); show(); lb.showModal();
+      });
+    });
+    prev.addEventListener("click", () => { idx = (idx - 1 + group.length) % group.length; show(); });
+    next.addEventListener("click", () => { idx = (idx + 1) % group.length; show(); });
+    lb.querySelector("[data-lb-close]").addEventListener("click", () => lb.close());
+    lb.addEventListener("click", (ev) => { if (ev.target === lb) lb.close(); });
+    lb.addEventListener("keydown", (ev) => {
+      if (ev.key === "ArrowRight") next.click();
+      if (ev.key === "ArrowLeft") prev.click();
+    });
+  }
+
   /* ---- live Singapore time ---- */
   const clocks = document.querySelectorAll("[data-clock]");
   if (clocks.length) {

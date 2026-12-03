@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Courier+Prime:wght@400;700&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=3">
-  <script src="../../site.js?v=3" defer></script>
-  <script src="../../project.js?v=3" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=4">
+  <script src="../../site.js?v=4" defer></script>
+  <script src="../../project.js?v=4" defer></script>
 </head>
 <body class="case">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -53,10 +53,16 @@
       </header>
       <dl class="readings"><div><dd class="readings-text">Edit and undo with a stack</dd><dt>Outcome</dt></div></dl>
       
+      
+        <section class="overview" aria-label="Project overview">
+          <div class="built"><h2>What I built</h2><ul><li>A Python program that stores a DNA sequence as a linked list of codons and lets you search, insert, delete, mutate and transpose them.</li><li>An undo feature that restores the previous sequence after any change.</li></ul></div>
+          <aside class="datacard"><h2>At a glance</h2><dl><div><dt>Input</dt><dd>A DNA sequence file and a codon table (code, amino acid, stop codon)</dd></div><div><dt>Output example</dt><dd>[ATG: Methionine] -&gt; [TAG: Amber (STOP)]</dd></div></dl></aside>
+        </section>
       <div class="cs-body">
-        <section class="cs-block"><h2>The question</h2><div class="cs-text"><p>How can a data structure represent edits to a sequence and undo them?</p></div></section>
-        <section class="cs-block"><h2>What I did</h2><div class="cs-text"><p>I represented a sequence as a linked list and used an undo stack to reverse edits in the coursework simulator.</p></div></section>
-        <section class="cs-block"><h2>What came of it</h2><div class="cs-text"><p>The project demonstrates traversal, editing and restoring prior states in a string-based simulation.</p></div></section>
+        <section class="cs-block"><h2>The question</h2><div class="cs-text"><p class="question">How can a data structure represent edits to a sequence and undo them?</p></div></section>
+        <section class="cs-block"><h2>How I did it</h2><div class="cs-text"><ol class="steps"><li><h3>Design the classes</h3><p>A DNASequence class manages the whole list; a Codon class is one node holding its code, amino acid, stop status and next link.</p></li><li><h3>Choose the structures</h3><p>A linked list for the sequence (edits only change links), a dictionary for fast codon lookup, and a list used as a stack for undo.</p></li><li><h3>Make undo safe</h3><p>Each change saves a snapshot of codon codes instead of node objects, and undo rebuilds the list from that snapshot, which avoids broken references.</p></li><li><h3>Handle transposition</h3><p>Moving a block of codons tracks its start, end and the node after it, so the pointers can be rearranged safely.</p></li></ol></div></section>
+        <section class="cs-block"><h2>What I found</h2><div class="cs-text cs-evidence"><p>The project demonstrates traversal, editing and restoring prior states in a string-based simulation.</p></div></section>
+        <section class="cs-block"><h2>What I took away</h2><div class="cs-text"><ul class="takeaways"><li>Storing simple values for undo history was more reliable than storing live objects.</li></ul></div></section>
       </div>
     </article>
     <nav class="pager" aria-label="More projects">
@@ -64,6 +70,7 @@
       <a href="../q-ai/index.html" class="pager-next"><span>Next card</span><strong>Q AI</strong></a>
     </nav>
     
+    <dialog class="lightbox" data-lightbox-dialog aria-label="Image viewer"><div class="lb-inner"><img alt="" data-lb-img><p data-lb-cap></p><div class="lb-controls"><button type="button" data-lb-prev>Previous</button><span data-lb-count></span><button type="button" data-lb-next>Next</button><button type="button" data-lb-close>Close</button></div></div></dialog>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">

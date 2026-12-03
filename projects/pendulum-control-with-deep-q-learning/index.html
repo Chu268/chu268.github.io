@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Courier+Prime:wght@400;700&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=3">
-  <script src="../../site.js?v=3" defer></script>
-  <script src="../../project.js?v=3" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=4">
+  <script src="../../site.js?v=4" defer></script>
+  <script src="../../project.js?v=4" defer></script>
 </head>
 <body class="case">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -52,18 +52,23 @@
         </div>
       </header>
       <dl class="readings"><div><dd>85.13%</dd><dt>Refined free-fall upright control</dt></div><div><dd>−60.15</dd><dt>Refined free-fall mean return</dt></div></dl>
-      <figure class="plate cs-cover"><a href="../../project-evidence/pendulum-refinement.webp" target="_blank" rel="noreferrer" aria-label="Open full-size image"><img src="../../project-evidence/pendulum-refinement.webp" alt="Saved comparison of upright-control rates before and after refinement."></a><figcaption>Saved comparison of upright-control rates before and after refinement.</figcaption></figure>
+      <figure class="plate cs-cover"><a href="../../project-evidence/pendulum-refinement.webp" data-lightbox="cover" data-caption="Saved comparison of upright-control rates before and after refinement." aria-label="Enlarge image"><img src="../../project-evidence/pendulum-refinement.webp" alt="Saved comparison of upright-control rates before and after refinement."></a><figcaption>Saved comparison of upright-control rates before and after refinement.</figcaption></figure>
+      
+        <section class="overview" aria-label="Project overview">
+          <div class="built"><h2>What I built</h2><ul><li>A Deep Q-Network (DQN) agent that learns to swing a pendulum upright and hold it there, in OpenAI Gym’s Pendulum environment.</li><li>Four gravity worlds to compare: default gravity, free-fall, anti-gravity and supergravity.</li><li>A reproducible experiment setup: fixed seeds, saved weights and result tables, and three training seeds for the final comparison.</li></ul></div>
+          <aside class="datacard"><h2>At a glance</h2><dl><div><dt>Environment</dt><dd>Pendulum-v0 (gym 0.17.3): 3-value state, torque between −2 and 2, 200 steps per episode</dd></div><div><dt>Actions</dt><dd>Continuous torque turned into discrete sets of 5, 9 and more actions</dd></div><div><dt>Measures</dt><dd>Mean evaluation reward, upright-control rate, angle error, torque used</dd></div></dl></aside>
+        </section>
       <div class="cs-body">
-        <section class="cs-block"><h2>The question</h2><div class="cs-text"><p>How does gravity affect a DQN agent learning to swing up and balance a pendulum?</p></div></section>
-        <section class="cs-block"><h2>What I did</h2><div class="cs-text"><p>Our team discretised the simulator’s continuous torque. I helped review the experiments, tuning choices and evaluation across four gravity conditions.</p></div></section>
-        <section class="cs-block"><h2>What I found</h2><div class="cs-text"><p>The refined free-fall agent reached 85.13% upright control across the reported evaluation, up from 23.83% before refinement. It also had the best mean return in the final comparison.</p></div></section>
-        <section class="cs-block"><h2>Evidence</h2><div class="cs-text cs-evidence">
-          <p>Our team evaluated trained DQN policies in the Pendulum simulator using three training seeds and 20 fixed evaluation seeds. This is simulator evidence.</p>
+        <section class="cs-block"><h2>The question</h2><div class="cs-text"><p class="question">How does gravity affect a DQN agent learning to swing up and balance a pendulum?</p></div></section>
+        <section class="cs-block"><h2>How I did it</h2><div class="cs-text"><ol class="steps"><li><h3>Understand the physics</h3><p>Inspected the state, reward landscape and how each gravity setting changes the pendulum’s motion from the same starting angle.</p></li><li><h3>Make actions discrete</h3><p>DQN needs a fixed set of actions, so the continuous torque was split into evenly spaced options and different resolutions were tested.</p></li><li><h3>Tune the agent</h3><p>Experimented with action resolution, learning rate and network size for each gravity condition.</p></li><li><h3>Refine and repeat</h3><p>Refined the free-fall and anti-gravity agents and trained each with three seeds to check the results were reproducible.</p></li><li><h3>Pick the best agent</h3><p>Defined “best” before choosing: highest mean evaluation reward first, then stability across seeds and physical control.</p></li></ol></div></section>
+        <section class="cs-block"><h2>What I found</h2><div class="cs-text cs-evidence"><p>The refined free-fall agent reached 85.13% upright control across the reported evaluation, up from 23.83% before refinement. It also had the best mean return in the final comparison.</p><p>Our team evaluated trained DQN policies in the Pendulum simulator using three training seeds and 20 fixed evaluation seeds. This is simulator evidence.</p>
           <div class="table-wrap"><table><caption>Saved comparison results</caption><thead><tr><th scope="col">Gravity condition</th><th scope="col">Original upright control</th><th scope="col">Refined upright control</th></tr></thead>
 <tbody><tr><th scope="row">Free-fall</th><td>23.83%</td><td>85.13%</td></tr><tr><th scope="row">Anti-gravity</th><td>49.79%</td><td>85.10%</td></tr></tbody></table></div>
           <aside class="caveat"><p class="pencil">worth knowing</p><p>Free-fall led on mean return. Refined anti-gravity had lower mean absolute angle error (11.23° versus 13.85°), so the preferred policy depends on the metric.</p></aside>
-          <p><a class="btn btn-ghost" href="https://github.com/Chu268/pendulum-control-with-deep-q-learning/blob/main/pendulum-control-with-deep-q-learning.ipynb" target="_blank" rel="noreferrer">Open the DQN evaluation notebook</a></p>
-        </div></section>
+          <p><a class="btn btn-ghost" href="https://github.com/Chu268/pendulum-control-with-deep-q-learning/blob/main/pendulum-control-with-deep-q-learning.ipynb" target="_blank" rel="noreferrer">Open the DQN evaluation notebook</a></p></div></section>
+        <section class="cs-block cs-wide"><h2>From the notebook</h2><div class="cs-text"><div class="fig-grid"><figure class="plate"><a href="../../media/pendulum-control-with-deep-q-learning/fig-01.webp" data-lightbox="figs" data-caption="Upright-control rate before and after refinement." aria-label="Enlarge: Upright-control rate before and after refinement."><img src="../../media/pendulum-control-with-deep-q-learning/fig-01.webp" alt="Upright-control rate before and after refinement." loading="lazy"></a><figcaption>Upright-control rate before and after refinement.</figcaption></figure><figure class="plate"><a href="../../media/pendulum-control-with-deep-q-learning/fig-02.webp" data-lightbox="figs" data-caption="Mean evaluation reward before and after refinement (closer to zero is better)." aria-label="Enlarge: Mean evaluation reward before and after refinement (closer to zero is better)."><img src="../../media/pendulum-control-with-deep-q-learning/fig-02.webp" alt="Mean evaluation reward before and after refinement (closer to zero is better)." loading="lazy"></a><figcaption>Mean evaluation reward before and after refinement (closer to zero is better).</figcaption></figure></div></div></section>
+        <section class="cs-block"><h2>What I took away</h2><div class="cs-text"><ul class="takeaways"><li>Refined free-fall was selected: mean reward −60.15, the lowest variation across seeds (SD 1.80) and 85.13% upright control, up from 23.83%.</li><li>Refined anti-gravity was a close alternative with the lowest angle error, so the “best” agent depends on the definition you commit to.</li><li>The refinement changed several settings at once, so it doesn’t show which single change mattered.</li></ul></div></section>
+        <section class="cs-block"><h2>My part</h2><div class="cs-text"><p>A two-person project. My teammate Phyu Sin Lynn led the DQN implementation and experiments. I supported the experiment design, reviewed the implementation and results, suggested evaluation and tuning changes, and helped check the conclusions and presentation.</p></div></section>
       </div>
     </article>
     <nav class="pager" aria-label="More projects">
@@ -71,6 +76,7 @@
       <a href="../factory-machine-fault-detection/index.html" class="pager-next"><span>Next card</span><strong>Factory Machine Fault Detection</strong></a>
     </nav>
     
+    <dialog class="lightbox" data-lightbox-dialog aria-label="Image viewer"><div class="lb-inner"><img alt="" data-lb-img><p data-lb-cap></p><div class="lb-controls"><button type="button" data-lb-prev>Previous</button><span data-lb-count></span><button type="button" data-lb-next>Next</button><button type="button" data-lb-close>Close</button></div></div></dialog>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
