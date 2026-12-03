@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,650&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=project-gallery">
+  <script src="script.js?v=project-gallery" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#rooms">Skip to the three rooms</a>
@@ -153,221 +153,153 @@
       <section class="room-panel projects-panel" id="projects-panel" data-room-panel="projects" hidden aria-labelledby="projects-title">
         <button class="panel-close" data-close-room aria-label="Close Projects">Close <span aria-hidden="true">×</span></button>
         <div class="panel-intro project-heading">
-          <div>
-            <p class="eyebrow">Room 02 · Selected work</p>
-            <h2 id="projects-title">Every project<br><em>has a plot.</em></h2>
+          <h2 id="projects-title">Projects</h2>
+          <div><p>I build machine learning models, experiment with AI applications and turn data into findings people can use.</p><a href="#all-projects">Browse all 15 projects</a></div>
+        </div>
+
+        <section class="project-highlights" aria-labelledby="highlights-title" data-carousel>
+          <div class="projects-subhead">
+            <h3 id="highlights-title">Project highlights</h3>
+            <div class="slide-controls" data-slide-controls hidden>
+              <button type="button" data-slide-step="-1" aria-label="Previous project">←</button>
+              <span data-slide-status role="status">1 / 4<span class="slide-announcement"></span></span>
+              <button type="button" data-slide-step="1" aria-label="Next project">→</button>
+            </div>
           </div>
-          <p>Each project below shows a different part of how I work: modelling, analysis, data architecture, algorithms or product thinking. Open any card for the details.</p>
-        </div>
-
-        <div class="project-list">
-          <details class="project-card" open>
-            <summary>
-              <span class="project-index">01</span>
-              <span class="project-summary">
-                <span class="project-type">Deep learning · Computer vision · NLP</span>
-                <strong>CNN &amp; RNN Deep Learning Projects</strong>
-                <span>Image recognition and translated sentiment modelling, compared and evaluated carefully.</span>
-              </span>
-              <span class="project-score">94.99%<small>CNN accuracy</small></span>
-              <span class="plus" aria-hidden="true"></span>
-            </summary>
-            <div class="project-body">
-              <div>
-                <h3>Chapter one · The question</h3>
-                <p>How do different neural architectures behave across visual classification and multilingual sequence tasks?</p>
+          <div class="highlight-deck" data-slide-deck>
+            <article class="highlight-card highlight-qai" data-project-slide aria-labelledby="highlight-qai">
+              <button class="highlight-preview" type="button" data-select-slide="0" tabindex="-1" aria-label="Show Q AI" hidden></button>
+              <div class="highlight-cover" aria-hidden="true">
+                <span>AI engineering</span>
+                <div class="highlight-flow"><span>AI answers</span><span>Check against policy</span><span>Flag for review</span></div>
               </div>
-              <div>
-                <h3>Chapter two · The build</h3>
-                <p>A CNN image classifier and an RNN/LSTM sentiment workflow, including translated text preparation, model training and evaluation.</p>
+              <div class="highlight-copy">
+                <p class="highlight-meta">Team project · Synthetic data</p>
+                <h4 id="highlight-qai">Q AI</h4>
+                <p>Team prototype for OCBC Ignite that checks AI-generated banking answers against policy and routes uncertain cases to a reviewer.</p>
+                <p class="highlight-result">Policy checks + human review</p>
+                <a href="https://github.com/William35-f/OCBC_ignite_QAI" target="_blank" rel="noreferrer" aria-label="View Q AI on GitHub">View on GitHub</a>
               </div>
-              <div>
-                <h3>Final page · The result</h3>
-                <p>94.99% CNN accuracy and 91% for the translated Masked LSTM experiment.</p>
+            </article>
+            <article class="highlight-card highlight-fraud" data-project-slide aria-labelledby="highlight-fraud">
+              <button class="highlight-preview" type="button" data-select-slide="1" tabindex="-1" aria-label="Show SP-buy Fraud Detection" hidden></button>
+              <div class="highlight-cover" aria-hidden="true">
+                <span>MLOps</span>
+                <div class="highlight-flow"><span>Transaction data</span><span>Train + track</span><span>Score risk</span></div>
               </div>
-              <div class="project-footer">
-                <span>Python</span><span>TensorFlow</span><span>CNN</span><span>LSTM</span>
-                <a href="https://github.com/Chu268/CNN-and-RNN-Deep-Learning-Projects" target="_blank" rel="noreferrer">View repository ↗</a>
+              <div class="highlight-copy">
+                <p class="highlight-meta">Team project · Python, MLflow</p>
+                <h4 id="highlight-fraud">SP-buy Fraud Detection</h4>
+                <p>A team-built fraud detection pipeline with data quality checks, batch processing and experiment tracking in MLflow.</p>
+                <p class="highlight-result">My contribution · Extra Trees and LightGBM experiments</p>
+                <a href="https://github.com/ABBYKETING/MLOps_CA1_group5" target="_blank" rel="noreferrer" aria-label="View SP-buy Fraud Detection on GitHub">View on GitHub</a>
               </div>
-            </div>
-          </details>
-
-          <details class="project-card">
-            <summary>
-              <span class="project-index">02</span>
-              <span class="project-summary">
-                <span class="project-type">Data analytics · Labour market</span>
-                <strong>Singapore IT Employment Analytics</strong>
-                <span>A data story about employment patterns and the shape of Singapore’s technology workforce.</span>
-              </span>
-              <span class="project-score">SG<small>real context</small></span>
-              <span class="plus" aria-hidden="true"></span>
-            </summary>
-            <div class="project-body">
-              <div>
-                <h3>Chapter one · The question</h3>
-                <p>What can public employment data reveal about demand, roles and patterns in Singapore’s IT sector?</p>
+            </article>
+            <article class="highlight-card highlight-bus" data-project-slide aria-labelledby="highlight-bus">
+              <button class="highlight-preview" type="button" data-select-slide="2" tabindex="-1" aria-label="Show BusConnectSG" hidden></button>
+              <div class="highlight-cover" aria-hidden="true">
+                <span>Data analytics</span>
+                <div class="highlight-flow"><span>Bus schedules</span><span>Aggregate corridors</span><span>Explore in Tableau</span></div>
               </div>
-              <div>
-                <h3>Chapter two · The build</h3>
-                <p>A reproducible analytics workflow: cleaning, exploration, visualisation and interpretation focused on communicating evidence clearly.</p>
+              <div class="highlight-copy">
+                <p class="highlight-meta">Python, GeoPandas, Tableau</p>
+                <h4 id="highlight-bus">BusConnectSG</h4>
+                <p>Used Python and Tableau to turn published bus schedules into a dashboard for exploring candidate corridors.</p>
+                <p class="highlight-result">17.9 million stop-pair records aggregated</p>
+                <a href="https://github.com/Chu268/busconnectsg" target="_blank" rel="noreferrer" aria-label="View BusConnectSG on GitHub">View on GitHub</a>
               </div>
-              <div>
-                <h3>Final page · What it shows</h3>
-                <p>Turning an open-ended social question into structured analysis without losing the human context behind the numbers.</p>
+            </article>
+            <article class="highlight-card highlight-deep" data-project-slide aria-labelledby="highlight-deep">
+              <button class="highlight-preview" type="button" data-select-slide="3" tabindex="-1" aria-label="Show Letter Recognition &amp; Pizza Review Sentiment" hidden></button>
+              <div class="highlight-cover" aria-hidden="true">
+                <span>Deep learning</span>
+                <div class="highlight-flow"><span>Handwritten letters</span><span>CNN classifier</span><span>Predicted letter</span></div>
               </div>
-              <div class="project-footer">
-                <span>Python</span><span>Pandas</span><span>EDA</span><span>Visualisation</span>
-                <a href="https://github.com/Chu268/singapore-it-employment-analytics" target="_blank" rel="noreferrer">View repository ↗</a>
+              <div class="highlight-copy">
+                <p class="highlight-meta">TensorFlow, Keras, Python</p>
+                <h4 id="highlight-deep">Letter Recognition &amp; Pizza Review Sentiment</h4>
+                <p>Trained a CNN to recognise handwritten letters and compared recurrent models for classifying pizza review sentiment.</p>
+                <p class="highlight-result">94.99% CNN test accuracy</p>
+                <a href="https://github.com/Chu268/CNN-and-RNN-Deep-Learning-Projects" target="_blank" rel="noreferrer" aria-label="View Letter Recognition &amp; Pizza Review Sentiment on GitHub">View on GitHub</a>
               </div>
-            </div>
-          </details>
-
-          <details class="project-card">
-            <summary>
-              <span class="project-index">03</span>
-              <span class="project-summary">
-                <span class="project-type">Machine learning · Segmentation · Forecasting</span>
-                <strong>Customer Segmentation &amp; Energy Forecasting</strong>
-                <span>Two different business questions, matched to the right unsupervised and predictive methods.</span>
-              </span>
-              <span class="project-score">2×<small>ML problems</small></span>
-              <span class="plus" aria-hidden="true"></span>
-            </summary>
-            <div class="project-body">
-              <div>
-                <h3>Chapter one · The question</h3>
-                <p>How can pattern discovery support customer understanding, and how can historical signals support planning?</p>
-              </div>
-              <div>
-                <h3>Chapter two · The build</h3>
-                <p>A customer segmentation workflow and an energy forecasting pipeline, with feature preparation, model comparison and interpretation.</p>
-              </div>
-              <div>
-                <h3>Final page · What it shows</h3>
-                <p>Choosing techniques based on the decision to be made — not simply applying one favourite algorithm everywhere.</p>
-              </div>
-              <div class="project-footer">
-                <span>Scikit-learn</span><span>Clustering</span><span>Forecasting</span><span>Evaluation</span>
-                <a href="https://github.com/Chu268/Machine-Learning-Customer-Segmentation-and-Forecasting" target="_blank" rel="noreferrer">View repository ↗</a>
-              </div>
-            </div>
-          </details>
-
-          <details class="project-card">
-            <summary>
-              <span class="project-index">04</span>
-              <span class="project-summary">
-                <span class="project-type">Backend · Game logic · Product build</span>
-                <strong>Rock Paper Scissors Arena</strong>
-                <span>A playful full build that turns familiar rules into a structured, interactive experience.</span>
-              </span>
-              <span class="project-score">RPS<small>arena</small></span>
-              <span class="plus" aria-hidden="true"></span>
-            </summary>
-            <div class="project-body">
-              <div>
-                <h3>Chapter one · The goal</h3>
-                <p>Build beyond a notebook: organise game rules, state and interactions into a small product people can actually play.</p>
-              </div>
-              <div>
-                <h3>Chapter two · The build</h3>
-                <p>An interactive arena with clear game logic and a stronger focus on backend structure, flow and user feedback.</p>
-              </div>
-              <div>
-                <h3>Final page · What it shows</h3>
-                <p>My interest in connecting technical logic to a complete experience — and adding a little personality while I do it.</p>
-              </div>
-              <div class="project-footer">
-                <span>Backend</span><span>Game logic</span><span>State</span><span>UX</span>
-                <a href="https://github.com/Chu268/rock-paper-scissors-arena" target="_blank" rel="noreferrer">View repository ↗</a>
-              </div>
-            </div>
-          </details>
-          <details class="project-card">
-            <summary>
-              <span class="project-index">05</span>
-              <span class="project-summary">
-                <span class="project-type">Group project · MLOps · Fraud detection</span>
-                <strong>SP-buy Fraud Detection</strong>
-                <span>A team pipeline for preparing transaction data and comparing fraud detection models.</span>
-              </span>
-              <span class="project-score">MLOps<small>coursework</small></span>
-              <span class="plus" aria-hidden="true"></span>
-            </summary>
-            <div class="project-body">
-              <div>
-                <h3>The question</h3>
-                <p>How can we flag potentially fraudulent orders while keeping false alarms low?</p>
-              </div>
-              <div>
-                <h3>The team build</h3>
-                <p>Our group built a batch data pipeline with quality checks and used MLflow to log experiments so we could compare models consistently.</p>
-              </div>
-              <div>
-                <h3>My contribution</h3>
-                <p>I worked on the Extra Trees and LightGBM experiments for the group’s model comparison.</p>
-              </div>
-              <div class="project-footer">
-                <span>Python</span><span>MLflow</span><span>Extra Trees</span><span>LightGBM</span>
-                <a href="https://github.com/ABBYKETING/MLOps_CA1_group5" target="_blank" rel="noreferrer">View team repository</a>
-              </div>
-            </div>
-          </details>
-
-          <details class="project-card">
-            <summary>
-              <span class="project-index">06</span>
-              <span class="project-summary">
-                <span class="project-type">Group project · OCBC Ignite · AI evaluation</span>
-                <strong>Q AI by Quadrant</strong>
-                <span>A prototype that checks AI-generated banking procedure answers against fictional policies and routes uncertain cases to a reviewer.</span>
-              </span>
-              <span class="project-score">Q AI<small>prototype</small></span>
-              <span class="plus" aria-hidden="true"></span>
-            </summary>
-            <div class="project-body">
-              <div>
-                <h3>The question</h3>
-                <p>How can bank staff tell when an AI answer relies on an outdated procedure or misses an important check?</p>
-              </div>
-              <div>
-                <h3>The team build</h3>
-                <p>Our team built a review layer around a simulated assistant. It checks questions and answers, explains its verdict, and sends uncertain or conflicting answers to a human reviewer.</p>
-              </div>
-              <div>
-                <h3>What we demonstrated</h3>
-                <p>Using synthetic data, we showed how a reviewer can catch an answer based on an outdated fictional policy before it reaches a customer.</p>
-              </div>
-              <div class="project-footer">
-                <span>RAG</span><span>Policy checks</span><span>Human review</span>
-                <a href="https://github.com/William35-f/OCBC_ignite_QAI" target="_blank" rel="noreferrer">View team repository</a>
-              </div>
-            </div>
-          </details>
-        </div>
-
-        <div class="coursework">
-          <div class="coursework-title">
-            <p class="eyebrow">Also in my toolkit</p>
-            <h3>Coursework with evidence</h3>
+            </article>
           </div>
-          <article>
-            <span class="course-number">12,343</span>
-            <h4>Data engineering</h4>
-            <p>Designed a MySQL OLTP library system, cleaned data into a star-schema warehouse and validated 12,343 completed loan fact rows; also used MongoDB and CTEs for analysis.</p>
-          </article>
-          <article>
-            <span class="course-number">100k</span>
-            <h4>Algorithms &amp; data structures</h4>
-            <p>Built a DNA mutation simulator with linked lists and an undo stack, then compared Bubble, Merge, Shell and Heap Sort up to n=100,000.</p>
-          </article>
-          <article>
-            <span class="course-number">4 lenses</span>
-            <h4>Power BI decision analysis</h4>
-            <p>Evaluated a Singapore launch location through accessibility, player activity, public suitability and overall appeal.</p>
-          </article>
-        </div>
+        </section>
+
+        <section class="project-archive" id="all-projects" aria-labelledby="archive-heading" data-project-archive>
+          <div class="projects-subhead">
+            <h3 id="archive-heading" tabindex="-1">All projects</h3>
+            <span data-project-count role="status">15 projects</span>
+          </div>
+          <div class="project-filters" data-project-filters role="group" aria-label="Filter projects" hidden>
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="ai" aria-pressed="false">AI &amp; ML</button>
+            <button type="button" data-filter="data" aria-pressed="false">Data &amp; Analytics</button>
+            <button type="button" data-filter="software" aria-pressed="false">Software</button>
+          </div>
+          <ul class="project-catalogue">
+            <li class="project-entry" data-type="ai">
+              <div><p class="project-category">AI engineering</p><h4>Q AI</h4><p>Team prototype for OCBC Ignite that checks AI-generated banking answers against policy and routes uncertain cases to a reviewer.</p></div>
+              <a href="https://github.com/William35-f/OCBC_ignite_QAI" target="_blank" rel="noreferrer" aria-label="View Q AI on GitHub">GitHub</a>
+            </li>
+            <li class="project-entry" data-type="ai">
+              <div><p class="project-category">MLOps</p><h4>SP-buy Fraud Detection</h4><p>A team-built fraud detection pipeline with data quality checks, batch processing and experiment tracking in MLflow.</p></div>
+              <a href="https://github.com/ABBYKETING/MLOps_CA1_group5" target="_blank" rel="noreferrer" aria-label="View SP-buy Fraud Detection on GitHub">GitHub</a>
+            </li>
+            <li class="project-entry" data-type="data">
+              <div><p class="project-category">Data analytics</p><h4>BusConnectSG</h4><p>Used Python and Tableau to turn published bus schedules into a dashboard for exploring candidate corridors.</p></div>
+              <a href="https://github.com/Chu268/busconnectsg" target="_blank" rel="noreferrer" aria-label="View BusConnectSG on GitHub">GitHub</a>
+            </li>
+            <li class="project-entry" data-type="ai">
+              <div><p class="project-category">Deep learning</p><h4>Letter Recognition &amp; Pizza Review Sentiment</h4><p>Trained a CNN to recognise handwritten letters and compared recurrent models for classifying pizza review sentiment.</p></div>
+              <a href="https://github.com/Chu268/CNN-and-RNN-Deep-Learning-Projects" target="_blank" rel="noreferrer" aria-label="View Letter Recognition &amp; Pizza Review Sentiment on GitHub">GitHub</a>
+            </li>
+            <li class="project-entry" data-type="ai">
+              <div><p class="project-category">Machine learning</p><h4>Factory Status &amp; House Price Prediction</h4><p>Classified factory machine status and predicted house prices in two supervised learning notebooks.</p></div>
+              <a href="https://github.com/Chu268/factory-status-and-house-price-prediction" target="_blank" rel="noreferrer" aria-label="View Factory Status &amp; House Price Prediction on GitHub">GitHub</a>
+            </li>
+            <li class="project-entry" data-type="ai">
+              <div><p class="project-category">Machine learning</p><h4>Customer Segmentation &amp; Energy Forecasting</h4><p>Grouped customers by behaviour and modelled energy demand over time.</p></div>
+              <a href="https://github.com/Chu268/Machine-Learning-Customer-Segmentation-and-Forecasting" target="_blank" rel="noreferrer" aria-label="View Customer Segmentation &amp; Energy Forecasting on GitHub">GitHub</a>
+            </li>
+            <li class="project-entry" data-type="ai">
+              <div><p class="project-category">Machine learning</p><h4>FlatSight</h4><p>Contributed gradient-boosting model training and metrics reporting to a team project.</p></div>
+              <span class="project-note">Private repository</span>
+            </li>
+            <li class="project-entry" data-type="data">
+              <div><p class="project-category">Data analytics</p><h4>Singapore IT Employment Analytics</h4><p>Used Python to compare employment and salary outcomes for computing degree and diploma graduates.</p></div>
+              <a href="https://github.com/Chu268/singapore-it-employment-analytics" target="_blank" rel="noreferrer" aria-label="View Singapore IT Employment Analytics on GitHub">GitHub</a>
+            </li>
+            <li class="project-entry" data-type="data">
+              <div><p class="project-category">Data engineering</p><h4>Library Lending Data Warehouse</h4><p>Designed a lending warehouse with a star schema and used SQL to extract data for reporting.</p></div>
+              <a href="https://github.com/Chu268/library-lending-data-warehouse" target="_blank" rel="noreferrer" aria-label="View Library Lending Data Warehouse on GitHub">GitHub</a>
+            </li>
+            <li class="project-entry" data-type="data">
+              <div><p class="project-category">Data engineering</p><h4>Campus Relationships in Neo4j</h4><p>Modelled campus connections in Neo4j and explored them with Cypher queries.</p></div>
+              <a href="https://github.com/Chu268/campus-relationships-in-neo4j" target="_blank" rel="noreferrer" aria-label="View Campus Relationships in Neo4j on GitHub">GitHub</a>
+            </li>
+            <li class="project-entry" data-type="data">
+              <div><p class="project-category">Data analytics</p><h4>Launch Location Analysis</h4><p>Used Power BI to compare locations and support a launch-site recommendation.</p></div>
+              <span class="project-note">Coursework summary</span>
+            </li>
+            <li class="project-entry" data-type="software">
+              <div><p class="project-category">Software</p><h4>Sorting Algorithms Benchmarked</h4><p>Benchmarked Bubble, Merge, Shell and Heap Sort and examined their trade-offs.</p></div>
+              <a href="https://github.com/Chu268/sorting-algorithms-benchmarked" target="_blank" rel="noreferrer" aria-label="View Sorting Algorithms Benchmarked on GitHub">GitHub</a>
+            </li>
+            <li class="project-entry" data-type="software">
+              <div><p class="project-category">Software</p><h4>Rock Paper Scissors Arena</h4><p>Built an interactive game backend with Node.js, Express and MySQL.</p></div>
+              <a href="https://github.com/Chu268/rock-paper-scissors-arena" target="_blank" rel="noreferrer" aria-label="View Rock Paper Scissors Arena on GitHub">GitHub</a>
+            </li>
+            <li class="project-entry" data-type="software">
+              <div><p class="project-category">Software</p><h4>Myanmar Cultural Guide</h4><p>Built a responsive Bootstrap site about Myanmar with form validation.</p></div>
+              <a href="https://github.com/Chu268/myanmar-cultural-guide" target="_blank" rel="noreferrer" aria-label="View Myanmar Cultural Guide on GitHub">GitHub</a>
+            </li>
+            <li class="project-entry" data-type="software">
+              <div><p class="project-category">Data structures</p><h4>DNA Mutation Simulator</h4><p>Built a linked-list simulation with undo for a data structures assignment.</p></div>
+              <span class="project-note">Coursework summary</span>
+            </li>
+          </ul>
+        </section>
       </section>
 
       <section class="room-panel personal-panel" id="personal-panel" data-room-panel="personal" hidden aria-labelledby="personal-title">
